@@ -1,7 +1,7 @@
 const encoder=new TextEncoder();
 const DAY=86400,UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const CHANNELS=['utm','search','social','referral','direct'];
-const topic='(?:demo|fps-demo|zenonia-demo|isometric-demo|dedicated-demo)';
+const topic='(?:demo|fps-demo|zenonia-demo|isometric-demo|dedicated-demo|works)';
 function response(data,status=200,origin=''){
  return new Response(data===null?null:JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...(origin?{'Access-Control-Allow-Origin':origin,'Vary':'Origin'}:{})}});
 }
