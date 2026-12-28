@@ -31,7 +31,7 @@ h3{text-wrap:balance}
 .motion{width:48px;height:48px;padding:0;border:0;border-radius:50%;background:rgba(12,24,66,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='%23fff'%3E%3Cpath d='M16 15h5.5v18H16zM26.5 15H32v18h-5.5z'/%3E%3C/svg%3E") center/100%;transition:background-color .15s}
 .motion.paused{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='%23fff'%3E%3Cpath d='M18 14.5v19L34 24z'/%3E%3C/svg%3E")}
 .motion:hover{background-color:var(--ink)}
-.motion.word{flex:none;width:auto;padding:0 20px 0 46px;border-radius:24px;background-position:0 50%;background-size:48px;color:#fff;font-size:16px;font-weight:700}
+.motion.word{flex:none;width:auto;padding:0 20px 0 46px;border-radius:24px;background-position:0 50%;background-size:48px;background-repeat:no-repeat;color:#fff;font-size:16px;font-weight:700}
 .hero .motion,.lab-stage .motion,.probe-film .motion{position:absolute;z-index:4;right:20px;bottom:20px}
 .hero .motion{right:var(--pad)}
 
