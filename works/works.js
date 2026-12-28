@@ -142,7 +142,7 @@ games.forEach(g => {
   h.replaceChildren(b);
 });
 // 첫 화면의 작은 그림을 누르면 그 게임을 펼쳐서 보여 준다
-$$('[data-pick]').forEach((a, i) => a.addEventListener('click', e => { if (small.matches) { e.preventDefault(); reel.scrollTo({ left: spot(i), behavior: 'instant' }); $('#games').scrollIntoView(); } else open(games[i]); }));
+$$('[data-pick]').forEach(a => a.addEventListener('click', e => { const i = +a.dataset.pick; if (small.matches) { e.preventDefault(); reel.scrollTo({ left: spot(i), behavior: 'instant' }); $('#games').scrollIntoView(); } else open(games[i]); }));
 // 휴대폰에서는 게임 카드를 옆으로 넘긴다. 아래 점은 지금 보는 카드를 알려 준다
 const reel = $('.reel'), dots = $$('.dots button'), spot = i => games[i].offsetLeft - games[0].offsetLeft;
 const here = () => { const c = reel.scrollLeft + reel.clientWidth / 2, i = games.reduce((a, g, n) => Math.abs(g.offsetLeft + g.offsetWidth / 2 - c) < Math.abs(games[a].offsetLeft + games[a].offsetWidth / 2 - c) ? n : a, 0); dots.forEach((b, n) => b.setAttribute('aria-current', n === i)); };
@@ -186,7 +186,7 @@ near($('.hand'), '700px', async () => {
       console.warn('손 인식을 시작하지 못했습니다.', e);
       if (mine !== turn) return;
       const why = { NotAllowedError: '카메라가 막혀 있습니다. 주소창의 카메라 설정에서 허용한 뒤 다시 해 주세요.', NotFoundError: '연결된 카메라를 찾지 못했습니다. 게임은 키보드로도 할 수 있습니다.', NotReadableError: '다른 프로그램이 카메라를 쓰고 있습니다. 끄고 다시 해 주세요.' }[e.name];
-      show(why ? 0 : 1, why || '손 인식기를 받지 못했습니다. 게임은 키보드로도 할 수 있습니다.', 'bad', allowed ? 1 : 0);
+      show(why ? 0 : 1, why || '손 인식기를 받지 못했습니다. 게임은 키보드로도 할 수 있습니다.', 'bad', allowed ? 1 : 0); again.focus({ preventScroll: true });
     }
   };
   // 화면을 벗어나면 카메라를 끈다
@@ -331,7 +331,7 @@ if (!still.matches && !small.matches) {
     full.hidden = film || !document.fullscreenEnabled;
     // 바로 키보드로 조작할 수 있게 한다
     frame.addEventListener('load', () => frame.contentWindow?.focus());
-    $('#player-title').textContent = name;
+    $('#player-title').textContent = film ? `${name} 예고편` : name; $('.player-bar span').hidden = film;
     $('[data-open]').href = link.href;
     stage.replaceChildren(frame);
     document.documentElement.style.overflow = 'hidden';
