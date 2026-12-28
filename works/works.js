@@ -10,7 +10,7 @@ const light = !webgl || saver || (small.matches && /2g|3g/.test(navigator.connec
 /* 움직임은 한곳에서 켜고 끈다. 움직임 줄이기를 켠 사람에게는 멈춘 채로 시작한다 */
 let moving = !still.matches && !saver;
 const onMotion = [], buttons = $$('.motion');
-const label = () => buttons.forEach(b => { b.textContent = moving ? '멈추기' : '움직이기'; });
+const label = () => buttons.forEach(b => { b.classList.toggle('paused', !moving); b.title = `화면 움직임 ${moving ? '멈추기' : '켜기'}`; b.setAttribute('aria-label', b.title); });
 buttons.forEach(b => b.addEventListener('click', () => { moving = !moving; label(); onMotion.forEach(f => f()); }));
 label();
 
@@ -43,7 +43,6 @@ function divider(host, home, after, changed = () => {}) {
   d.place(); d.sync();
   return d;
 }
-$$('.cmp').forEach(c => divider(c, +c.dataset.start, '고친 뒤'));
 
 /* 첫 화면 */
 (async () => {
@@ -53,9 +52,9 @@ $$('.cmp').forEach(c => divider(c, +c.dataset.start, '고친 뒤'));
   // 경계선이 제목과 메뉴를 가로지르지 않게, 지나는 자리에 따라 시작 높이를 바꾼다
   let edge = 0, low = 0;
   const line = () => { if (d) wipe.style.setProperty('--top', `${d.split * hero.clientWidth < edge ? low : 78}px`); };
-  d = divider(hero, small.matches ? .5 : .59, '게임 화면', () => {
+  d = divider(hero, small.matches ? .5 : .59, '완성된 모습', () => {
     if (scene) scene.state.split = d.split;
-    line(); if (d) hero.classList.toggle('far', (1 - d.split) * hero.clientWidth < 240);
+    line(); if (d) hero.classList.toggle('far', (1 - d.split) * hero.clientWidth < Math.min(240, hero.clientWidth * .35));
   });
   const fit = () => {
     const r = document.createRange(); r.selectNodeContents(copy);
@@ -144,23 +143,78 @@ near($('.lab'), '900px', async () => {
   scene.loop(undefined, () => moving);
 });
 
-/* 지형 비교: 지역을 고르면 두 그림을 바꾼다 */
+/* 다시 고친 화면: 고른 화면의 전후를 바꾸고, 경계선이 한 번 지나가며 달라진 곳을 보여 준다 */
 (() => {
-  const [before, after] = $$('[data-places] img'), tabs = $$('[data-place]');
-  tabs.forEach(b => b.addEventListener('click', () => {
+  const stage = $('[data-redo]'), [before, after] = $$('img', stage), tabs = $$('[data-shot]'), d = divider(stage, .5, '고친 뒤');
+  const tag = (side, text) => { $(`.wipe-tag.${side}`, stage).textContent = text; };
+  const name = b => { tag('before', `고치기 전, ${b.dataset.from}`); tag('after', `고친 뒤, ${b.dataset.to}`); };
+  let run = 0;
+  // 휴대폰에서는 그림의 양옆이 잘리므로, 그림에서 같은 곳을 가리키게 자리를 옮긴다
+  const seat = home => Math.min(.88, Math.max(.12, .5 + (home - .5) * Math.max(1, 16 / 9 / (stage.clientWidth / stage.clientHeight))));
+  const sweep = home => {
+    home = seat(home);
+    const mine = ++run, from = performance.now(); d.home = home; d.touched = false;
+    if (!moving) return d.set(home);
+    d.set(.96);
+    requestAnimationFrame(function step(now) {
+      if (mine !== run || d.touched) return;
+      // 고친 뒤를 다 보여 준 다음, 두 화면을 견주기 좋은 자리로 돌아온다
+      const t = now - from - 300, ease = k => 1 - (1 - Math.min(1, Math.max(0, k))) ** 3;
+      d.set(t < 1700 ? .96 - .84 * ease(t / 1200) : .12 + (home - .12) * ease((t - 1700) / 900));
+      if (t < 2600) requestAnimationFrame(step);
+    });
+  };
+  tabs.forEach(b => b.addEventListener('click', async () => {
     tabs.forEach(o => o.setAttribute('aria-pressed', o === b));
-    for (const [img, when, say] of [[before, 'before', '처음 만든'], [after, 'after', '지금의']]) { img.src = `img/${b.dataset.place}-${when}.webp`; img.alt = `${say} ${b.textContent} 지형`; }
+    $$('[data-chain]').forEach(c => { c.hidden = c.dataset.chain !== b.dataset.shot; });
+    const mine = ++run, next = ['before', 'after'].map(when => Object.assign(new Image(), { src: `img/${b.dataset.shot}-${when}.webp` }));
+    await Promise.all(next.map(i => i.decode().catch(() => {})));
+    if (mine !== run) return;
+    [before.src, after.src] = next.map(i => i.src); before.alt = b.dataset.a; after.alt = b.dataset.b;
+    name(b); sweep(+b.dataset.home);
   }));
+  name(tabs[0]);
+  new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); if (!d.touched && after.complete) sweep(+tabs[0].dataset.home); } }, { threshold: .55 }).observe(stage);
 })();
+
+/* 사계절 음악: 누르면 풍경과 함께 그 계절의 곡이 나온다. 듣기 전에는 풍경만 천천히 바뀐다 */
+near($('.seasons'), '500px', () => {
+  const root = $('.seasons'), tabs = $$('[data-tune]'), says = $$('.prompts p'), box = $('.bars'), sound = new Audio();
+  const bars = [...tabs[0].dataset.bars].map((_, i) => { const b = document.createElement('i'); b.style.setProperty('--i', i); return b; });
+  let now = 0, picked = false, visible = false;
+  box.append(...bars);
+  const show = i => {
+    now = i; root.dataset.season = i;
+    says.forEach((p, n) => p.classList.toggle('on', n === i));
+    bars.forEach((b, n) => { b.style.setProperty('--h', (+tabs[i].dataset.bars[n] + 1) / 10); b.classList.remove('past'); });
+  };
+  const mark = on => tabs.forEach((b, n) => b.setAttribute('aria-pressed', on && n === now));
+  const tick = () => {
+    const k = sound.currentTime / (sound.duration || 14) * bars.length;
+    bars.forEach((b, n) => b.classList.toggle('past', n < k));
+    if (!sound.paused) requestAnimationFrame(tick);
+  };
+  const stop = () => { sound.pause(); mark(false); };
+  tabs.forEach((b, i) => b.addEventListener('click', () => {
+    const same = i === now && !sound.paused;
+    picked = true; stop(); if (same) return;
+    show(i); sound.src = `audio/${b.dataset.tune}.mp3`; mark(true);
+    sound.play().then(tick, () => mark(false));
+  }));
+  sound.addEventListener('ended', () => { mark(false); bars.forEach(b => b.classList.remove('past')); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (!visible) stop(); }).observe(root);
+  setInterval(() => { if (visible && moving && !picked && !document.hidden) show((now + 1) % 4); }, 4500);
+  show(0);
+});
 
 /* 전투 검사: 영상의 장면에 맞춰 잰 값을 보여 준다 */
 near($('.probe'), '600px', async () => {
   const film = $('.probe-film video'), log = await fetch('probe.json').then(r => r.json()).catch(() => null);
   if (!log) return;
-  const out = $$('[data-m]').map(o => [o, $('i', o.closest('div'))]), limit = [75, .17, 1.5];
+  const out = $$('[data-m]').map(o => [o, $('i', o.closest('div'))]), full = [100, .25, 1.5];
   const tick = () => {
     const f = log[Math.min(log.length - 1, Math.floor(film.currentTime * 24))];
-    out.forEach(([o, bar], i) => { o.value = i ? f[i].toFixed(2) : Math.round(f[i]); bar.style.setProperty('--v', Math.min(1, f[i] / limit[i]).toFixed(3)); });
+    out.forEach(([o, bar], i) => { o.value = i ? f[i].toFixed(2) : Math.round(f[i]); bar.style.setProperty('--v', Math.min(1, f[i] / full[i]).toFixed(3)); });
     if (!film.paused) requestAnimationFrame(tick);
   };
   film.addEventListener('play', tick);
@@ -172,7 +226,7 @@ if (!still.matches && !small.matches) {
   const map = $('.map');
   if (map.getBoundingClientRect().top > innerHeight) {
     map.classList.add('wait');
-    new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); map.classList.remove('wait'); } }, { threshold: .35 }).observe(map);
+    new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); map.classList.remove('wait'); } }, { threshold: .55 }).observe(map);
   }
 }
 
@@ -196,7 +250,7 @@ if (!still.matches && !small.matches) {
     stage.replaceChildren(frame);
     document.documentElement.style.overflow = 'hidden';
     document.body.classList.add('in-game');
-    dialog.showModal();
+    dialog.showModal(); $$('[data-tune][aria-pressed=true]').forEach(b => b.click());
   });
   full.hidden = !document.fullscreenEnabled;
   full.addEventListener('click', () => { const f = $('iframe', stage); f?.requestFullscreen().then(() => f.contentWindow?.focus()).catch(() => {}); });

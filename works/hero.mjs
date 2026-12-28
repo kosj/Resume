@@ -92,13 +92,13 @@ export async function hero(canvas, { small = false } = {}) {
   scene.add(...ground(grass, dirt), blades);
   const put = async (name, x, z, scale, turn = 0) => scene.add(await prop(name, { at: [x, hill(x, z) - .03, z], scale, turn }));
   const D = Math.PI / 180;
-  const knight = await Actor.make('hero', { at: [2, 0, 4.1], scale: 2.9, turn: -5 * D, sword: .43 });
+  const knight = await Actor.make('hero', { file: small ? 'hero-s' : 'hero', at: [2, 0, 4.1], scale: 2.9, turn: -5 * D, sword: .43 });
   knight.play('cheer', { from: 1.1, speed: .8 });
   scene.add(knight.root);
 
   // 휴대폰에서는 화면 밖에 놓이는 탑과 소나무, 수정, 늑대를 받지 않는다(약 1.3MB)
   await Promise.all([
-    put('castle', 6.2, -17.5, 1.18, -4 * D),
+    put(small ? 'castle-s' : 'castle', 6.2, -17.5, 1.18, -4 * D),
     ...[[-14.5, -4.6, 1], [-9.2, -12, 1], [-1.6, -13.5, .95], [15.6, -10.5, 1.2], [17.5, -4, 1.05], [-19, -9, 1.3], [20.5, -14, 1.4]].map(([x, z, s], i) => put('tree', x, z, s, i)),
     ...(small ? [] : [
       put('mage', -4.6, -7.4, .9, 20 * D), put('archer', 12.6, -6.6, .95, -24 * D), put('archer', -10.5, -7.6, .9, 30 * D),

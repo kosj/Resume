@@ -19,6 +19,8 @@ Unreal Engine·Unity 게임 개발 경력과 주요 프로젝트를 정리한 Gi
   - `hero.mjs`, `lab.mjs`, `kit.mjs`: 룬 바스티온의 모델과 동작을 three.js로 그리는 첫 화면과 고치기 전후 비교. WebGL이 없거나 데이터 절약 모드면 `img/`의 그림으로 대신합니다
   - `models/`: 룬 바스티온 저장소의 GLB를 `tools/works-models.mjs`로 줄인 파일
   - `video/`, `probe.json`: 실제 게임을 녹화한 영상과, 무명검 전투에서 1/24초마다 읽은 목·발·거리 값
+  - `audio/`: Cozy Acres의 계절 음악 네 곡에서 14초씩 자른 파일. 프롬프트는 그 저장소의 `data/audio_manifest.csv`에 있습니다
+  - `img/`: `ui`, `falls`, `citadel`, `tool`의 `-before`, `-after` 그림은 고치기 전 커밋과 고친 커밋의 게임을 같은 자리에서 찍은 화면입니다
   - `fonts/`: 페이지에 쓰인 글자만 담은 글꼴. 글을 고친 뒤 `tools/works-fonts.py`를 다시 돌립니다
 
 상단 경력 요약과 대표 기술 사례 3개를 먼저 보여주고, 전체 프로젝트 담당 업무는 접어서 제공합니다.

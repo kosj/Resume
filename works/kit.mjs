@@ -54,8 +54,8 @@ export function grip(weapon, who, size) {
 }
 
 export class Actor {
-  static async make(name, { at = [0, 0, 0], scale = 1, turn = 0, sword = 0, shield = 0 } = {}) {
-    const a = new Actor(), gltf = await load(name);
+  static async make(name, { file = name, at = [0, 0, 0], scale = 1, turn = 0, sword = 0, shield = 0 } = {}) {
+    const a = new Actor(), gltf = await load(file);
     a.name = name;
     a.root = new THREE.Group();
     a.body = clone(gltf.scene);
