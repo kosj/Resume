@@ -21,6 +21,31 @@ function arrow() {
   return m;
 }
 
+// 발이 땅에 닿아 있는 동안 지나간 자리를 땅에 남긴다. 미끄러지면 길게 끌리고, 제대로 디디면 점이 된다
+const FEET = ['toeL', 'toeR', 'f_toeL', 'f_toeR'];
+function tracks({ root: body, mixer }, parent) {
+  const geo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), mat = new THREE.MeshBasicMaterial({ color: '#ffc531', toneMapped: false });
+  const marks = Array.from({ length: 28 }, () => { const m = new THREE.Mesh(geo, mat); m.visible = false; parent.add(m); return { m, a: 0, b: 0 }; });
+  const feet = FEET.map(n => ({ bone: body.getObjectByName(n), low: Infinity, mark: null })), at = new THREE.Vector3();
+  let next = 0, gone = 0;
+  // 한 바퀴 돌려 발마다 가장 낮은 높이를 먼저 잰다
+  for (let i = 0; i < 50; i++) { mixer.update(.02); body.updateWorldMatrix(true, true); for (const f of feet) f.low = Math.min(f.low, f.bone.getWorldPosition(at).y); }
+  return {
+    clear() { marks.forEach(k => { k.m.visible = false; }); feet.forEach(f => { f.mark = null; }); },
+    step(moved) {
+      gone += moved; body.updateWorldMatrix(true, true);
+      for (const f of feet) {
+        f.bone.getWorldPosition(at);
+        const down = at.y < f.low + .07, x = at.x + gone;
+        if (!down) { f.mark = null; continue; }
+        if (!f.mark) { f.mark = marks[next++ % marks.length]; f.mark.a = f.mark.b = x; f.mark.m.position.set(0, .016, at.z); f.mark.m.visible = true; }
+        f.mark.a = Math.min(f.mark.a, x); f.mark.b = Math.max(f.mark.b, x);
+      }
+      for (const k of marks) { k.m.position.x = (k.a + k.b) / 2 - gone; k.m.scale.set(k.b - k.a + .15, 1, .13); }
+    },
+  };
+}
+
 export async function lab(canvas, { small = false } = {}) {
   const R = renderer(canvas, { max: small ? 1.5 : 1.75 }), camera = new THREE.PerspectiveCamera(26, 1, .1, 60);
   const [dirt, grass] = await Promise.all([texture('dirt.webp'), texture('grass.webp')]);
@@ -38,7 +63,7 @@ export async function lab(canvas, { small = false } = {}) {
       const g = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ map: field, roughness: 1, color: '#e8f2c8' }));
       g.rotation.x = -Math.PI / 2; g.position.y = -.012; g.receiveShadow = true; scene.add(g);
     }
-    const way = arrow(); way.position.set(.1, .012, 1.02); scene.add(way);
+    const way = arrow(); way.position.set(.1, .012, .98); scene.add(way);
     return { scene, raw, lane, field, way, sets: {} };
   });
 
@@ -52,7 +77,7 @@ export async function lab(canvas, { small = false } = {}) {
     start(); fall.add(g.root);
     const w = await Actor.make('wolf', { scale: 1.75, turn: half });
     w.play('run', { speed: v.raw ? 1.64 : .47 }); wolf.add(w.root);
-    v.sets = { run: { o: run, a: f, pace: 1.4, slow: 1, look: .86, dist: 6.4 }, fall: { o: fall, a: g, pace: 0, slow: 1, look: .62, dist: 6.2, start }, wolf: { o: wolf, a: w, pace: 3.9 * 1.75 / 1.7, slow: .4, look: .6, dist: 6.6 } };
+    v.sets = { run: { o: run, a: f, pace: 1.4, slow: 1, look: .8, dist: 4.5, wide: .8 }, fall: { o: fall, a: g, pace: 0, slow: 1, look: .52, dist: 4.3, wide: .95, start }, wolf: { o: wolf, a: w, pace: 3.9 * 1.75 / 1.7, slow: .4, look: .44, dist: 4.1, wide: .92, side: 2.3, tracks: tracks(w, wolf) } };
     for (const s of Object.values(v.sets)) { s.o.visible = false; v.scene.add(s.o); }
   }
   await Promise.all(views.map(build));
@@ -66,8 +91,8 @@ export async function lab(canvas, { small = false } = {}) {
 
   function show(which) {
     state.which = which; state.t = 0;
-    for (const v of views) for (const [k, s] of Object.entries(v.sets)) { s.o.visible = k === which; v.way.visible = which !== 'fall'; }
-    for (const v of views) v.sets.fall.start();
+    for (const v of views) for (const [k, s] of Object.entries(v.sets)) { s.o.visible = k === which; v.way.visible = which === 'run'; }
+    for (const v of views) { v.sets.fall.start(); v.sets.wolf.tracks.clear(); }
   }
   show('run');
   function advance(dt) {
@@ -75,7 +100,7 @@ export async function lab(canvas, { small = false } = {}) {
     if (state.which === 'fall' && state.t > 4) { state.t = 0; for (const v of views) v.sets.fall.start(); }
     for (const v of views) {
       const s = v.sets[state.which], d = dt * s.slow;
-      s.a.mixer.update(d);
+      s.a.mixer.update(d); s.tracks?.step(d * s.pace);
       v.lane.offset.x += d * s.pace * v.lane.repeat.x / 40;
       if (v.field) v.field.offset.x += d * s.pace * v.field.repeat.x / 40;
     }
@@ -86,8 +111,8 @@ export async function lab(canvas, { small = false } = {}) {
     views.forEach((v, i) => {
       const s = v.sets[state.which], x = i ? m : 0, ww = i ? w - m : m;
       camera.aspect = ww / h; camera.fov = 26;
-      const far = s.dist * Math.max(1, .78 / camera.aspect);
-      camera.position.set(-.55, 1.15 + far * .18, far); camera.lookAt(0, s.look, 0); camera.updateProjectionMatrix();
+      const far = s.dist * Math.max(1, s.wide / camera.aspect);
+      camera.position.set(s.side ?? -.45, s.look + far * (s.side ? .3 : .2), far); camera.lookAt(0, s.look, 0); camera.updateProjectionMatrix();
       R.setViewport(x, 0, ww, h); R.setScissor(x, 0, ww, h); R.render(v.scene, camera);
     });
   }

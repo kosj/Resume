@@ -96,17 +96,22 @@ export async function hero(canvas, { small = false } = {}) {
   knight.play('cheer', { from: 1.1, speed: .8 });
   scene.add(knight.root);
 
+  // 휴대폰에서는 화면 밖에 놓이는 탑과 소나무, 수정, 늑대를 받지 않는다(약 1.3MB)
   await Promise.all([
-    put('castle', 6.2, -17.5, 1.18, -4 * D), put('mage', -4.6, -7.4, .9, 20 * D), put('archer', 12.6, -6.6, .95, -24 * D), put('archer', -10.5, -7.6, .9, 30 * D),
+    put('castle', 6.2, -17.5, 1.18, -4 * D),
     ...[[-14.5, -4.6, 1], [-9.2, -12, 1], [-1.6, -13.5, .95], [15.6, -10.5, 1.2], [17.5, -4, 1.05], [-19, -9, 1.3], [20.5, -14, 1.4]].map(([x, z, s], i) => put('tree', x, z, s, i)),
-    ...[[-6, -18.5, 1], [-12, -13, 1.2], [13.4, -15, 1.2], [-16.5, -14, 1.35], [18, -19, 1.4], [-9.4, -17, 1.3], [-23, -14, 1.5]].map(([x, z, s], i) => put('pine', x, z, s, i * 2)),
-    put('rocks', -6.6, 3.2, .62, 1), put('rocks', 10.2, -2.9, .8, 3), put('crystals', -6.1, -5.4, .7, 1), put('crystals', -1.4, -6.9, .55, 4),
-    put('lamp', 8.2, -4.4, .72, .4), put('lamp', -9, -1.8, .72, -.5),
+    ...(small ? [] : [
+      put('mage', -4.6, -7.4, .9, 20 * D), put('archer', 12.6, -6.6, .95, -24 * D), put('archer', -10.5, -7.6, .9, 30 * D),
+      ...[[-6, -18.5, 1], [-12, -13, 1.2], [13.4, -15, 1.2], [-16.5, -14, 1.35], [18, -19, 1.4], [-9.4, -17, 1.3], [-23, -14, 1.5]].map(([x, z, s], i) => put('pine', x, z, s, i * 2)),
+      put('crystals', -6.1, -5.4, .7, 1), put('crystals', -1.4, -6.9, .55, 4),
+      put('lamp', 8.2, -4.4, .72, .4), put('lamp', -9, -1.8, .72, -.5),
+    ]),
+    put('rocks', -6.6, 3.2, .62, 1), put('rocks', 10.2, -2.9, .8, 3),
     ...[[-3.2, 3.6], [1.5, 4.2], [7.2, 1.6], [-8.6, 3], [2.4, -3.4], [-1.4, -3], [10.5, 1.2]].map(([x, z], i) => put('flowers', x, z, .75 + i % 3 * .12, i)),
   ]);
 
   // 왼쪽에서 오른쪽으로 달리며 경계선을 넘는 행렬
-  const cast = [['goblin', 1.25, 2.1], ['goblin', 1.35, 2.1], ['wolf', 1.7, .5], ['goblin', 1.2, 2.1], ['footman', 1.55, 2], ['footman', 1.5, 2], ['footman', 1.55, 2]];
+  const cast = [['goblin', 1.25, 2.1], ['goblin', 1.35, 2.1], [small ? 'goblin' : 'wolf', small ? 1.3 : 1.7, small ? 2.1 : .5], ['goblin', 1.2, 2.1], ['footman', 1.55, 2], ['footman', 1.5, 2], ['footman', 1.55, 2]];
   const team = [], total = road.getLength() * .74;
   await Promise.all(cast.map(async ([name, scale, speed], i) => {
     const a = await Actor.make(name, { scale, ...(name === 'footman' ? { sword: .37, shield: .42 } : {}) });
