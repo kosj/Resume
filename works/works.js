@@ -10,7 +10,7 @@ const light = !webgl || saver || (small.matches && /2g|3g/.test(navigator.connec
 /* 움직임은 한곳에서 켜고 끈다. 움직임 줄이기를 켠 사람에게는 멈춘 채로 시작한다 */
 let moving = !still.matches && !saver;
 const onMotion = [], buttons = $$('.motion');
-const label = () => buttons.forEach(b => { b.classList.toggle('paused', !moving); b.title = b.classList.contains('word') ? (moving ? '영상 멈추기' : '영상 재생') : `화면 움직임 ${moving ? '멈추기' : '켜기'}`; b.setAttribute('aria-label', b.title); if (b.classList.contains('word')) b.textContent = moving ? '영상 멈추기' : '영상 재생'; });
+const label = () => { document.body.classList.toggle('calm', !moving); buttons.forEach(b => { b.classList.toggle('paused', !moving); b.title = b.classList.contains('word') ? (moving ? '영상 멈추기' : '영상 재생') : `화면 움직임 ${moving ? '멈추기' : '켜기'}`; b.setAttribute('aria-label', b.title); if (b.classList.contains('word')) b.textContent = moving ? '영상 멈추기' : '영상 재생'; }); };
 buttons.forEach(b => b.addEventListener('click', () => { moving = !moving; label(); onMotion.forEach(f => f()); }));
 label();
 
@@ -51,10 +51,10 @@ function divider(host, home, after, changed = () => {}) {
   // 경계선이 제목과 메뉴를 가로지르지 않게, 지나는 자리에 따라 시작 높이를 바꾼다
   let edge = 0, low = 0;
   const line = () => { if (d) wipe.style.setProperty('--top', `${d.split * hero.clientWidth < edge ? low : 78}px`); };
-  d = divider(hero, small.matches ? .3 : .52, '완성된 모습', () => {
+  d = divider(hero, small.matches ? .35 : .52, '완성된 모습', () => {
     if (scene) scene.state.split = d.split;
-    line(); if (d) hero.classList.toggle('end', d.split * hero.clientWidth > hero.clientWidth - 150);
-    if (d) hero.classList.toggle('far', (1 - d.split) * hero.clientWidth < Math.min(240, hero.clientWidth * .35));
+    line(); if (d) hero.classList.toggle('end', d.split * hero.clientWidth > hero.clientWidth - 150); if (d) hero.classList.toggle('start', d.split * hero.clientWidth < 112);
+    if (d) hero.classList.toggle('far', (1 - d.split) * hero.clientWidth < (small.matches ? 200 : 240));
   });
   const fit = () => {
     const r = document.createRange(); r.selectNodeContents(copy);
@@ -96,6 +96,17 @@ const watch = new IntersectionObserver(list => list.forEach(e => { seen[e.isInte
 $$('video').forEach(v => watch.observe(v));
 onMotion.push(() => $$('video').forEach(playing));
 
+/* 첫 화면을 지나면 구역 메뉴가 나오고, 지금 보는 구역을 표시한다 */
+new IntersectionObserver(([e]) => document.body.classList.toggle('past', !e.isIntersecting), { rootMargin: '-60px 0px 0px' }).observe($('.hero'));
+{
+  const links = $$('.bar li a'), io = new IntersectionObserver(list => list.forEach(e => { const a = links.find(l => l.hash === `#${e.target.id}`); if (a) a.toggleAttribute('aria-current', e.isIntersecting); }), { rootMargin: '-45% 0px -54%' });
+  links.forEach(l => io.observe($(l.hash)));
+}
+
+/* 게임 그림은 목록에 다가갈 때 받는다 */
+near($('.reel'), '300px', () => $$('.film video').forEach(v => { v.poster = v.dataset.poster; v.style.backgroundImage = `url(${v.dataset.poster})`; }));
+near($('.fields'), '600px', () => $('.fields').classList.add('near'));
+
 /* 게임 고르기: 가리키거나 누른 게임이 펼쳐진다 */
 const games = $$('.game');
 const open = g => {
@@ -128,9 +139,9 @@ reel.addEventListener('scroll', here, { passive: true }); here();
 /* 모션 캡처: 손 사진과 관절을 견주고, 버튼을 누르면 방문자의 카메라로 인식한다 */
 near($('.hand'), '700px', async () => {
   const stage = $('.hand-stage'), sign = $('.sign'), word = $('.sign b'), rows = $$('.reading dl>div'), button = $('[data-camera]');
-  const cam = $('.cam'), say = $('[data-cam]'), steps = $$('.cam li'), again = $('[data-again]'), tag = $('.wipe-tag.before', stage), sample = tag.textContent;
+  const cam = $('.cam'), say = $('[data-cam]'), steps = $$('.cam li'), again = $('[data-again]'), play = $('[data-in-game]'), tag = $('.wipe-tag.before', stage), sample = tag.textContent;
   let scene, visible = false, running = false, last = 0, t = 0, busy = false, turn = 0;
-  const d = divider(stage, .34, '찾은 관절', () => { if (scene && !running) scene.draw(); });
+  const d = divider(stage, .52, '찾은 관절', () => { if (scene && !running) scene.draw(); });
   const tell = r => {
     if (word.textContent !== r.name) { word.textContent = r.name; sign.dataset.sign = r.sign || ''; }
     rows.forEach((row, i) => { const v = r.ratios?.[i]; row.classList.toggle('open', v > 1.14); row.style.setProperty('--v', v ? Math.min(1, Math.max(0, (v - .5) / 1.2)).toFixed(3) : 0); $('b', row).textContent = v ? v.toFixed(2) : '–'; });
@@ -142,19 +153,19 @@ near($('.hand'), '700px', async () => {
     running = visible && !document.hidden && !busy && (moving || scene.live);
     if (!running) return;
     const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; t += dt;
-    if (!d.touched && !scene.live) d.set(.36 - Math.sin(t * .8) * .16);
+    if (!d.touched && !scene.live) d.set(.52 - Math.sin(t * .7) * .12);
     scene.step(dt); requestAnimationFrame(loop);
   };
   const wake = () => { if (!running) requestAnimationFrame(n => { last = n; if (!running) loop(n); }); };
   // 안내는 손이 비치는 화면 안에 띄운다. step: 지금 단계, 문제가 생기면 bad
-  const show = (step, text, state = '') => { cam.hidden = false; cam.dataset.state = state; steps.forEach((li, i) => { li.classList.toggle('done', i < step); li.toggleAttribute('aria-current', i === step); }); again.hidden = state !== 'bad'; say.textContent = text; };
+  const show = (step, text, state = '', passed = step) => { cam.hidden = false; cam.dataset.state = state; steps.forEach((li, i) => { li.classList.toggle('done', i < passed); li.toggleAttribute('aria-current', i === step); }); again.hidden = play.hidden = state !== 'bad'; if (state === 'bad') button.textContent = '내 손으로 해 보기'; say.textContent = text; };
   const off = () => { turn++; busy = false; if (scene.live) scene.stop(); cam.hidden = true; tag.textContent = sample; button.textContent = '내 손으로 해 보기'; wake(); };
   const on = async () => {
-    const mine = ++turn; busy = true; button.textContent = '카메라 끄기';
+    const mine = ++turn; let allowed = false; busy = true; button.textContent = '카메라 끄기';
     stage.scrollIntoView({ block: small.matches ? 'start' : 'nearest' });
     show(0, '브라우저가 카메라를 써도 되는지 물으면 허용을 눌러 주세요.');
     try {
-      await scene.start(step => { if (mine !== turn || step === 'camera') return; show(1, step === 'check' ? '손을 찾을 수 있는지 시험하고 있습니다.' : '손 인식기 약 14MB를 받고 있습니다. 처음 한 번만 받습니다.'); });
+      await scene.start(step => { if (step !== 'camera') allowed = true; if (mine !== turn || step === 'camera') return; show(1, step === 'check' ? '손을 찾을 수 있는지 시험하고 있습니다.' : '손 인식기 약 14MB를 받고 있습니다. 처음 한 번만 받습니다.'); });
       if (mine !== turn || !visible) { scene.stop(); if (mine === turn) off(); return; }
       busy = false; tag.textContent = '내 카메라'; d.touched = false; d.set(small.matches ? .18 : .22);
       show(2, '손 전체가 보이게 비추고 가위, 바위, 보를 내 보세요.', 'live'); wake();
@@ -162,13 +173,13 @@ near($('.hand'), '700px', async () => {
       console.warn('손 인식을 시작하지 못했습니다.', e);
       if (mine !== turn) return;
       const why = { NotAllowedError: '카메라가 막혀 있습니다. 주소창의 카메라 설정에서 허용한 뒤 다시 해 주세요.', NotFoundError: '연결된 카메라를 찾지 못했습니다.', NotReadableError: '다른 프로그램이 카메라를 쓰고 있습니다. 끄고 다시 해 주세요.' }[e.name];
-      show(why ? 0 : 1, why || '손 인식기를 열지 못했습니다. 게임에서 바로 해 보세요.', 'bad');
+      show(why ? 0 : 1, why || '손 인식기를 받지 못했습니다. 다시 하거나 게임에서 해 보세요.', 'bad', allowed ? 1 : 0);
     }
   };
   // 화면을 벗어나면 카메라를 끈다
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); else if (scene.live) off(); }).observe(stage);
   onMotion.push(wake); document.addEventListener('visibilitychange', wake);
-  button.addEventListener('click', () => cam.hidden ? on() : off());
+  button.addEventListener('click', () => cam.hidden || cam.dataset.state === 'bad' ? on() : off());
   again.addEventListener('click', on); $('[data-close-cam]').addEventListener('click', () => { off(); button.focus({ preventScroll: true }); });
 });
 

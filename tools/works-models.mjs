@@ -14,6 +14,9 @@ tree:['mobile/models/tree_round_v',3200,512],pine:['mobile/models/tree_pine_v',3
 const only=process.argv.slice(4);let sum=0;for(const [n,[f,tri,tex,clips]] of Object.entries(M).filter(([n])=>!only.length||only.includes(n))){const d=await io.read(`${src}/${f}.glb`),r=d.getRoot();
  for(const a of r.listAnimations())if(!clips?.includes(a.getName())){a.listChannels().forEach(c=>c.dispose());a.listSamplers().forEach(c=>c.dispose());a.dispose();}
  const count=()=>r.listMeshes().flatMap(m=>m.listPrimitives()).reduce((s,p)=>s+(p.getIndices()?.getCount()??p.getAttribute('POSITION').getCount())/3,0);const t0=count();
- await d.transform(dedup(),weld(),...(t0>tri?[simplify({simplifier:MeshoptSimplifier,ratio:tri/t0,error:.02})]:[]),resample({tolerance:1e-3}),textureCompress({encoder:sharp,targetFormat:'webp',resize:[tex,tex],quality:80}),prune(),meshopt({encoder:MeshoptEncoder,level:'high'}));
+ // 접선은 버린다. three.js가 화면에서 계산하고, 접선 때문에 갈라진 꼭짓점이 합쳐져 파일이 크게 준다
+ for(const m of r.listMeshes())for(const p of m.listPrimitives())p.setAttribute('TANGENT',null);
+ // 금속과 거칠기 그림은 절반 크기로 줄인다
+ await d.transform(dedup(),weld(),...(t0>tri?[simplify({simplifier:MeshoptSimplifier,ratio:tri/t0,error:.02})]:[]),resample({tolerance:1e-3}),textureCompress({encoder:sharp,targetFormat:'webp',resize:[tex,tex],quality:74,slots:/baseColor|normal|emissive/}),textureCompress({encoder:sharp,targetFormat:'webp',resize:[tex/2,tex/2],quality:70,slots:/metallic|occlusion/}),prune(),meshopt({encoder:MeshoptEncoder,level:'high'}));
  await io.write(`${out}/${n}.glb`,d);const s=statSync(`${out}/${n}.glb`).size;sum+=s;console.log(n,t0,'→',count(),(s/1024|0)+'KB');}
 console.log('total',(sum/1024|0)+'KB');
