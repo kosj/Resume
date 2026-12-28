@@ -109,6 +109,7 @@ new IntersectionObserver(([e]) => document.body.classList.toggle('past', !e.isIn
 
 /* 게임 그림은 목록에 다가갈 때 받는다 */
 near($('.reel'), '300px', () => $$('.film video').forEach(v => { v.poster = v.dataset.poster; v.style.backgroundImage = `url(${v.dataset.poster})`; }));
+near($('.probe'), '900px', () => { const v = $('.probe-film video'); v.poster = v.dataset.poster; });
 near($('.fields'), '600px', () => $('.fields').classList.add('near'));
 
 /* 게임 고르기: 가리키거나 누른 게임이 펼쳐진다 */
@@ -314,10 +315,10 @@ if (!still.matches && !small.matches) {
   const inPage = matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)');
   document.addEventListener('click', event => {
     const link = event.target.closest('a[data-play]');
-    if (!link || !inPage.matches || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!link || !(inPage.matches || 'film' in link.dataset) || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault(); from = link;
     const name = link.dataset.name || $('h3', link.closest('.game')).textContent, film = 'film' in link.dataset, frame = document.createElement(film ? 'video' : 'iframe');
-    if (film) Object.assign(frame, { controls: true, autoplay: true, playsInline: true }); else frame.allow = 'autoplay; fullscreen; camera; gamepad';
+    if (film) Object.assign(frame, { controls: true, autoplay: true, playsInline: true, poster: `img/${link.pathname.split('/').pop().replace('.mp4', '.webp')}` }); else frame.allow = 'autoplay; fullscreen; camera; gamepad';
     frame.title = name; frame.src = link.href;
     full.hidden = film || !document.fullscreenEnabled;
     // 바로 키보드로 조작할 수 있게 한다
@@ -327,7 +328,7 @@ if (!still.matches && !small.matches) {
     stage.replaceChildren(frame);
     document.documentElement.style.overflow = 'hidden';
     document.body.classList.add('in-game');
-    dialog.showModal(); $$('[data-tune][aria-pressed=true]').forEach(b => b.click());
+    dialog.showModal(); if (film) frame.focus(); $$('[data-tune][aria-pressed=true]').forEach(b => b.click());
   });
   full.addEventListener('click', () => { const f = $('iframe', stage); f?.requestFullscreen().then(() => f.contentWindow?.focus()).catch(() => {}); });
   $('[data-open]').addEventListener('click', () => dialog.close());

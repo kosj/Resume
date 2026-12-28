@@ -41,7 +41,7 @@ function tracks({ root: body, mixer }, parent) {
         if (!f.mark) { f.mark = marks[next++ % marks.length]; f.mark.a = f.mark.b = x; f.mark.m.position.set(0, .016, at.z + .2); f.mark.m.visible = true; }
         f.mark.a = Math.min(f.mark.a, x); f.mark.b = Math.max(f.mark.b, x);
       }
-      for (const k of marks) { k.m.position.x = (k.a + k.b) / 2 - gone; k.m.scale.set(k.b - k.a + .14, 1, .2); }
+      for (const k of marks) { k.m.position.x = (k.a + k.b) / 2 - gone; k.m.scale.set(k.b - k.a + .05, 1, .2); }
     },
   };
 }
