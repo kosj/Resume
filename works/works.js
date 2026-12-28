@@ -10,7 +10,7 @@ const light = !webgl || saver || (small.matches && /2g|3g/.test(navigator.connec
 /* 움직임은 한곳에서 켜고 끈다. 움직임 줄이기를 켠 사람에게는 멈춘 채로 시작한다 */
 let moving = !still.matches && !saver;
 const onMotion = [], buttons = $$('.motion');
-const label = () => buttons.forEach(b => { b.classList.toggle('paused', !moving); b.title = `화면 움직임 ${moving ? '멈추기' : '켜기'}`; b.setAttribute('aria-label', b.title); });
+const label = () => buttons.forEach(b => { b.classList.toggle('paused', !moving); b.title = b.classList.contains('word') ? (moving ? '영상 멈추기' : '영상 재생') : `화면 움직임 ${moving ? '멈추기' : '켜기'}`; b.setAttribute('aria-label', b.title); if (b.classList.contains('word')) b.textContent = moving ? '영상 멈추기' : '영상 재생'; });
 buttons.forEach(b => b.addEventListener('click', () => { moving = !moving; label(); onMotion.forEach(f => f()); }));
 label();
 
@@ -19,8 +19,8 @@ function divider(host, home, after, changed = () => {}) {
   const range = $('.wipe input', host), KNOB = 64;
   const d = { split: home, goal: home, home, touched: false, range };
   const width = () => host.clientWidth;
-  d.place = () => { host.style.setProperty('--s', `${d.split * 100}%`); changed(); };
-  d.sync = () => { range.value = (d.split * width() - KNOB / 2) / (width() - KNOB) * 100; range.setAttribute('aria-valuetext', `${after} ${Math.round((1 - d.split) * 100)}%`); };
+  d.place = () => { host.style.setProperty('--s', `${d.split * 100}%`); range.setAttribute('aria-valuetext', `${after} ${Math.round((1 - d.split) * 100)}%`); changed(); };
+  d.sync = () => { range.value = (d.split * width() - KNOB / 2) / (width() - KNOB) * 100; };
   d.set = v => { d.goal = d.split = v; d.place(); d.sync(); };
   let held = false;
   range.addEventListener('input', () => { d.touched = held = true; d.goal = d.split = (KNOB / 2 + range.value / 100 * (width() - KNOB)) / width(); d.place(); });
@@ -52,7 +52,7 @@ function divider(host, home, after, changed = () => {}) {
   // 경계선이 제목과 메뉴를 가로지르지 않게, 지나는 자리에 따라 시작 높이를 바꾼다
   let edge = 0, low = 0;
   const line = () => { if (d) wipe.style.setProperty('--top', `${d.split * hero.clientWidth < edge ? low : 78}px`); };
-  d = divider(hero, small.matches ? .5 : .59, '완성된 모습', () => {
+  d = divider(hero, small.matches ? .3 : .52, '완성된 모습', () => {
     if (scene) scene.state.split = d.split;
     line(); if (d) hero.classList.toggle('far', (1 - d.split) * hero.clientWidth < Math.min(240, hero.clientWidth * .35));
   });
@@ -74,7 +74,7 @@ function divider(host, home, after, changed = () => {}) {
   scene.loop(dt => {
     t += dt;
     // 처음에는 경계선이 한 번 지나가며 기사를 메시에서 완성된 모습으로 바꾼다
-    if (!d.touched) d.goal = t < 1.1 ? .93 : t < 3 ? .3 : d.home + Math.sin((t - 3) * .5) * .07;
+    if (!d.touched) d.goal = t < 1.1 ? .93 : t < 3 ? .3 : d.home + Math.sin((t - 3) * .5) * (small.matches ? .02 : .04);
     if (Math.abs(d.goal - d.split) > .0005) {
       d.split += (d.goal - d.split) * (1 - Math.exp(-dt * (d.touched ? 7 : 2.4))); d.place();
       if (document.activeElement !== d.range) d.sync();
@@ -111,6 +111,49 @@ games.forEach(g => {
   b.addEventListener('focus', () => open(g));
   h.replaceChildren(b);
 });
+// 첫 화면의 작은 그림을 누르면 그 게임을 펼쳐서 보여 준다
+$$('[data-pick]').forEach((a, i) => a.addEventListener('click', e => { if (small.matches) { e.preventDefault(); games[i].scrollIntoView(); } else open(games[i]); }));
+
+/* 모션 캡처: 손 사진과 관절을 견주고, 버튼을 누르면 방문자의 카메라로 인식한다 */
+near($('.hand'), '700px', async () => {
+  const stage = $('.hand-stage'), sign = $('.sign'), word = $('.sign b'), rows = $$('.reading dl>div'), button = $('[data-camera]'), note = $('[data-note]'), first = note.textContent;
+  let scene, visible = false, running = false, last = 0, t = 0, busy = false;
+  const d = divider(stage, .49, '찾은 관절', () => { if (scene && !running) scene.draw(); });
+  const tell = r => {
+    if (word.textContent !== r.name) { word.textContent = r.name; sign.dataset.sign = r.sign || ''; }
+    rows.forEach((row, i) => { const v = r.ratios?.[i]; row.classList.toggle('open', v > 1.14); row.style.setProperty('--v', v ? Math.min(1, Math.max(0, (v - .5) / 1.2)).toFixed(3) : 0); $('b', row).textContent = v ? v.toFixed(2) : '–'; });
+  };
+  const { hand } = await import('./hand.mjs');
+  scene = await hand(stage, d, tell);
+  const loop = now => {
+    running = visible && !document.hidden && (moving || scene.live);
+    if (!running) return;
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; t += dt;
+    if (!d.touched && !scene.live) d.set(.49 - Math.sin(t * .7) * .06);
+    scene.step(dt); requestAnimationFrame(loop);
+  };
+  const wake = () => { if (!running) requestAnimationFrame(n => { last = n; if (!running) loop(n); }); };
+  const off = text => { scene.stop(); button.textContent = '내 손으로 해 보기'; note.textContent = text; };
+  // 화면을 벗어나면 카메라를 끈다
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); else if (scene.live) off(first); }).observe(stage);
+  onMotion.push(wake); document.addEventListener('visibilitychange', wake);
+  button.addEventListener('click', async () => {
+    if (busy) return;
+    if (scene.live) return off(first);
+    busy = true; button.setAttribute('aria-disabled', true);
+    // 휴대폰에서는 버튼이 화면보다 아래에 있어, 손이 비치는 화면으로 올려 준다
+    if (small.matches) stage.scrollIntoView({ block: 'start' });
+    try {
+      note.textContent = '카메라 사용을 허용해 주세요.';
+      await scene.start(step => { if (step !== 'camera') note.textContent = step === 'check' ? '손을 찾을 수 있는지 시험하고 있습니다.' : '손 인식기를 받고 있습니다. 몇 초 걸립니다.'; });
+      if (visible) { button.textContent = '카메라 끄기'; note.textContent = '손을 카메라에 비추고 가위, 바위, 보를 내 보세요. 손 전체가 보여야 합니다.'; wake(); } else off(first);
+    } catch (e) {
+      console.warn('손 인식을 시작하지 못했습니다.', e);
+      note.textContent = { NotAllowedError: '카메라가 막혀 있습니다. 주소창의 카메라 설정에서 허용한 뒤 다시 눌러 주세요.', NotFoundError: '연결된 카메라를 찾지 못했습니다.', NotReadableError: '다른 프로그램이 카메라를 쓰고 있습니다. 끄고 다시 눌러 주세요.' }[e.name] || '손 인식기를 열지 못했습니다. 게임에서 바로 해 보세요.';
+    }
+    busy = false; button.removeAttribute('aria-disabled');
+  });
+});
 
 /* 고치기 전과 후: 읽고 있는 사례의 장면을 보여 준다 */
 near($('.lab'), '900px', async () => {
@@ -119,13 +162,15 @@ near($('.lab'), '900px', async () => {
   const pose = { run: .5, fall: 3.2, wolf: 1.6 };
   let scene, on = '';
   const freeze = () => { scene.show(on); for (let i = pose[on] * 30; i > 0; i--) scene.advance(1 / 30); scene.draw(); };
+  // 고블린은 쓰러지기 직전부터 보여 준다. 처음 1.4초는 두 쪽이 똑같다
+  const show = () => { scene.show(on); if (on === 'fall') for (let i = 0; i < 42; i++) scene.advance(1 / 30); };
   const pick = li => {
     if (on === li.dataset.case) return;
     on = li.dataset.case;
     steps.forEach(s => s.classList.toggle('on', s === li));
     for (const side of ['before', 'after']) $(`[data-say=${side}]`, stage).textContent = li.dataset[side];
     picture.src = `img/lab-${on}.webp`;
-    if (scene) moving ? scene.show(on) : freeze();
+    if (scene) moving ? show() : freeze();
   };
   const middle = () => {
     const y = small.matches ? stage.offsetHeight + (innerHeight - stage.offsetHeight) * .45 : innerHeight * .5;
@@ -239,7 +284,7 @@ if (!still.matches && !small.matches) {
     const link = event.target.closest('a[data-play]');
     if (!link || !inPage.matches || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault(); from = link;
-    const name = $('h3', link.closest('.game')).textContent, frame = document.createElement('iframe');
+    const name = link.dataset.name || $('h3', link.closest('.game')).textContent, frame = document.createElement('iframe');
     frame.title = name;
     frame.allow = 'autoplay; fullscreen; camera; gamepad';
     frame.src = link.href;

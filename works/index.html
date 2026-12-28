@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="게임 클라이언트 개발자 고성종이 AI로 만든 웹 게임 네 편과, AI가 만든 결과를 재고 고친 과정.">
+  <meta name="description" content="게임 클라이언트 개발자 고성종이 AI로 만든 웹 게임 다섯 편과, AI가 만든 결과를 재고 고친 과정.">
   <meta name="theme-color" content="#1b45bd">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kosj.github.io/Resume/works/">
-  <meta property="og:title" content="AI로 만든 웹 게임 네 편 | 고성종">
+  <meta property="og:title" content="AI로 만든 웹 게임 다섯 편 | 고성종">
   <meta property="og:description" content="설치 없이 바로 플레이하고, AI가 만든 결과를 어떻게 재고 고쳤는지 볼 수 있습니다.">
   <meta property="og:image" content="https://kosj.github.io/Resume/works/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <title>AI로 만든 웹 게임 네 편 | 고성종</title>
+  <title>AI로 만든 웹 게임 다섯 편 | 고성종</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,13 +34,14 @@
       <nav aria-label="주요 메뉴"><a href="../">이력서</a><a href="../assets/ko-seongjong-resume.pdf" download>PDF 받기</a></nav>
     </header>
     <div class="hero-copy">
-      <h1 id="title">AI로 5주 동안 만든<br>게임 네 편입니다</h1>
-      <p>제노니아 시리즈 클라이언트 리드와 NC TD를 거친 고성종입니다. 무엇을 만들고 어디까지 고칠지는 제가 정했고, 코드와 3D 모델, 소리는 AI로 만들었습니다. 어긋난 곳은 측정해 고쳤습니다.</p>
-      <p class="actions"><a class="btn gold" href="#reel">게임 고르기</a><a class="btn line" href="#fixes">AI 결과를 고친 과정</a></p>
+      <h1 id="title">AI로 만든<br>게임 다섯 편입니다</h1>
+      <p>제노니아 시리즈 클라이언트 리드와 NC 클라이언트·서버 리드(TD)를 거친 고성종입니다. 무엇을 만들고 어디까지 다듬을지는 제가 정했고, 코드와 그림, 3D 모델, 소리는 AI로 만들었습니다.</p>
+      <p class="actions"><a class="btn gold" href="#reel">게임 고르기</a><a class="btn line" href="#fields">만든 과정 보기</a></p>
+      <ul class="five" aria-label="게임 바로 고르기"><li><a href="#reel" data-pick="0"><img src="img/thumb-rune-bastion.webp" width="240" height="150" alt=""><span>룬 바스티온</span></a></li><li><a href="#reel" data-pick="1"><img src="img/thumb-zombie-buster.webp" width="240" height="150" alt=""><span>Zombie Buster</span></a></li><li><a href="#reel" data-pick="2"><img src="img/thumb-cozy-acres.webp" width="240" height="150" alt=""><span>Cozy Acres</span></a></li><li><a href="#reel" data-pick="3"><img src="img/thumb-mumyeonggeom.webp" width="240" height="150" alt=""><span>무명검</span></a></li><li><a href="#reel" data-pick="4"><img src="img/thumb-gawibawi-beat.webp" width="240" height="150" alt=""><span>가위바위비트!</span></a></li></ul>
     </div>
     <div class="wipe">
             <span class="wipe-line" aria-hidden="true"></span>
-            <input type="range" min="0" max="100" value="59" step="0.1" aria-label="3D 메시와 완성된 모습의 경계 옮기기">
+            <input type="range" min="0" max="100" value="52" step="0.1" aria-label="3D 메시와 완성된 모습의 경계 옮기기">
             <span class="wipe-tag before" aria-hidden="true">3D 메시</span>
             <span class="wipe-tag after" aria-hidden="true">완성된 모습</span>
           </div>
@@ -50,8 +51,8 @@
   <main>
     <section id="games" class="games" aria-labelledby="games-title">
       <div class="games-head">
-        <h2 id="games-title">장르가 다른 네 편</h2>
-        <p>11월 23일부터 12월 27일까지 커밋 222번으로 만든 개인 프로젝트입니다. 영상은 모두 실제 플레이 화면이고, 기간과 횟수는 2026년 공개 저장소의 커밋 기록입니다.</p>
+        <h2 id="games-title">장르가 다른 다섯 편</h2>
+        <p>2026년 6월부터 12월까지 커밋 1,027번으로 만든 개인 프로젝트입니다. 영상은 모두 실제 게임 화면이고, 설치 없이 웹에서 바로 할 수 있습니다.</p>
       </div>
       <div class="reel" id="reel">
         <article class="game on" style="--c:#173f16">
@@ -64,6 +65,18 @@
               <dl><dt>기술</dt><dd>Godot 4.7, 첫 전투에 필요한 데이터만 먼저 로딩</dd><dt>조작</dt><dd>마우스, 터치</dd><dt>제작</dt><dd>11월 23일~12월 27일, 커밋 94번</dd></dl>
             </div>
             <p class="actions"><a class="btn gold" data-play href="https://kosj.github.io/rune-bastion-defence/">플레이</a><a class="btn line" href="https://github.com/kosj/rune-bastion-defence">소스 코드</a></p>
+          </div>
+        </article>
+        <article class="game" style="--c:#4a1518">
+          <img class="strip" src="img/strip-zombie.webp" width="420" height="1280" alt="" loading="lazy">
+          <div class="film"><video muted loop playsinline preload="none" poster="img/zombie-buster.webp" style="background-image:url(img/zombie-buster.webp)" width="1120" height="630" aria-hidden="true"><source src="video/zombie-buster.webm" type="video/webm"><source src="video/zombie-buster.mp4" type="video/mp4"></video></div>
+          <div class="game-text">
+            <div class="game-name"><p class="genre">좀비 생존 액션</p><h3>Zombie Buster</h3></div>
+            <div class="more">
+              <p>자동으로 나가는 무기를 모으고 진화시키며 20분을 버팁니다. 생존자 4명과 전장 4곳, 무기 38종이 있습니다.</p>
+              <dl><dt>기술</dt><dd>Godot 4.3, 웹 게임 데이터를 15MB 안으로 유지</dd><dt>조작</dt><dd>키보드, 마우스, 터치</dd><dt>제작</dt><dd>6월 14일~12월 24일, 커밋 805번</dd></dl>
+            </div>
+            <p class="actions"><a class="btn gold" data-play href="https://kosj.github.io/game_action_defence_deploy/">플레이</a></p>
           </div>
         </article>
         <article class="game" style="--c:#4a2c12">
@@ -94,22 +107,83 @@
           <img class="strip" src="img/strip-gawibawi.webp" width="420" height="1280" alt="" loading="lazy">
           <div class="film"><video muted loop playsinline preload="none" poster="img/gawibawi-beat.webp" style="background-image:url(img/gawibawi-beat.webp)" width="1120" height="630" aria-hidden="true"><source src="video/gawibawi-beat.webm" type="video/webm"><source src="video/gawibawi-beat.mp4" type="video/mp4"></video></div>
           <div class="game-text">
-            <div class="game-name"><p class="genre">웹캠 리듬 게임</p><h3>가위바위비트!</h3></div>
+            <div class="game-name"><p class="genre">모션 캡처 리듬 게임</p><h3>가위바위비트!</h3></div>
             <div class="more">
-              <p>카메라 앞에서 가위, 바위, 보를 내어 박자에 맞춰 노트를 칩니다. 카메라 없이 키보드로도 할 수 있습니다.</p>
+              <p>웹캠이 손의 관절을 읽습니다. 가위, 바위, 보를 박자에 맞춰 내면 노트가 터집니다.</p>
               <dl><dt>기술</dt><dd>MediaPipe 손 인식, 영상은 기기 밖으로 보내지 않음</dd><dt>조작</dt><dd>웹캠, 키보드, 터치</dd><dt>제작</dt><dd>12월 9일~27일, 커밋 24번</dd></dl>
             </div>
             <p class="actions"><a class="btn gold" data-play href="https://kosj.github.io/gawibawi-beat/?lang=ko">플레이</a><a class="btn line" href="https://github.com/kosj/gawibawi-beat">소스 코드</a></p>
           </div>
         </article>
       </div>
-      <div class="games-foot"><p>3D 게임은 수십 MB 이상을 내려받으니 Wi-Fi에서 여는 편이 좋습니다. 게임에서는 소리가 납니다.</p><button class="motion" type="button"></button></div>
+      <div class="games-foot"><p>3D 게임은 수십 MB 이상을 내려받으니 Wi-Fi에서 여는 편이 좋습니다. 게임에서는 소리가 납니다. Zombie Buster의 소스 코드는 공개하지 않았습니다.</p><button class="motion word" type="button"></button></div>
+    </section>
+
+    <section id="hand" class="hand" aria-labelledby="hand-title">
+      <div class="hand-stage">
+        <canvas role="img" aria-label="왼쪽은 카메라에 비친 손, 오른쪽은 인식기가 그 손에서 찾은 관절 21개"></canvas>
+        <video muted playsinline hidden></video>
+        <div class="wipe">
+            <span class="wipe-line" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="50" step="0.1" aria-label="카메라 화면과 찾은 관절의 경계 옮기기">
+            <span class="wipe-tag before" aria-hidden="true">카메라 화면</span>
+            <span class="wipe-tag after" aria-hidden="true">찾은 관절</span>
+          </div>
+        <button class="motion" type="button"></button>
+      </div>
+      <div class="hand-copy">
+        <h2 id="hand-title">카메라로 손을<br>모션 캡처합니다</h2>
+        <p>가위바위비트!는 손동작으로 치는 리듬 게임입니다. 웹캠 화면에서 손마다 관절 21개를 찾고, 손가락이 펴진 정도를 재서 가위바위보를 가립니다.</p>
+        <div class="reading" aria-hidden="true">
+          <p class="sign" data-sign="s"><i></i><b>가위</b></p>
+          <dl><div><dt>검지</dt><dd><i></i><b>1.36</b></dd></div><div><dt>중지</dt><dd><i></i><b>1.40</b></dd></div><div><dt>약지</dt><dd><i></i><b>0.74</b></dd></div><div><dt>새끼</dt><dd><i></i><b>0.73</b></dd></div></dl>
+          <p class="rule-line">흰 선 1.14를 넘으면 편 손가락입니다</p>
+        </div>
+        <p class="actions"><button class="btn gold" type="button" data-camera>내 손으로 해 보기</button><a class="btn line" data-play data-name="가위바위비트!" href="https://kosj.github.io/gawibawi-beat/?lang=ko">게임 하기</a></p>
+        <p class="hand-note" role="status" data-note>카메라 영상은 이 기기 안에서만 쓰고 보내지 않습니다. 인식기 약 14MB를 처음 한 번 받습니다.</p>
+      </div>
+      <ul class="hand-facts">
+        <li><b>23<small>ms</small> → 15<small>ms</small></b><h3>박자를 놓치지 않게</h3><p>인식은 초당 15~30번뿐입니다. 손가락이 펴진 순간을 앞뒤 화면에서 계산해, 타이밍 오차의 흔들림을 줄였습니다.</p></li>
+        <li><b>43<small>%</small> → 79<small>%</small></b><h3>뿌연 빛에서도</h3><p>손을 못 찾으면 대비를 높인 화면으로 다시 찾습니다. 흰빛이 80% 섞인 화면에서 손 모양을 맞힌 비율입니다.</p></li>
+        <li><b>GPU → CPU</b><h3>손을 못 찾는 휴대폰에서도</h3><p>일부 휴대폰은 오류 없이 손만 못 찾습니다. 시작할 때 손 사진으로 스스로 시험하고, 실패하면 처리 방식을 바꿉니다.</p></li>
+      </ul>
+      <p class="hand-fine">이 화면과 게임 영상의 손은 <a href="https://github.com/google-ai-edge/mediapipe">MediaPipe</a> 시험 사진이고, 관절과 숫자는 게임의 인식기가 찾은 값입니다. 측정 기록은 <a href="https://github.com/kosj/gawibawi-beat#readme">게임 저장소</a>에 있습니다.</p>
+    </section>
+
+    <section id="fields" class="fields" aria-labelledby="fields-title">
+      <div class="fields-head">
+        <h2 id="fields-title">분야마다 AI에 맡긴 일과<br>확인한 방법</h2>
+        <p>방향을 정하고 결과를 판단하는 일은 제가, 만드는 일은 AI가 했습니다. 그래서 공개 저장소의 커밋에는 작성자가 Claude로 적혀 있습니다.</p>
+      </div>
+      <ul>
+        <li><span class="shot log" aria-hidden="true"><b>$ tools/check_land.sh</b>
+level 0 greenvale: plots 12 … <i>ok</i>
+level 1 twinfords: plots 14 … <i>ok</i>
+level 2 frostwind: plots 14 … <i>ok</i>
+level 3 moonwood: plots 15 … <i>ok</i>
+level 4 trollgorge: plots 16 … <i>ok</i>
+level 5 citadel: plots 18 … <i>ok</i>
+level 6 falls: plots 16 … <i>ok</i>
+level 7 temple: plots 17 … <i>ok</i>
+level 8 harbor: plots 16 … <i>ok</i>
+level 9 capital: plots 18 … <i>ok</i>
+level 10 hollow: plots 16 … <i>ok</i></span>
+          <div><h3>코드</h3><dl><dt>Claude Code</dt><dd>게임과 도구, 검사 코드를 작성</dd><dt>확인한 방법</dt><dd>자동 플레이와 CI로 고칠 때마다 게임 전체를 확인</dd></dl></div></li>
+        <li><img class="shot" src="img/field-model.webp" width="560" height="700" alt="" loading="lazy">
+          <div><h3>3D 모델</h3><dl><dt>VARCO 3D</dt><dd>원화에서 메시와 텍스처를 생성</dd><dt>확인한 방법</dt><dd>가까운 화면에서 오차 1픽셀 안으로 면을 줄이고, 잘못된 금속값을 수정</dd></dl></div></li>
+        <li><img class="shot" src="img/field-motion.webp" width="560" height="700" alt="" loading="lazy">
+          <div><h3>동작</h3><dl><dt>VARCO 3D</dt><dd>뼈대와 애니메이션을 생성</dd><dt>확인한 방법</dt><dd>방향과 발 미끄러짐을 재서 맞추고, 떨림을 없애 초당 120프레임으로 보간</dd></dl></div></li>
+        <li><img class="shot" src="img/field-art.webp" width="560" height="700" alt="" loading="lazy">
+          <div><h3>그림</h3><dl><dt>VARCO, ElevenLabs</dt><dd>배경과 인물, 이야기 장면을 생성</dd><dt>확인한 방법</dt><dd>캐릭터 시트를 참조로 넣어 얼굴과 옷을 유지하고, 게임 크기에 맞게 다시 저장</dd></dl></div></li>
+        <li><span class="shot sound" aria-hidden="true"><svg viewBox="0 0 313 124"><path d="M6.0 20.2V103.8M12.4 11.9V112.1M18.8 14.4V109.6M25.2 14.4V109.6M31.6 19.7V104.3M38.0 13.5V110.5M44.4 13.6V110.4M50.8 11.4V112.6M57.2 12.0V112.0M63.6 20.1V103.9M70.0 13.7V110.3M76.4 11.1V112.9M82.8 18.1V105.9M89.2 19.4V104.6M95.6 13.5V110.5M102.0 12.7V111.3M108.4 15.8V108.2M114.8 34.8V89.2M121.2 20.8V103.2M127.6 29.8V94.2M134.0 22.9V101.1M140.4 23.2V100.8M146.8 17.8V106.2M153.2 19.1V104.9M159.6 20.2V103.8M166.0 25.8V98.2M172.4 28.4V95.6M178.8 25.9V98.1M185.2 16.2V107.8M191.6 25.9V98.1M198.0 19.2V104.8M204.4 25.7V98.3M210.8 23.0V101.0M217.2 30.7V93.3M223.6 21.0V103.0M230.0 17.6V106.4M236.4 17.6V106.4M242.8 15.6V108.4M249.2 28.8V95.2M255.6 16.9V107.1M262.0 19.9V104.1M268.4 20.0V104.0M274.8 24.1V99.9M281.2 10.0V114.0M287.6 26.1V97.9M294.0 12.3V111.7M300.4 18.0V106.0M306.8 24.7V99.3"/></svg></span>
+          <div><h3>소리</h3><dl><dt>ElevenLabs, VARCO Sound</dt><dd>음악과 효과음, 음성을 생성</dd><dt>확인한 방법</dt><dd>무음을 자르고 음량을 맞추고, 음성 크기에 따라 입 모양을 연결</dd></dl></div></li>
+      </ul>
     </section>
 
     <section id="fixes" class="fixes" aria-labelledby="fixes-title">
       <div class="fixes-head">
-        <h2 id="fixes-title">AI가 만든 동작, 고치기 전과 후</h2>
-        <p>룬 바스티온의 캐릭터는 AI가 메시와 뼈대, 동작까지 만들었습니다. 그대로 넣으면 이렇게 어긋납니다. 아래 화면은 게임에 든 모델과 동작을 실시간으로 그린 것입니다.</p>
+        <h2 id="fixes-title">어긋난 동작은<br>숫자로 찾습니다</h2>
+        <p>룬 바스티온의 캐릭터는 AI가 메시와 뼈대, 동작까지 만들었습니다. 그대로 넣으면 이렇게 어긋납니다. 아래 화면은 게임에 들어간 모델과 동작을 실시간으로 그린 것입니다.</p>
       </div>
       <div class="lab">
         <div class="lab-stage">
@@ -124,21 +198,21 @@
             <p class="gauge">90°</p>
             <h3>앞으로 가는데 옆을 본다</h3>
             <p>AI가 만든 달리기는 몸이 진행 방향에서 90도 돌아가 있습니다. 모델을 통째로 돌려 맞췄더니 출발하고 멈출 때마다 몸이 휙 돌아, 병사는 평균 45도 어긋났습니다.</p>
-            <p class="fix"><strong>고친 방법</strong> 달리는 방향과 몸 방향의 차이를 재는 검사를 만들고, 동작 데이터 안의 골반을 90도 돌려 저장했습니다. 병사의 평균 차이가 10도로 줄었습니다.</p>
+            <p class="fix"><strong>해결</strong> 달리는 방향과 몸 방향의 차이를 재는 검사를 만들고, 동작 데이터 안의 골반을 90도 돌려 저장했습니다. 병사의 평균 차이가 10도로 줄었습니다.</p>
             <p class="src"><a href="https://github.com/kosj/rune-bastion-defence/commit/f18dba1">12월 3일 커밋 기록</a></p>
           </li>
           <li data-case="fall" data-before="다시 일어납니다" data-after="쓰러진 채 멈춥니다">
             <p class="gauge">0.06초</p>
             <h3>쓰러진 고블린이 다시 일어난다</h3>
             <p>환호하는 영웅 앞에서 고블린이 팔을 벌리고 다시 일어섰습니다. 사망 동작이 반복 재생용으로 나와, 마지막 0.06초에 처음 선 자세로 되돌아갔기 때문입니다.</p>
-            <p class="fix"><strong>고친 방법</strong> 몸이 마지막으로 바닥에 있던 순간을 찾아 동작을 자르고, 그 자세에서 멈춥니다. 모든 사망 동작에 자동으로 적용됩니다.</p>
+            <p class="fix"><strong>해결</strong> 몸이 마지막으로 바닥에 있던 순간을 찾아 동작을 자르고, 그 자세에서 멈춥니다. 모든 사망 동작에 자동으로 적용됩니다.</p>
             <p class="src"><a href="https://github.com/kosj/rune-bastion-defence/commit/a381035">12월 10일 커밋 기록</a></p>
           </li>
           <li data-case="wolf" data-before="디딘 발이 길게 끌립니다" data-after="디딘 자리에 멈춥니다">
             <p class="gauge">3.7배</p>
             <h3>늑대의 발이 땅에서 미끄러진다</h3>
             <p>늑대는 초당 3.9m를 가는데, 발은 그보다 3.7배 빠르게 땅을 긁었습니다. 걸음 폭이 큰 동작을 빠르게 돌린 탓입니다.</p>
-            <p class="fix"><strong>고친 방법</strong> 이동 속도에 맞춰 재생 속도를 1.64배에서 0.5배로 낮췄습니다. 노란 자국은 왼쪽 앞발이 땅에 닿아 있던 자리이고, 화면은 0.4배속입니다.</p>
+            <p class="fix"><strong>해결</strong> 이동 속도에 맞춰 재생 속도를 1.64배에서 0.5배로 낮췄습니다. 노란 자국은 왼쪽 앞발이 땅에 닿아 있던 자리이고, 화면은 0.4배속입니다.</p>
             <p class="src"><a href="https://github.com/kosj/rune-bastion-defence/commit/4f575d7">12월 5일 커밋 기록</a></p>
           </li>
         </ol>
@@ -147,12 +221,12 @@
 
     <section class="redo" aria-labelledby="redo-title">
       <div class="redo-head">
-        <h2 id="redo-title">결과를 보고<br>다시 고친 화면들</h2>
-        <p>AI가 만든 화면을 보고, 무엇이 부족한지 적어 다시 맡겼습니다. 그 기록은 공개 저장소에 남아 있습니다.</p>
+        <h2 id="redo-title">무엇이 부족한지 적으면<br>이렇게 바뀝니다</h2>
+        <p>왼쪽은 예전 버전, 오른쪽은 다시 맡긴 뒤의 버전입니다. 두 버전의 게임을 같은 자리에서 찍었습니다. 손잡이를 옮겨 비교해 보세요.</p>
       </div>
       <div class="cmp stage" data-redo>
-        <img src="img/ui-before.webp" width="1600" height="900" loading="lazy" alt="납작한 석판으로 된 이전 UI">
-        <img class="over" src="img/ui-after.webp" width="1600" height="900" loading="lazy" alt="금테와 입체 버튼을 두른 새 UI">
+        <img src="img/zombie-before.webp" width="1600" height="900" loading="lazy" alt="회색 바닥에 차선만 있는 이전 도심 전장">
+        <img class="over" src="img/zombie-after.webp" width="1600" height="900" loading="lazy" alt="부서진 상점과 경찰차, 가로등이 들어선 지금의 도심 전장">
         <div class="wipe">
             <span class="wipe-line" aria-hidden="true"></span>
             <input type="range" min="0" max="100" value="50" step="0.1" aria-label="고치기 전과 뒤의 경계 옮기기">
@@ -160,8 +234,13 @@
             <span class="wipe-tag after" aria-hidden="true">고친 뒤</span>
           </div>
       </div>
-      <div class="redo-tabs" role="group" aria-label="비교할 화면"><button type="button" data-shot="ui" data-home="0.5" data-from="11월 26일" data-to="11월 27일" data-a="납작한 석판으로 된 이전 UI" data-b="금테와 입체 버튼을 두른 새 UI" aria-pressed="true">게임 UI</button><button type="button" data-shot="falls" data-home="0.3" data-from="11월 24일" data-to="12월 27일" data-a="평평한 풀밭에 길만 있는 처음 지형" data-b="같은 자리에 절벽과 폭포, 웅덩이가 생긴 지금 지형" aria-pressed="false">통곡의 폭포</button><button type="button" data-shot="citadel" data-home="0.16" data-from="11월 24일" data-to="12월 27일" data-a="들판 색만 어두운 처음 지형" data-b="언덕 위에 성채가 서고 용암이 흐르는 지금 지형" aria-pressed="false">검은 성채</button><button type="button" data-shot="tool" data-home="0.435" data-from="12월 3일" data-to="12월 27일" data-a="괭이를 어깨에 메고 선 농부" data-b="괭이를 손에 쥐고 옆으로 세워 든 농부. 얼굴의 얼룩도 없어졌다" aria-pressed="false">농부의 도구</button></div>
-      <div class="chain" data-chain="ui">
+      <div class="redo-tabs" role="group" aria-label="비교할 화면"><button type="button" data-shot="zombie" data-home="0.5" data-from="9월 30일" data-to="12월 24일" data-a="회색 바닥에 차선만 있는 이전 도심 전장" data-b="부서진 상점과 경찰차, 가로등이 들어선 지금의 도심 전장" aria-pressed="true">좀비 전장</button><button type="button" data-shot="ui" data-home="0.5" data-from="11월 26일" data-to="11월 27일" data-a="납작한 석판으로 된 이전 UI" data-b="금테와 입체 버튼을 두른 새 UI" aria-pressed="false">게임 UI</button><button type="button" data-shot="falls" data-home="0.3" data-from="11월 24일" data-to="12월 27일" data-a="평평한 풀밭에 길만 있는 처음 지형" data-b="같은 자리에 절벽과 폭포, 웅덩이가 생긴 지금 지형" aria-pressed="false">통곡의 폭포</button><button type="button" data-shot="citadel" data-home="0.16" data-from="11월 24일" data-to="12월 27일" data-a="들판 색만 어두운 처음 지형" data-b="언덕 위에 성채가 서고 용암이 흐르는 지금 지형" aria-pressed="false">검은 성채</button></div>
+      <div class="chain" data-chain="zombie">
+        <div><h3>고치기 전</h3><p>회색 바닥에 차선만 있었습니다. 좀비가 작아 종류를 알아보기 어려웠습니다.</p></div>
+        <div class="ask"><p>같은 전장, 같은 무기, 남은 시간 14분 54초</p><small>두 버전의 게임을 직접 실행해 같은 순간을 찍었습니다.</small></div>
+        <div><h3>고친 뒤</h3><p>무너진 상점과 경찰차가 길을 나누고, 좀비는 옷차림과 덩치로 구분됩니다. 체력과 장비 표시는 전장을 가리지 않게 줄였습니다.</p></div>
+      </div>
+      <div class="chain" data-chain="ui" hidden>
         <div><h3>고치기 전</h3><p>납작한 석판에 색 버튼만 얹은 UI였습니다.</p></div>
         <blockquote cite="https://github.com/kosj/rune-bastion-defence/commit/b559401"><p>앱 같고 AA 게임으로는 부족하다</p><footer>피드백 · <a href="https://github.com/kosj/rune-bastion-defence/commit/b559401">11월 27일 커밋 기록</a></footer></blockquote>
         <div><h3>고친 뒤</h3><p>같은 장르 게임들의 공통 관례를 참고해 재질을 바꿨습니다. 금테 석판과 입체 버튼, 강철 메달을 코드로 그립니다.</p></div>
@@ -172,14 +251,9 @@
         <div><h3>고친 뒤</h3><p>“더 멋지게” 대신 맞고 틀림을 판정할 수 있는 기준을 적었습니다. AI가 절벽과 폭포, 웅덩이를 새로 새겼습니다.</p></div>
       </div>
       <div class="chain" data-chain="citadel" hidden>
-        <div><h3>고치기 전</h3><p>점령당한 요새인데 앞 지역과 색만 달랐습니다.</p></div>
-        <blockquote cite="https://github.com/kosj/rune-bastion-defence/blob/main/docs/QUALITY.md"><p>이름에 나오는 것(호수·폭포·협곡·용암·항구)이 맵에 있는지, 그림만 보고 지역을 구분할 수 있는지</p><footer>점검 기준 · <a href="https://github.com/kosj/rune-bastion-defence/blob/main/docs/QUALITY.md">완성도 점검표</a></footer></blockquote>
-        <div><h3>고친 뒤</h3><p>언덕 위에 성채가 서고 용암이 흐릅니다. 작은 그림만 봐도 어느 지역인지 구분됩니다.</p></div>
-      </div>
-      <div class="chain" data-chain="tool" hidden>
-        <div><h3>고치기 전</h3><p>괭이를 어깨에 멨고, 얼굴에는 얼룩이 있었습니다.</p></div>
-        <blockquote cite="https://github.com/kosj/-cozy-acres/commit/9f280be"><p>등에 꽂힌 막대처럼 보이고</p><footer>커밋에 적은 문제 · <a href="https://github.com/kosj/-cozy-acres/commit/9f280be">12월 4일 커밋 기록</a></footer></blockquote>
-        <div><h3>고친 뒤</h3><p>게임 카메라가 보는 앞쪽 위에서 알아보도록 괭이를 손에 세워 들었습니다. 얼룩은 텍스처를 무손실로 바꿔 없앴습니다.</p></div>
+        <div><h3>고치기 전</h3><p>이름은 성채인데 성이 없었습니다. 맵이 어두워 그림자도 새까맸습니다.</p></div>
+        <blockquote cite="https://github.com/kosj/rune-bastion-defence#readme"><p>그림자가 새까맣고 적이 길에 묻혔습니다</p><footer>작업 기록에 적은 문제 · <a href="https://github.com/kosj/rune-bastion-defence#readme">어두운 지역의 유닛 조명</a></footer></blockquote>
+        <div><h3>고친 뒤</h3><p>언덕 위에 성채가 서고 용암이 흐릅니다. 유닛에만 닿는 조명을 더해 어두운 맵에서도 적이 보입니다.</p></div>
       </div>
     </section>
 
@@ -198,11 +272,11 @@
         </div>
       </div>
       <dl class="orders">
-        <div><dt>3D 모델 주문</dt><dd>처음부터 적은 면으로 받으면 각이 집니다. 크게 받아서 줄입니다.<q cite="https://github.com/kosj/rune-bastion-defence/blob/main/CLAUDE.md">원화에서 무기를 지우고(빈손 T자), 4만 삼각형으로 받아 TRIS=로 줄입니다. 6~7천으로 바로 주문하면 면이 각집니다.</q></dd></div>
-        <div><dt>용량 줄이기</dt><dd>가장 가까운 화면에서 전후를 비교해, 차이가 보이지 않을 때만 줄입니다.<q cite="https://github.com/kosj/rune-bastion-defence/blob/main/CLAUDE.md">품질을 떨어뜨리는 최적화는 하지 않습니다. (…) 50dB 이상, 8단계 넘게 바뀐 픽셀 0.1% 미만</q></dd></div>
-        <div><dt>끝났다고 말하는 조건</dt><dd>코드를 올린 데서 멈추지 않고, 배포까지 성공했는지 봅니다.<q cite="https://github.com/kosj/rune-bastion-defence/blob/main/CLAUDE.md">(…) CI가 성공했는지 꼭 확인합니다(2026-12-14에는 청크 예산 초과로 배포가 멈췄는데 아무도 몰랐습니다).</q></dd></div>
+        <div><dt>3D 모델 주문</dt><dd>처음부터 적은 면으로 받으면 각이 집니다. 4만 삼각형으로 크게 받아서 줄입니다.</dd></div>
+        <div><dt>용량 줄이기</dt><dd>가장 가까운 화면에서 전후를 비교해, 눈에 띄게 바뀐 픽셀이 0.1%보다 적을 때만 줄입니다.</dd></div>
+        <div><dt>끝났다고 말하는 조건</dt><dd>코드를 올린 데서 멈추지 않고, 배포까지 성공했는지 봅니다. 12월 14일에는 배포가 멈춘 것을 아무도 몰랐습니다.</dd></div>
       </dl>
-      <p class="fine">따옴표 안은 룬 바스티온의 공개 지침과 점검표에서 그대로 옮긴 문장이고, (…)는 줄인 곳입니다.</p>
+      <p class="fine">룬 바스티온의 공개 작업 지침에서 뽑은 규칙입니다. 따옴표 안은 원문 그대로이고, (…)는 줄인 곳입니다.</p>
     </section>
 
     <section class="probe" aria-labelledby="probe-title">
@@ -221,23 +295,27 @@
       </dl>
       <div class="probe-copy">
         <div>
-          <p>무명검의 검사기는 3D 전투를 1/30초씩 진행하며 뼈와 칼날 위치를 읽습니다. 위 영상의 선과 숫자는 실제 전투에서 뽑은 값이고, 길이는 모델 단위입니다. 빨간 구간에 들어가면 실패입니다.</p>
-          <figure class="sheet"><a href="img/qa-sheet.webp" aria-label="검사 결과지 크게 보기"><img src="img/qa-sheet.webp" width="1200" height="675" loading="lazy" alt="전투 장면 아홉 장을 시간 순서로 늘어놓고, 칼이 오간 다섯 장에 빨간 테두리를 두른 검사 결과지"></a><figcaption>검사기가 남긴 결과지의 일부입니다. 빨간 테두리는 막거나 피한 순간이고, 이 전투는 모든 기준을 통과했습니다.</figcaption></figure>
-          <p class="src"><a href="https://github.com/kosj/mumyeonggeom/blob/main/battle-src/battle_qa.py">검사기 코드</a></p>
+          <p>무명검의 검사기는 3D 전투를 1/30초씩 진행하며 뼈와 칼날 위치를 읽습니다. 위 영상의 선과 숫자는 실제 전투에서 뽑은 값이고, 길이는 모델 단위입니다.</p>
+          <h3>놓친 문제는 검사 기준에 더합니다</h3>
+          <div class="pair bare">
+            <figure><img src="img/bare-before.webp" width="900" height="720" loading="lazy" alt="맹주가 빈손으로 칼을 휘두르는 동작을 하는 장면"><figcaption class="tag-before">12월 16일<b>빈손으로 휘두릅니다</b></figcaption></figure>
+            <figure><img src="img/bare-after.webp" width="900" height="720" loading="lazy" alt="맹주가 도를 높이 들어 내려치려는 장면"><figcaption class="tag-after">고친 뒤<b>도를 쥐고 휘두릅니다</b></figcaption></figure>
+          </div>
+          <p>마지막 전투에서 맹주가 빈손으로 칼을 휘둘렀는데 첫 검사는 이를 놓쳤습니다. 도를 쥐여 주고, 칼 없는 인물이 검 동작을 하면 실패하도록 기준을 더했습니다.</p>
+          <p class="src"><a href="https://github.com/kosj/mumyeonggeom/blob/main/battle-src/battle_qa.py">검사기 코드</a><a href="https://github.com/kosj/mumyeonggeom/commit/278ecef">기준을 더한 커밋</a></p>
         </div>
         <figure class="scores">
-          <figcaption>다른 문제도 재고 고쳤습니다 <span class="key"><i class="k-before"></i>고치기 전 <i class="k-after"></i>고친 뒤</span></figcaption>
+          <figcaption>느리고 놓치던 곳도 숫자로 줄였습니다 <span class="key"><i class="k-before"></i>고치기 전 <i class="k-after"></i>고친 뒤</span></figcaption>
           <table>
             <thead class="sr"><tr><th scope="col">항목</th><th scope="col">고치기 전</th><th scope="col">고친 뒤</th></tr></thead>
             <tbody>
               <tr style="--r:0"><th scope="row"><b>무명검</b> 전투 중 셰이더 컴파일<small>재질을 다시 쓰고, 불러오는 동안 미리 컴파일</small></th><td>29번</td><td>0번</td></tr>
               <tr style="--r:.202"><th scope="row"><b>무명검</b> 전투를 불러오는 시간<small>모델과 동작을 압축하고, 이야기가 나오는 동안 미리 받기</small></th><td>10.9초</td><td>2.2초</td></tr>
               <tr style="--r:.1"><th scope="row"><b>Cozy Acres</b> 마을을 내려받는 시간<small>휴대폰에서 마을에 못 들어가던 문제. 브라우저가 한 번에 받게 교체</small></th><td>40초</td><td>4초</td></tr>
-              <tr style="--r:.368"><th scope="row"><b>가위바위비트!</b> 뿌연 화면에서 손을 놓친 비율<small>손을 못 찾으면 대비를 보정한 화면으로 다시 찾기</small></th><td>57%</td><td>21%</td></tr>
               <tr style="--r:.287"><th scope="row"><b>무명검</b> 발이 미끄러진 거리 ÷ 몸이 간 거리<small>실제로 걸어 나가는 동작을 새로 받아 디딘 발을 고정</small></th><td>1.43</td><td>0.41</td></tr>
             </tbody>
           </table>
-          <p>막대는 고치기 전을 100으로 본 길이입니다. 모두 개발 환경에서 잰 값입니다. 측정 기록: <a href="https://github.com/kosj/mumyeonggeom#readme">무명검</a>, <a href="https://github.com/kosj/-cozy-acres/commit/872c929">Cozy Acres</a>, <a href="https://github.com/kosj/gawibawi-beat/commit/d3fdb16">가위바위비트!</a></p>
+          <p>막대는 고치기 전을 100으로 본 길이이고, 개발 환경에서 쟀습니다. 기록: <a href="https://github.com/kosj/mumyeonggeom#readme">무명검</a>, <a href="https://github.com/kosj/-cozy-acres/commit/872c929">Cozy Acres</a></p>
         </figure>
       </div>
     </section>
@@ -279,24 +357,6 @@
       <p class="route-note">Cozy Acres는 여기에 무작위로 조작하는 테스트와, 밸런스 계산기를 실제 게임과 맞춰 보는 검사가 더 있습니다.</p>
     </section>
 
-    <section class="roles" aria-labelledby="roles-title">
-      <div class="roles-head">
-        <h2 id="roles-title">분야마다 AI가 한 일,<br>제가 고친 일</h2>
-        <p>AI가 만든 결과는 이 과정을 거친 뒤에 게임에 들어갑니다.</p>
-      </div>
-      <table>
-        <thead><tr><th scope="col">분야</th><th scope="col">AI가 한 일</th><th scope="col">게임에 넣기 전에 고친 일</th></tr></thead>
-        <tbody>
-          <tr><th scope="row"><div class="who"><span class="pic code" aria-hidden="true">if y &lt;= down:
-  a.length = end
-  return</span>코드</div></th><td>Claude Code로 게임과 도구, 검사 코드 작성</td><td>자동 플레이와 CI 검사를 붙여, 고칠 때마다 게임 전체를 다시 확인</td></tr>
-          <tr><th scope="row"><div class="who"><img class="pic" src="img/row-model.webp" width="480" height="300" alt="" loading="lazy">3D 모델</div></th><td>VARCO 3D로 원화에서 메시와 텍스처 생성</td><td>가장 가까운 화면에서 오차 1픽셀 안으로 면을 줄이고, 돌과 천에 잘못 들어간 금속값을 바로잡음</td></tr>
-          <tr><th scope="row"><div class="who"><img class="pic" src="img/row-motion.webp" width="480" height="300" alt="" loading="lazy">동작</div></th><td>VARCO 3D로 뼈대와 애니메이션 생성</td><td>방향과 길이, 발 미끄러짐을 고치고, 떨림을 없애고 초당 120프레임으로 보간</td></tr>
-          <tr><th scope="row"><div class="who"><img class="pic" src="img/row-art.webp" width="480" height="300" alt="" loading="lazy">그림</div></th><td>VARCO와 ElevenLabs로 배경, 인물, 컷 생성</td><td>캐릭터 시트를 참조로 넣어 같은 얼굴과 옷을 유지하고, 배경은 절반 용량으로 다시 저장</td></tr>
-          <tr><th scope="row"><div class="who"><svg class="pic wave" viewBox="0 0 313 124" aria-hidden="true"><path d="M6.0 20.2V103.8M12.4 11.9V112.1M18.8 14.4V109.6M25.2 14.4V109.6M31.6 19.7V104.3M38.0 13.5V110.5M44.4 13.6V110.4M50.8 11.4V112.6M57.2 12.0V112.0M63.6 20.1V103.9M70.0 13.7V110.3M76.4 11.1V112.9M82.8 18.1V105.9M89.2 19.4V104.6M95.6 13.5V110.5M102.0 12.7V111.3M108.4 15.8V108.2M114.8 34.8V89.2M121.2 20.8V103.2M127.6 29.8V94.2M134.0 22.9V101.1M140.4 23.2V100.8M146.8 17.8V106.2M153.2 19.1V104.9M159.6 20.2V103.8M166.0 25.8V98.2M172.4 28.4V95.6M178.8 25.9V98.1M185.2 16.2V107.8M191.6 25.9V98.1M198.0 19.2V104.8M204.4 25.7V98.3M210.8 23.0V101.0M217.2 30.7V93.3M223.6 21.0V103.0M230.0 17.6V106.4M236.4 17.6V106.4M242.8 15.6V108.4M249.2 28.8V95.2M255.6 16.9V107.1M262.0 19.9V104.1M268.4 20.0V104.0M274.8 24.1V99.9M281.2 10.0V114.0M287.6 26.1V97.9M294.0 12.3V111.7M300.4 18.0V106.0M306.8 24.7V99.3"/></svg>소리</div></th><td>ElevenLabs와 VARCO Sound로 음악, 효과음, 음성 생성</td><td>무음을 자르고 음량을 맞추고, 음성 크기에 따라 입 모양이 움직이게 연결</td></tr>
-        </tbody>
-      </table>
-    </section>
   </main>
 
   <dialog class="player" aria-labelledby="player-title">
