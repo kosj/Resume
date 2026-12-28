@@ -1,5 +1,5 @@
 // 첫 화면: 같은 장면을 두 번 그린다. 왼쪽은 메시, 오른쪽은 완성된 게임 화면.
-import { THREE, Actor, prop, texture, lights, renderer, loop } from './kit.mjs';
+import { THREE, Actor, prop, texture, lights, renderer, loop, load, fit } from './kit.mjs';
 
 const BLUE = '#1b45bd';
 const smooth = THREE.MathUtils.smoothstep;
@@ -88,6 +88,8 @@ export async function hero(canvas, { small = false, still = false } = {}) {
   lights(scene, { size: 17, shadow: small ? 1024 : 2048 }).position.set(-11, 17, 12);
   scene.traverse(o => o.isLight && o.layers.enableAll());
 
+  // 차례로 기다리지 않게 쓸 모델을 한꺼번에 받기 시작한다
+  ['sword', small ? 'hero-s' : 'hero', small ? 'castle-s' : 'castle', 'tree', 'rocks', 'flowers', ...(small ? [] : ['mage', 'archer', 'pine', 'crystals', 'lamp'])].forEach(n => load(n).catch(() => {}));
   const [grass, dirt] = await Promise.all([texture('grass.webp'), texture('dirt.webp')]);
   const blades = tufts(small ? 900 : 2600);
   scene.add(...ground(grass, dirt), blades);
@@ -115,13 +117,14 @@ export async function hero(canvas, { small = false, still = false } = {}) {
   const cast = [['goblin', 1.25, 2.1], ['goblin', 1.35, 2.1], [small ? 'goblin' : 'wolf', small ? 1.3 : 1.7, small ? 2.1 : .5], ['goblin', 1.2, 2.1], ['footman', 1.55, 2], ['footman', 1.5, 2], ['footman', 1.55, 2]];
   const team = [], total = road.getLength() * .74, back = still ? 0 : small ? 5 : 11;
   // 첫 장면을 먼저 보여 주고, 달리는 무리는 받는 대로 왼쪽에서 들여보낸다
-  const crowd = () => Promise.all(cast.map(async ([name, scale, speed], i) => {
+  let coming = Promise.resolve();
+  const crowd = () => coming = Promise.all(cast.map(async ([name, scale, speed], i) => {
     const a = await Actor.make(name, { scale, ...(name === 'footman' ? { sword: .37, shield: .42 } : {}) });
     a.play('run', { from: i * .37, speed });
     a.body.rotation.y = name === 'wolf' ? 0 : Math.PI / 2;
     a.lane = [.35, -.45, .05, .5, .3, -.5, .15][i];
     a.at = [25.6, 24, 21.6, 20.2, 17, 15.8, 14.4][i] - back;
-    scene.add(a.root); team.push(a);
+    await R.compileAsync(a.root, camera, scene); scene.add(a.root); team.push(a);
   }));
 
   const fill = new THREE.MeshLambertMaterial({ color: '#2a5be0', emissive: '#12349c', polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
@@ -133,7 +136,7 @@ export async function hero(canvas, { small = false, still = false } = {}) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     state.w = w; state.h = h;
-    R.setSize(w, h, false);
+    fit(R, w, h);
     const a = camera.aspect = w / h;
     // 가로로 넓으면 멀리, 세로로 길면 기사 쪽으로 다가간다
     camera.fov = a > 1 ? 30 : 34;
@@ -142,6 +145,9 @@ export async function hero(canvas, { small = false, still = false } = {}) {
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(size).observe(canvas); size();
+  // 셰이더를 미리 준비해 첫 장면에서 화면이 멈칫하지 않게 한다
+  scene.background = day; scene.fog = haze; camera.layers.enable(1);
+  await R.compileAsync(scene, camera);
 
   function advance(dt) {
     clock.t += dt; blades.time.value = clock.t;
@@ -156,9 +162,12 @@ export async function hero(canvas, { small = false, still = false } = {}) {
       a.mixer.update(dt);
     }
   }
+  let turn = 0;
   function draw() {
     const { w, h } = state, x = Math.round(w * state.split);
     R.setScissorTest(false); R.clear();
+    // 그림자는 두 번에 한 번만 다시 그린다
+    R.shadowMap.autoUpdate = false; if (turn++ % 2 === 0) R.shadowMap.needsUpdate = true;
     R.setScissorTest(true);
     if (x < w) {
       R.setScissor(x, 0, w - x, h);
@@ -169,11 +178,9 @@ export async function hero(canvas, { small = false, still = false } = {}) {
       R.setScissor(0, 0, x, h);
       R.setClearColor(BLUE); R.clear();
       scene.background = null; scene.fog = ink; camera.layers.set(0); camera.layers.enable(2);
-      const auto = R.shadowMap.autoUpdate; R.shadowMap.autoUpdate = false;
       scene.overrideMaterial = fill; R.render(scene, camera);
       scene.overrideMaterial = wire; R.render(scene, camera);
-      R.shadowMap.autoUpdate = auto;
     }
   }
-  return { state, advance, draw, crowd, loop: (f, go) => loop(canvas, dt => { advance(dt); f?.(dt); draw(); }, go) };
+  return { state, advance, draw, crowd, loop: (f, go, fail) => loop(canvas, dt => { advance(dt); f?.(dt); draw(); }, go, { size, fail: () => { fail(); coming.catch(() => {}).then(() => { R.dispose(); R.forceContextLoss(); }); } }) };
 }

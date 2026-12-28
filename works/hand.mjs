@@ -14,6 +14,7 @@ export async function hand(stage, d, tell) {
   const canvas = stage.querySelector('canvas'), video = stage.querySelector('video'), g = canvas.getContext('2d');
   const load = async src => { const i = new Image(); i.src = src; await i.decode(); return i; };
   const [signs, ...shots] = await Promise.all([load('img/hand-signs.webp'), ...ORDER.map(k => load(`img/hand-${k}.webp`))]), photo = Object.fromEntries(ORDER.map((k, i) => [k, shots[i]]));
+  const soft = {};
   let W = 0, H = 0, dpr = 1, t = BEAT * 1.55, tracker = null, ratios = null, burst = null, was = '';
   const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = stage.clientWidth; H = stage.clientHeight; canvas.width = W * dpr; canvas.height = H * dpr; };
   const circle = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, 7); };
@@ -63,8 +64,17 @@ export async function hand(stage, d, tell) {
     const u = Math.min(H * .39, W * .42), mix = (a, b) => a + (b - a) * e, A = POSE[from], B = POSE[to], cx = W / 2, cy = H - PALM * u, r = u * .25, color = COLOR[now];
     // 사진과 관절이 함께 흔들린다
     const pose = () => { g.translate(cx, H); g.rotate(Math.sin(t * 1.7) * .045); const s = 1 + .035 * Math.exp(-Math.max(0, at - HIT) * 9) * (at >= HIT); g.scale(s, s); g.translate(-cx, -H + Math.sin(t * 2.3) * u * .012); };
+    // 그림자는 한 번만 번지게 그려 두고 쓴다. 장면마다 새로 번지게 하면 느리다
+    const shade = () => {
+      const [bx, by, bw, bh] = POSE[now].box, m = 60; let s = soft[now];
+      if (!s || s.u !== u || s.d !== dpr) {
+        s = soft[now] = Object.assign(document.createElement('canvas'), { u, d: dpr, width: (bw * u + m * 2) * dpr, height: (bh * u + m * 2) * dpr });
+        const c = s.getContext('2d'); c.scale(dpr, dpr); c.shadowColor = 'rgba(40,20,60,.4)'; c.shadowBlur = 30 * dpr; c.shadowOffsetX = 14 * dpr; c.drawImage(photo[now], m, m, bw * u, bh * u);
+      }
+      g.drawImage(s, cx + (SEAT[now][0] + bx) * u - m, H - SEAT[now][1] * u + by * u - m, bw * u + m * 2, bh * u + m * 2);
+    };
     const shot = () => { const [bx, by, bw, bh] = POSE[now].box; g.drawImage(photo[now], cx + (SEAT[now][0] + bx) * u, H - SEAT[now][1] * u + by * u, bw * u, bh * u); };
-    half(0, x, () => { wall(); pose(); g.shadowColor = 'rgba(40,20,60,.4)'; g.shadowBlur = 30 * dpr; g.shadowOffsetX = 14 * dpr; shot(); });
+    half(0, x, () => { wall(); pose(); shade(); });
     half(x, W - x, () => {
       night();
       g.save(); pose(); g.globalAlpha = .62; shot(); g.globalAlpha = 1;

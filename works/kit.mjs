@@ -24,6 +24,7 @@ export const load = name => {
 const images = new THREE.TextureLoader();
 export const texture = async name => {
   const map = await images.loadAsync(new URL(name, base).href);
+  await map.image.decode?.().catch(() => {});
   map.wrapS = map.wrapT = THREE.RepeatWrapping;
   map.colorSpace = THREE.SRGBColorSpace;
   map.anisotropy = 8;
@@ -105,6 +106,33 @@ export function lights(scene, { size = 16, shadow = 1024 } = {}) {
   return sun;
 }
 
+/* 느린 기기에서는 해상도를 낮춰 그린다. 가장 낮춰도 느리면 그리기를 그만두고 그림으로 바꾼다.
+   주소에 ?3d를 붙이면 화질을 낮추지 않고(시험과 촬영용), ?3d=auto는 자동 조절까지 켠 채로 3D를 켠다 */
+const STEPS = [1, .7, .5], PIXELS = 3e6, FULL = /[?&]3d(&|$)/.test(location.search);
+let level = 0;
+export function fit(r, w, h) {
+  const k = Math.min(devicePixelRatio, r.maxRatio, Math.sqrt(PIXELS / (w * h))) * STEPS[level];
+  if (Math.abs(k - r.getPixelRatio()) > .001) r.setPixelRatio(k);
+  r.setSize(w, h, false);
+}
+function governor({ size, fail }) {
+  let gaps = [], skip = 4, done = FULL, before = 0;
+  return {
+    rest() { gaps = []; skip = 4; },
+    add(gap) {
+      if (done || skip-- > 0) return;
+      gaps.push(gap);
+      if (gaps.length < 4 || gaps.length < 40 && gaps.reduce((a, b) => a + b) < 1500) return;
+      const mid = gaps.sort((a, b) => a - b)[gaps.length >> 1]; gaps = []; skip = 4;
+      if (mid > 250 || level === STEPS.length - 1 && mid > 80) { done = true; fail(); return; }
+      if (mid < 24) { before = 0; return; }
+      // 낮춰도 간격이 그대로면 화면이 원래 초당 30번만 바뀌는 것이므로 화질을 되돌린다
+      if (before && mid < 45 && mid > before * .9) { done = true; level = 0; size(); return; }
+      if (level < STEPS.length - 1) { before = mid; level++; size(); }
+    },
+  };
+}
+
 export function renderer(canvas, { alpha = false, max = 1.75 } = {}) {
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha, powerPreference: 'high-performance' });
   r.outputColorSpace = THREE.SRGBColorSpace;
@@ -112,22 +140,26 @@ export function renderer(canvas, { alpha = false, max = 1.75 } = {}) {
   r.toneMappingExposure = 1.05;
   r.shadowMap.enabled = true;
   r.shadowMap.type = THREE.PCFSoftShadowMap;
-  r.setPixelRatio(Math.min(devicePixelRatio, max));
+  r.maxRatio = max;
   return r;
 }
 
 // 보일 때만 그린다. go()가 거짓이거나 게임 창이 열려 있으면 쉰다
-export function loop(element, draw, go = () => true) {
+export function loop(element, draw, go = () => true, tune) {
   let on = false, last = 0, id = 0;
+  const pace = governor(tune);
   const tick = t => {
     id = 0;
     if (!on || document.hidden) return;
-    if (go() && !document.body.classList.contains('in-game')) draw(Math.min(.05, (t - last) / 1000 || 0));
-    last = t;
     id = requestAnimationFrame(tick);
+    // 120Hz 화면에서도 초당 60번 남짓만 그린다
+    const gap = t - last; if (gap < 10) return;
+    last = t;
+    if (go() && !document.body.classList.contains('in-game')) { draw(Math.min(.05, gap / 1000)); pace.add(gap); } else pace.rest();
   };
-  const wake = () => { if (on && !document.hidden && !id) { last = performance.now(); id = requestAnimationFrame(tick); } };
-  new IntersectionObserver(([e]) => { on = e.isIntersecting; wake(); }, { rootMargin: '80px' }).observe(element);
+  const wake = () => { if (on && !document.hidden && !id) { last = performance.now(); pace.rest(); id = requestAnimationFrame(tick); } };
+  // 거의 다 지나간 장면은 그리지 않는다
+  new IntersectionObserver(([e]) => { on = e.intersectionRatio > .12; wake(); }, { threshold: [0, .12, .2] }).observe(element);
   document.addEventListener('visibilitychange', wake);
 }
 export { THREE };

@@ -3,9 +3,10 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 const small = matchMedia('(max-width: 899px)');
 const saver = navigator.connection?.saveData;
 const near = (el, margin, run) => new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); run(); } }, { rootMargin: margin }).observe(el);
-const webgl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
-// 느린 통신이나 데이터 절약에서는 3D 대신 같은 장면의 그림을 보여 준다
-const light = !webgl || saver || (small.matches && /2g|3g/.test(navigator.connection?.effectiveType || ''));
+// 그래픽 가속이 꺼진 브라우저는 3D를 CPU로 그려서 스크롤까지 느려진다
+const webgl = (() => { try { const g = document.createElement('canvas').getContext('webgl2'), i = g.getExtension('WEBGL_debug_renderer_info'), name = g.getParameter(i ? i.UNMASKED_RENDERER_WEBGL : g.RENDERER); g.getExtension('WEBGL_lose_context')?.loseContext(); return /[?&]3d\b/.test(location.search) || !/swiftshader|llvmpipe|softpipe|basic render|software/i.test(name); } catch { return false; } })();
+// 느린 통신이나 데이터 절약, 느린 기기에서는 3D 대신 같은 장면의 그림을 보여 준다
+let light = !webgl || saver || (small.matches && /2g|3g/.test(navigator.connection?.effectiveType || ''));
 
 /* 움직임은 한곳에서 켜고 끈다. 움직임 줄이기를 켠 사람에게는 멈춘 채로 시작한다 */
 let moving = !still.matches && !saver;
@@ -18,7 +19,7 @@ label();
 function divider(host, home, after, changed = () => {}) {
   const range = $('.wipe input', host), KNOB = parseFloat(getComputedStyle(range).height) || 64;
   const d = { split: home, goal: home, home, touched: false, range };
-  const width = () => host.clientWidth;
+  let wide = host.clientWidth; const width = () => wide;
   d.place = () => { host.style.setProperty('--s', `${d.split * 100}%`); range.setAttribute('aria-valuetext', `${after} ${Math.round((1 - d.split) * 100)}%`); changed(); };
   d.sync = () => { range.value = (d.split * width() - KNOB / 2) / (width() - KNOB) * 100; };
   d.set = v => { d.goal = d.split = v; d.place(); d.sync(); };
@@ -42,7 +43,7 @@ function divider(host, home, after, changed = () => {}) {
   // 손잡이로 맞춰 둔 자리와 손가락으로 민 자리는 그대로 둔다
   host.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !held) { d.goal = d.home; d.follow(); } });
   d.follow = () => d.set(d.goal);
-  new ResizeObserver(d.sync).observe(host);
+  new ResizeObserver(() => { wide = host.clientWidth; d.sync(); }).observe(host);
   d.place(); d.sync();
   return d;
 }
@@ -52,14 +53,15 @@ function divider(host, home, after, changed = () => {}) {
   const hero = $('.hero'), wipe = $('.wipe', hero), copy = $('.hero-copy'), nav = $('.top nav'), canvas = $('.hero-canvas');
   let scene, d, t = 0;
   // 경계선이 제목과 메뉴를 가로지르지 않게, 지나는 자리에 따라 시작 높이를 바꾼다
-  let edge = 0, low = 0;
-  const line = () => { if (d) wipe.style.setProperty('--top', `${d.split * hero.clientWidth < edge ? low : 78}px`); };
+  let edge = 0, low = 0, wide = hero.clientWidth;
+  const line = () => { if (d) wipe.style.setProperty('--top', `${d.split * wide < edge ? low : 78}px`); };
   d = divider(hero, small.matches ? .35 : .55, '완성된 모습', () => {
     if (scene) scene.state.split = d.split;
-    line(); if (d) hero.classList.toggle('end', d.split * hero.clientWidth > hero.clientWidth - 150); if (d) hero.classList.toggle('start', d.split * hero.clientWidth < 112);
-    if (d) hero.classList.toggle('far', (1 - d.split) * hero.clientWidth < (hero.clientWidth <= 560 ? 190 : 240));
+    line(); if (!d) return; hero.classList.toggle('end', d.split * wide > wide - 150); hero.classList.toggle('start', d.split * wide < 112);
+    hero.classList.toggle('far', (1 - d.split) * wide < (wide <= 560 ? 190 : 240));
   });
   const fit = () => {
+    wide = hero.clientWidth;
     const r = document.createRange(); r.selectNodeContents(copy);
     edge = small.matches ? Infinity : r.getBoundingClientRect().right + 16; low = copy.offsetTop + copy.offsetHeight + 14; line();
   };
@@ -68,16 +70,18 @@ function divider(host, home, after, changed = () => {}) {
   if (light) { $('.motion', hero).hidden = true; return; }
   if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
   try {
+    // 불러올 코드를 한 번에 요청한다
+    ['three', 'three/addons/loaders/GLTFLoader.js', 'three/addons/libs/meshopt_decoder.module.js', 'three/addons/utils/SkeletonUtils.js', 'three/addons/utils/BufferGeometryUtils.js', './kit.mjs'].forEach(m => import(m).catch(() => {}));
     const { hero: build } = await import('./hero.mjs');
     scene = await build(canvas, { small: small.matches, still: !moving });
   } catch (e) { console.warn('3D 장면을 열지 못해 그림으로 보여 줍니다.', e); $('.motion', hero).hidden = true; return; }
   scene.state.split = d.split; scene.advance(.01); scene.draw(); hero.classList.add('live');
   // 달리는 무리는 첫 화면을 보고 있을 때만 받는다
-  setTimeout(() => near(hero, '-40% 0px 0px', () => scene.crowd().then(() => { if (!moving) { scene.advance(.01); scene.draw(); } }).catch(e => console.warn('달리는 무리를 불러오지 못했습니다.', e))), 700);
-  new ResizeObserver(() => { if (!moving) scene.draw(); }).observe(canvas);
+  setTimeout(() => near(hero, '-40% 0px 0px', () => light || scene.crowd().then(() => { if (!moving) { scene.advance(.01); scene.draw(); } }).catch(e => console.warn('달리는 무리를 불러오지 못했습니다.', e))), 700);
+  new ResizeObserver(() => { if (!moving && !light) scene.draw(); }).observe(canvas);
   // 움직일 때는 부드럽게 따라가고, 멈춰 있을 때는 바로 옮긴다
   d.follow = () => { if (!moving) d.set(d.goal); };
-  const place = d.place; d.place = () => { place(); if (!moving) scene.draw(); };
+  const place = d.place; d.place = () => { place(); if (!moving && !light) scene.draw(); };
   scene.loop(dt => {
     t += dt;
     // 처음에는 경계선이 한 번 지나가며 기사를 메시에서 완성된 모습으로 바꾼다
@@ -86,7 +90,11 @@ function divider(host, home, after, changed = () => {}) {
       d.split += (d.goal - d.split) * (1 - Math.exp(-dt * (d.touched ? 7 : 2.4))); d.place();
       if (document.activeElement !== d.range) d.sync();
     }
-  }, () => moving);
+  }, () => moving && !light, () => {
+    // 이 기기에는 3D가 무겁다. 같은 장면의 그림으로 바꾸고, 아래의 3D 비교도 그림으로 보여 준다
+    light = true; hero.classList.remove('live'); $('.motion', hero).hidden = true;
+    d.place = place; d.follow = () => d.set(d.goal); d.set(d.touched ? d.split : d.home);
+  });
 })();
 
 /* 화면에 보일 때만 영상을 재생한다 */
@@ -217,8 +225,8 @@ near($('.lab'), '900px', async () => {
     scene = await lab($('canvas', stage), { small: small.matches });
   } catch (e) { console.warn('3D 비교 화면을 열지 못해 그림으로 보여 줍니다.', e); return; }
   freeze(); stage.classList.add('live');
-  new ResizeObserver(() => { if (!moving) scene.draw(); }).observe(stage);
-  scene.loop(undefined, () => moving);
+  new ResizeObserver(() => { if (!moving) scene?.draw(); }).observe(stage);
+  scene.loop(undefined, () => moving, () => { light = true; scene = null; stage.classList.remove('live'); });
 });
 
 /* 다시 고친 화면: 고른 화면의 전후를 바꾸고, 경계선이 한 번 지나가며 달라진 곳을 보여 준다 */

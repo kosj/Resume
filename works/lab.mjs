@@ -1,6 +1,6 @@
 // AI가 준 동작을 그대로 쓴 화면과 고친 화면을 나란히 그린다.
 // 고친 값은 게임 코드의 것이다: rune-bastion-defence/scripts/entities/character_model.gd, scripts/data/db.gd
-import { THREE, Actor, texture, lights, renderer, loop } from './kit.mjs';
+import { THREE, Actor, texture, lights, renderer, loop, fit } from './kit.mjs';
 
 const BLUE = '#16389c';
 function gridTexture() {
@@ -85,7 +85,7 @@ export async function lab(canvas, { small = false } = {}) {
   const state = { w: 1, h: 1, which: 'run', t: 0 };
   const size = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
-    state.w = w; state.h = h; R.setSize(w, h, false);
+    state.w = w; state.h = h; fit(R, w, h);
   };
   new ResizeObserver(size).observe(canvas); size();
 
@@ -116,5 +116,5 @@ export async function lab(canvas, { small = false } = {}) {
       R.setViewport(x, 0, ww, h); R.setScissor(x, 0, ww, h); R.render(v.scene, camera);
     });
   }
-  return { state, show, advance, draw, loop: (f, go) => loop(canvas, dt => { advance(dt); f?.(dt); draw(); }, go) };
+  return { state, show, advance, draw, loop: (f, go, fail) => loop(canvas, dt => { advance(dt); f?.(dt); draw(); }, go, { size, fail: () => { R.dispose(); R.forceContextLoss(); fail(); } }) };
 }
