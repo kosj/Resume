@@ -36,12 +36,12 @@ function tracks({ root: body, mixer }, parent) {
       gone += moved; body.updateWorldMatrix(true, true);
       for (const f of feet) {
         f.bone.getWorldPosition(at);
-        const down = at.y < f.low + .07, x = at.x + gone;
+        const down = at.y < f.low + .045, x = at.x + gone;
         if (!down) { f.mark = null; continue; }
-        if (!f.mark) { f.mark = marks[next++ % marks.length]; f.mark.a = f.mark.b = x; f.mark.m.position.set(0, .016, at.z); f.mark.m.visible = true; }
+        if (!f.mark) { f.mark = marks[next++ % marks.length]; f.mark.a = f.mark.b = x; f.mark.m.position.set(0, .016, at.z + .2); f.mark.m.visible = true; }
         f.mark.a = Math.min(f.mark.a, x); f.mark.b = Math.max(f.mark.b, x);
       }
-      for (const k of marks) { k.m.position.x = (k.a + k.b) / 2 - gone; k.m.scale.set(k.b - k.a + .13, 1, .13); }
+      for (const k of marks) { k.m.position.x = (k.a + k.b) / 2 - gone; k.m.scale.set(k.b - k.a + .14, 1, .2); }
     },
   };
 }
@@ -76,8 +76,8 @@ export async function lab(canvas, { small = false } = {}) {
     const start = () => g.play('death', { loop: false, end: v.raw ? undefined : 1.7 });
     start(); fall.add(g.root);
     const w = await Actor.make('wolf', { scale: 1.75, turn: half });
-    w.play('run', { speed: v.raw ? 1.64 : .47 }); wolf.add(w.root);
-    v.sets = { run: { o: run, a: f, pace: 1.4, slow: 1, look: .8, dist: 4.5, wide: .8 }, fall: { o: fall, a: g, pace: 0, slow: 1, look: .52, dist: 4.3, wide: .95, start }, wolf: { o: wolf, a: w, pace: 3.9 * 1.75 / 1.7, slow: .4, look: .4, dist: 4, wide: 1.06, side: 1.9, ahead: .16, tracks: tracks(w, wolf) } };
+    w.play('run', { speed: v.raw ? 1.64 : .5 }); wolf.add(w.root);
+    v.sets = { run: { o: run, a: f, pace: 1.4, slow: 1, look: .8, dist: 4.5, wide: .8 }, fall: { o: fall, a: g, pace: 0, slow: 1, look: .52, dist: 4.3, wide: .95, start }, wolf: { o: wolf, a: w, pace: 3.9 * 1.75 / 1.7, slow: .4, look: .42, dist: 3.7, wide: 1.02, side: .55, ahead: .12, up: .16, tracks: tracks(w, wolf) } };
     for (const s of Object.values(v.sets)) { s.o.visible = false; v.scene.add(s.o); }
   }
   await Promise.all(views.map(build));
@@ -111,8 +111,8 @@ export async function lab(canvas, { small = false } = {}) {
     views.forEach((v, i) => {
       const s = v.sets[state.which], x = i ? m : 0, ww = i ? w - m : m;
       camera.aspect = ww / h; camera.fov = 26;
-      const far = s.dist * Math.max(1, s.wide / camera.aspect);
-      camera.position.set(s.side ?? -.45, s.look + far * (s.side ? .3 : .2), far); camera.lookAt(s.ahead ?? 0, s.look, 0); camera.updateProjectionMatrix();
+      const far = s.dist * Math.max(1, s.wide / camera.aspect) * (state.which === 'run' && camera.aspect > .7 ? 1.25 : 1);
+      camera.position.set(s.side ?? -.45, s.look + far * (s.up ?? .2), far); camera.lookAt(s.ahead ?? 0, s.look, 0); camera.updateProjectionMatrix();
       R.setViewport(x, 0, ww, h); R.setScissor(x, 0, ww, h); R.render(v.scene, camera);
     });
   }

@@ -69,7 +69,7 @@ export async function hand(stage, d, tell) {
       night();
       g.save(); pose(); g.globalAlpha = .62; shot(); g.globalAlpha = 1;
       bones(Array.from({ length: 21 }, (_, i) => [cx + mix(SEAT[from][0] + A.p[i * 2], SEAT[to][0] + B.p[i * 2]) * u, H - mix(SEAT[from][1] - A.p[i * 2 + 1], SEAT[to][1] - B.p[i * 2 + 1]) * u]), color, u, at - MORPH * .6); g.restore();
-      const px = Math.min(u * .19, W * .09); shout('PERFECT', W - px * 3.1, H * .25, px, at - HIT);
+      const px = Math.min(u * .14, W * .066); shout('PERFECT', W - px * 2.9, H * .1 + 70, px, at - HIT);
     });
     // 노트는 두 쪽에 걸쳐 온전하게 보인다
     g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = r * .08; circle(cx, cy, r); g.stroke();

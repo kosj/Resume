@@ -54,10 +54,10 @@ function divider(host, home, after, changed = () => {}) {
   // 경계선이 제목과 메뉴를 가로지르지 않게, 지나는 자리에 따라 시작 높이를 바꾼다
   let edge = 0, low = 0;
   const line = () => { if (d) wipe.style.setProperty('--top', `${d.split * hero.clientWidth < edge ? low : 78}px`); };
-  d = divider(hero, small.matches ? .35 : .61, '완성된 모습', () => {
+  d = divider(hero, small.matches ? .35 : .55, '완성된 모습', () => {
     if (scene) scene.state.split = d.split;
     line(); if (d) hero.classList.toggle('end', d.split * hero.clientWidth > hero.clientWidth - 150); if (d) hero.classList.toggle('start', d.split * hero.clientWidth < 112);
-    if (d) hero.classList.toggle('far', (1 - d.split) * hero.clientWidth < (small.matches ? 190 : 240));
+    if (d) hero.classList.toggle('far', (1 - d.split) * hero.clientWidth < (hero.clientWidth <= 560 ? 190 : 240));
   });
   const fit = () => {
     const r = document.createRange(); r.selectNodeContents(copy);
@@ -81,7 +81,7 @@ function divider(host, home, after, changed = () => {}) {
   scene.loop(dt => {
     t += dt;
     // 처음에는 경계선이 한 번 지나가며 기사를 메시에서 완성된 모습으로 바꾼다
-    if (!d.touched) d.goal = t < 1 ? .8 : d.home + Math.sin((t - 1) * .5) * (small.matches ? .02 : .035);
+    if (!d.touched) d.goal = t < 1 ? .8 : d.home + Math.sin((t - 1) * .5) * .02;
     if (Math.abs(d.goal - d.split) > .0005) {
       d.split += (d.goal - d.split) * (1 - Math.exp(-dt * (d.touched ? 7 : 2.4))); d.place();
       if (document.activeElement !== d.range) d.sync();
@@ -135,7 +135,7 @@ games.forEach(g => {
 // 첫 화면의 작은 그림을 누르면 그 게임을 펼쳐서 보여 준다
 $$('[data-pick]').forEach((a, i) => a.addEventListener('click', e => { if (small.matches) { e.preventDefault(); reel.scrollTo({ left: spot(i), behavior: 'instant' }); $('#games').scrollIntoView(); } else open(games[i]); }));
 // 휴대폰에서는 게임 카드를 옆으로 넘긴다. 아래 점은 지금 보는 카드를 알려 준다
-const reel = $('.reel'), dots = $$('.dots button'), spot = i => games[i].offsetLeft - (reel.clientWidth - games[i].offsetWidth) / 2;
+const reel = $('.reel'), dots = $$('.dots button'), spot = i => games[i].offsetLeft - games[0].offsetLeft;
 const here = () => { const c = reel.scrollLeft + reel.clientWidth / 2, i = games.reduce((a, g, n) => Math.abs(g.offsetLeft + g.offsetWidth / 2 - c) < Math.abs(games[a].offsetLeft + games[a].offsetWidth / 2 - c) ? n : a, 0); dots.forEach((b, n) => b.setAttribute('aria-current', n === i)); };
 dots.forEach((b, i) => b.addEventListener('click', () => reel.scrollTo({ left: spot(i) })));
 reel.addEventListener('scroll', here, { passive: true }); here();
@@ -162,8 +162,8 @@ near($('.hand'), '700px', async () => {
   };
   const wake = () => { if (!running) requestAnimationFrame(n => { last = n; if (!running) loop(n); }); };
   // 안내는 손이 비치는 화면 안에 띄운다. step: 지금 단계, 문제가 생기면 bad
-  const show = (step, text, state = '', passed = step) => { cam.hidden = false; cam.dataset.state = state; steps.forEach((li, i) => { li.classList.toggle('done', i < passed); i === step ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); }); again.hidden = play.hidden = state !== 'bad'; if (state === 'bad') button.textContent = '내 손으로 해 보기'; say.textContent = text; };
-  const off = () => { turn++; busy = false; if (scene.live) scene.stop(); cam.hidden = true; tag.textContent = sample; button.textContent = '내 손으로 해 보기'; wake(); };
+  const show = (step, text, state = '', passed = step) => { cam.hidden = false; cam.dataset.state = state; steps.forEach((li, i) => { li.classList.toggle('done', i < passed); i === step ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); }); again.hidden = play.hidden = state !== 'bad'; stage.parentElement.classList.toggle('no-cam', state === 'bad'); if (state === 'bad') button.textContent = '내 손으로 해 보기'; say.textContent = text; };
+  const off = () => { turn++; busy = false; if (scene.live) scene.stop(); cam.hidden = true; stage.parentElement.classList.remove('no-cam'); tag.textContent = sample; button.textContent = '내 손으로 해 보기'; wake(); };
   const on = async () => {
     const mine = ++turn; let allowed = false; busy = true; button.textContent = '카메라 끄기';
     stage.scrollIntoView({ block: small.matches ? 'start' : 'nearest' });
@@ -176,8 +176,8 @@ near($('.hand'), '700px', async () => {
     } catch (e) {
       console.warn('손 인식을 시작하지 못했습니다.', e);
       if (mine !== turn) return;
-      const why = { NotAllowedError: '카메라가 막혀 있습니다. 주소창의 카메라 설정에서 허용한 뒤 다시 해 주세요.', NotFoundError: '연결된 카메라를 찾지 못했습니다.', NotReadableError: '다른 프로그램이 카메라를 쓰고 있습니다. 끄고 다시 해 주세요.' }[e.name];
-      show(why ? 0 : 1, why || '손 인식기를 받지 못했습니다. 다시 하거나 게임에서 해 보세요.', 'bad', allowed ? 1 : 0);
+      const why = { NotAllowedError: '카메라가 막혀 있습니다. 주소창의 카메라 설정에서 허용한 뒤 다시 해 주세요.', NotFoundError: '연결된 카메라를 찾지 못했습니다. 게임은 키보드로도 할 수 있습니다.', NotReadableError: '다른 프로그램이 카메라를 쓰고 있습니다. 끄고 다시 해 주세요.' }[e.name];
+      show(why ? 0 : 1, why || '손 인식기를 받지 못했습니다. 게임은 키보드로도 할 수 있습니다.', 'bad', allowed ? 1 : 0);
     }
   };
   // 화면을 벗어나면 카메라를 끈다
@@ -191,7 +191,7 @@ near($('.hand'), '700px', async () => {
 near($('.lab'), '900px', async () => {
   const stage = $('.lab-stage'), steps = $$('.lab-steps li'), picture = $('.lab-still');
   // 멈춘 채로 볼 때 차이가 잘 보이는 순간(초)
-  const pose = { run: .5, fall: 3.2, wolf: 1.6 };
+  const pose = { run: .5, fall: 3.2, wolf: 1.9 };
   let scene, on = '';
   const freeze = () => { scene.show(on); for (let i = pose[on] * 30; i > 0; i--) scene.advance(1 / 30); scene.draw(); };
   // 고블린은 쓰러지기 직전부터 보여 준다. 처음 1.4초는 두 쪽이 똑같다
@@ -316,10 +316,10 @@ if (!still.matches && !small.matches) {
     const link = event.target.closest('a[data-play]');
     if (!link || !inPage.matches || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault(); from = link;
-    const name = link.dataset.name || $('h3', link.closest('.game')).textContent, frame = document.createElement('iframe');
-    frame.title = name;
-    frame.allow = 'autoplay; fullscreen; camera; gamepad';
-    frame.src = link.href;
+    const name = link.dataset.name || $('h3', link.closest('.game')).textContent, film = 'film' in link.dataset, frame = document.createElement(film ? 'video' : 'iframe');
+    if (film) Object.assign(frame, { controls: true, autoplay: true, playsInline: true }); else frame.allow = 'autoplay; fullscreen; camera; gamepad';
+    frame.title = name; frame.src = link.href;
+    full.hidden = film || !document.fullscreenEnabled;
     // 바로 키보드로 조작할 수 있게 한다
     frame.addEventListener('load', () => frame.contentWindow?.focus());
     $('#player-title').textContent = name;
@@ -329,7 +329,6 @@ if (!still.matches && !small.matches) {
     document.body.classList.add('in-game');
     dialog.showModal(); $$('[data-tune][aria-pressed=true]').forEach(b => b.click());
   });
-  full.hidden = !document.fullscreenEnabled;
   full.addEventListener('click', () => { const f = $('iframe', stage); f?.requestFullscreen().then(() => f.contentWindow?.focus()).catch(() => {}); });
   $('[data-open]').addEventListener('click', () => dialog.close());
   $('[data-close]').addEventListener('click', () => dialog.close());
