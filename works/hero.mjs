@@ -80,7 +80,8 @@ function sky() {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
-export async function hero(canvas, { small = false } = {}) {
+// still: 움직이지 않는 채로 볼 때. 달리는 무리를 처음부터 화면 안에 세워 둔다
+export async function hero(canvas, { small = false, still = false } = {}) {
   const R = renderer(canvas, { max: small ? 1.5 : 1.75 }), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, .5, 140);
   R.autoClear = false;
   const day = sky(), haze = new THREE.Fog('#cfe6f7', 26, 95), ink = new THREE.Fog(BLUE, 14, 52);
@@ -93,7 +94,7 @@ export async function hero(canvas, { small = false } = {}) {
   const put = async (name, x, z, scale, turn = 0) => scene.add(await prop(name, { at: [x, hill(x, z) - .03, z], scale, turn }));
   const D = Math.PI / 180;
   const knight = await Actor.make('hero', { file: small ? 'hero-s' : 'hero', at: [2, 0, 4.1], scale: 2.9, turn: -5 * D, sword: .43 });
-  knight.play('cheer', { from: 1.1, speed: .8 });
+  knight.play('cheer', { from: 3.55, speed: .8 });
   scene.add(knight.root);
 
   // 휴대폰에서는 화면 밖에 놓이는 탑과 소나무, 수정, 늑대를 받지 않는다(약 1.3MB)
@@ -112,13 +113,14 @@ export async function hero(canvas, { small = false } = {}) {
 
   // 왼쪽에서 오른쪽으로 달리며 경계선을 넘는 행렬
   const cast = [['goblin', 1.25, 2.1], ['goblin', 1.35, 2.1], [small ? 'goblin' : 'wolf', small ? 1.3 : 1.7, small ? 2.1 : .5], ['goblin', 1.2, 2.1], ['footman', 1.55, 2], ['footman', 1.5, 2], ['footman', 1.55, 2]];
-  const team = [], total = road.getLength() * .74;
-  await Promise.all(cast.map(async ([name, scale, speed], i) => {
+  const team = [], total = road.getLength() * .74, back = still ? 0 : small ? 5 : 11;
+  // 첫 장면을 먼저 보여 주고, 달리는 무리는 받는 대로 왼쪽에서 들여보낸다
+  const crowd = () => Promise.all(cast.map(async ([name, scale, speed], i) => {
     const a = await Actor.make(name, { scale, ...(name === 'footman' ? { sword: .37, shield: .42 } : {}) });
     a.play('run', { from: i * .37, speed });
     a.body.rotation.y = name === 'wolf' ? 0 : Math.PI / 2;
     a.lane = [.35, -.45, .05, .5, .3, -.5, .15][i];
-    a.at = [25.6, 24, 21.6, 20.2, 17, 15.8, 14.4][i];
+    a.at = [25.6, 24, 21.6, 20.2, 17, 15.8, 14.4][i] - back;
     scene.add(a.root); team.push(a);
   }));
 
@@ -173,5 +175,5 @@ export async function hero(canvas, { small = false } = {}) {
       R.shadowMap.autoUpdate = auto;
     }
   }
-  return { state, advance, draw, loop: (f, go) => loop(canvas, dt => { advance(dt); f?.(dt); draw(); }, go) };
+  return { state, advance, draw, crowd, loop: (f, go) => loop(canvas, dt => { advance(dt); f?.(dt); draw(); }, go) };
 }

@@ -16,11 +16,11 @@ Unreal Engine·Unity 게임 개발 경력과 주요 프로젝트를 정리한 Gi
 - `dedicated-demo/`: 언리얼 서버 권한·이동 예측과 보정·RPC·HP 복제·재접속 설명 영상과 용어집
 - `zenonia-demo/`: A* 자동 길찾기·서버/클라이언트 락스텝 시연과 설명·용어집
 - `works/`: AI로 만든 개인 게임 다섯 편과 제작 과정을 보여주는 페이지. 게임 파일은 복사하지 않고 각 게임 저장소의 GitHub Pages 주소를 엽니다
-  - `hero.mjs`, `lab.mjs`, `kit.mjs`: 룬 바스티온의 모델과 동작을 three.js로 그리는 첫 화면과 고치기 전후 비교. WebGL이 없거나 데이터 절약 모드면 `img/`의 그림으로 대신합니다
+  - `hero.mjs`, `lab.mjs`, `kit.mjs`: 룬 바스티온의 모델과 동작을 three.js로 그리는 첫 화면과 고치기 전후 비교. 3D가 뜨기 전이나 WebGL이 없을 때, 데이터 절약 모드에서는 `img/`의 그림으로 대신합니다
   - `models/`: 룬 바스티온 저장소의 GLB를 `tools/works-models.mjs`로 줄인 파일
   - `video/`, `probe.json`: 실제 게임을 녹화한 영상과, 무명검 전투에서 1/24초마다 읽은 목·발·거리 값
   - `audio/`: Cozy Acres의 계절 음악 네 곡에서 14초씩 자른 파일. 프롬프트는 그 저장소의 `data/audio_manifest.csv`에 있습니다
-  - `img/`: `zombie`, `ui`, `falls`, `citadel`의 `-before`, `-after` 그림은 고치기 전 커밋과 고친 커밋의 게임을 같은 자리에서 찍은 화면입니다
+  - `img/`: `hero-wide|tall`과 `-mesh`는 `hero.mjs`를 완성본만, 메시만 그려 저장한 대기 그림입니다. `zombie`, `ui`, `falls`의 `-before`, `-after` 그림은 고치기 전 커밋과 고친 커밋의 게임을 같은 자리에서 찍은 화면입니다
   - `hand.mjs`: 손 인식 체험. 버튼을 누르면 `gawibawi-beat`의 `js/gesture.js`를 그대로 불러와 방문자의 카메라로 인식합니다(그 파일의 `HandTracker`, `fingerRatios`를 바꾸면 이 페이지도 확인). `img/hand-r|s|p.webp`는 MediaPipe 시험 사진(Apache 2.0)에서 손만 오린 그림이고, 관절 좌표는 게임의 인식 모델로 뽑았습니다. `video/gawibawi-beat`도 이 사진을 카메라 입력으로 넣고 게임을 실행해 찍었습니다
   - `fonts/`: 페이지에 쓰인 글자만 담은 글꼴. 글을 고친 뒤 `tools/works-fonts.py`를 다시 돌립니다
 
