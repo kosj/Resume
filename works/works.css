@@ -96,7 +96,7 @@ h1{font-size:clamp(32px,3.55vw,62px);line-height:1.2}
 .five a:hover{transform:translateY(-4px)}
 
 /* 게임: 펼친 칸의 너비를 먼저 정해 두어 여닫는 동안 글과 영상이 흔들리지 않는다 */
-.games{container-type:inline-size;background:var(--mist);padding:clamp(64px,5.6vw,88px) 0 clamp(28px,3vw,44px);--info:230px;--open:max(560px,min(calc((100cqw - 36px)*.6),calc((100svh - 390px)*16/9)));--shut:calc((100cqw - 36px - var(--open))/6)}
+.games{container-type:inline-size;background:var(--mist);padding:clamp(64px,5.6vw,88px) 0 clamp(28px,3vw,44px);--info:230px;--open:max(560px,min(calc((100cqw - var(--n)*6px)*.6),calc((100svh - 390px)*16/9)));--shut:calc((100cqw - var(--n)*6px - var(--open))/var(--n))}
 #games{scroll-margin-top:calc(-1*var(--barh))}
 .games-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 48px;padding:0 var(--pad) clamp(22px,2.2vw,32px)}
 .tally{list-style:none;display:flex;gap:clamp(24px,3.4vw,56px);margin:0;padding:0;font-weight:800;font-size:19px;color:var(--royal)}
@@ -110,7 +110,7 @@ h1{font-size:clamp(32px,3.55vw,62px);line-height:1.2}
 .film{position:absolute;inset:0 auto auto 0;width:var(--open);aspect-ratio:16/9;background:#000;opacity:0;transition:opacity .35s}
 .film video{width:100%;height:100%;object-fit:contain;background-size:contain}
 .game.on .film{opacity:1;cursor:pointer}.game.on .strip{opacity:0}
-.film-only .film:after{content:'예고편'!important}.film:after{content:'플레이';position:absolute;right:14px;bottom:14px;transform:translateY(6px);padding:7px 16px 8px 34px;border-radius:9px;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2323190a' d='M3 1.5v13L14 8z'/%3E%3C/svg%3E") 13px 50%/14px no-repeat;color:#23190a;font:750 16px/1.5 var(--text);box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.film-only .film:after{content:'예고편'!important}.seen .film:after{content:'영상'!important}.film:after{content:'플레이';position:absolute;right:14px;bottom:14px;transform:translateY(6px);padding:7px 16px 8px 34px;border-radius:9px;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2323190a' d='M3 1.5v13L14 8z'/%3E%3C/svg%3E") 13px 50%/14px no-repeat;color:#23190a;font:750 16px/1.5 var(--text);box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
 .game:not(.on):after{content:'';position:absolute;inset:0;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 72%,transparent) 26%,transparent 56%);pointer-events:none}
 .game-text{position:absolute;z-index:2;left:0;top:calc(var(--open)*.5625);bottom:0;width:var(--open);padding:20px clamp(20px,2vw,32px) 0;display:grid;grid-template:auto 1fr/minmax(230px,max-content) minmax(0,1fr);gap:14px clamp(24px,3vw,52px);align-items:start;animation:rise .5s both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
