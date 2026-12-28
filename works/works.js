@@ -331,7 +331,7 @@ if (!still.matches && !small.matches) {
     full.hidden = film || !document.fullscreenEnabled;
     // 바로 키보드로 조작할 수 있게 한다
     frame.addEventListener('load', () => frame.contentWindow?.focus());
-    $('#player-title').textContent = film ? `${name} 예고편` : name; $('.player-bar span').hidden = film;
+    $('#player-title').textContent = film ? `${name} ${link.closest('.seen') ? '영상' : '예고편'}` : name; $('.player-bar span').hidden = film;
     $('[data-open]').href = link.href;
     stage.replaceChildren(frame);
     document.documentElement.style.overflow = 'hidden';
