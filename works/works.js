@@ -16,7 +16,7 @@ label();
 
 /* 두 장면의 경계선: 손잡이를 끌거나, 가리키거나, 방향키로 옮긴다 */
 function divider(host, home, after, changed = () => {}) {
-  const range = $('.wipe input', host), KNOB = 64;
+  const range = $('.wipe input', host), KNOB = parseFloat(getComputedStyle(range).height) || 64;
   const d = { split: home, goal: home, home, touched: false, range };
   const width = () => host.clientWidth;
   d.place = () => { host.style.setProperty('--s', `${d.split * 100}%`); range.setAttribute('aria-valuetext', `${after} ${Math.round((1 - d.split) * 100)}%`); changed(); };
@@ -29,8 +29,11 @@ function divider(host, home, after, changed = () => {}) {
     if (!way) return;
     e.preventDefault(); d.touched = held = true; d.set(Math.min(.97, Math.max(.03, d.split + way * .03)));
   });
-  // 마우스는 가리키는 곳으로, 휴대폰은 장면을 옆으로 밀면 경계선이 따라온다
+  // 마우스는 가리키는 곳으로, 휴대폰은 장면을 옆으로 밀면 경계선이 따라온다. 세로로 넘길 때는 그대로 둔다
+  let from = null;
+  host.addEventListener('pointerdown', e => { from = [e.clientX, e.clientY]; });
   host.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' && from) { const dx = Math.abs(e.clientX - from[0]), dy = Math.abs(e.clientY - from[1]); if (dx < 10 || dx < dy * 1.5) return; from = null; }
     if (e.target === range || e.target.closest('a,button') || (e.pointerType === 'mouse' ? !e.movementX && !e.movementY : !e.buttons)) return;
     d.touched = true; held = false;
     d.goal = Math.min(.97, Math.max(.03, (e.clientX - host.getBoundingClientRect().left) / width()));
@@ -51,10 +54,10 @@ function divider(host, home, after, changed = () => {}) {
   // 경계선이 제목과 메뉴를 가로지르지 않게, 지나는 자리에 따라 시작 높이를 바꾼다
   let edge = 0, low = 0;
   const line = () => { if (d) wipe.style.setProperty('--top', `${d.split * hero.clientWidth < edge ? low : 78}px`); };
-  d = divider(hero, small.matches ? .35 : .52, '완성된 모습', () => {
+  d = divider(hero, small.matches ? .35 : .61, '완성된 모습', () => {
     if (scene) scene.state.split = d.split;
     line(); if (d) hero.classList.toggle('end', d.split * hero.clientWidth > hero.clientWidth - 150); if (d) hero.classList.toggle('start', d.split * hero.clientWidth < 112);
-    if (d) hero.classList.toggle('far', (1 - d.split) * hero.clientWidth < (small.matches ? 200 : 240));
+    if (d) hero.classList.toggle('far', (1 - d.split) * hero.clientWidth < (small.matches ? 190 : 240));
   });
   const fit = () => {
     const r = document.createRange(); r.selectNodeContents(copy);
@@ -69,7 +72,8 @@ function divider(host, home, after, changed = () => {}) {
     scene = await build(canvas, { small: small.matches, still: !moving });
   } catch (e) { console.warn('3D 장면을 열지 못해 그림으로 보여 줍니다.', e); $('.motion', hero).hidden = true; return; }
   scene.state.split = d.split; scene.advance(.01); scene.draw(); hero.classList.add('live');
-  scene.crowd().then(() => { if (!moving) { scene.advance(.01); scene.draw(); } }).catch(e => console.warn('달리는 무리를 불러오지 못했습니다.', e));
+  // 달리는 무리는 첫 화면을 보고 있을 때만 받는다
+  setTimeout(() => near(hero, '-40% 0px 0px', () => scene.crowd().then(() => { if (!moving) { scene.advance(.01); scene.draw(); } }).catch(e => console.warn('달리는 무리를 불러오지 못했습니다.', e))), 700);
   new ResizeObserver(() => { if (!moving) scene.draw(); }).observe(canvas);
   // 움직일 때는 부드럽게 따라가고, 멈춰 있을 때는 바로 옮긴다
   d.follow = () => { if (!moving) d.set(d.goal); };
@@ -77,7 +81,7 @@ function divider(host, home, after, changed = () => {}) {
   scene.loop(dt => {
     t += dt;
     // 처음에는 경계선이 한 번 지나가며 기사를 메시에서 완성된 모습으로 바꾼다
-    if (!d.touched) d.goal = t < 1 ? .8 : d.home + Math.sin((t - 1) * .5) * (small.matches ? .02 : .04);
+    if (!d.touched) d.goal = t < 1 ? .8 : d.home + Math.sin((t - 1) * .5) * (small.matches ? .02 : .035);
     if (Math.abs(d.goal - d.split) > .0005) {
       d.split += (d.goal - d.split) * (1 - Math.exp(-dt * (d.touched ? 7 : 2.4))); d.place();
       if (document.activeElement !== d.range) d.sync();
@@ -99,7 +103,7 @@ onMotion.push(() => $$('video').forEach(playing));
 /* 첫 화면을 지나면 구역 메뉴가 나오고, 지금 보는 구역을 표시한다 */
 new IntersectionObserver(([e]) => document.body.classList.toggle('past', !e.isIntersecting), { rootMargin: '-60px 0px 0px' }).observe($('.hero'));
 {
-  const links = $$('.bar li a'), io = new IntersectionObserver(list => list.forEach(e => { const a = links.find(l => l.hash === `#${e.target.id}`); if (a) a.toggleAttribute('aria-current', e.isIntersecting); }), { rootMargin: '-45% 0px -54%' });
+  const links = $$('.bar li a'), io = new IntersectionObserver(list => list.forEach(e => { const a = links.find(l => l.hash === `#${e.target.id}`); if (!a) return; if (!e.isIntersecting) return a.removeAttribute('aria-current'); a.setAttribute('aria-current', 'true'); const box = a.closest('ul'); box.scrollTo({ left: a.offsetLeft - (box.clientWidth - a.offsetWidth) / 2 }); }), { rootMargin: '-45% 0px -54%' });
   links.forEach(l => io.observe($(l.hash)));
 }
 
@@ -115,7 +119,7 @@ const open = g => {
 };
 games.forEach(g => {
   let wait;
-  g.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !g.classList.contains('on')) wait = setTimeout(open, 90, g); });
+  g.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !g.classList.contains('on')) wait = setTimeout(open, 160, g); });
   g.addEventListener('pointerleave', () => clearTimeout(wait));
   g.addEventListener('click', () => { if (!g.classList.contains('on')) open(g); });
   // 펼친 게임의 영상을 누르면 바로 플레이한다
@@ -158,7 +162,7 @@ near($('.hand'), '700px', async () => {
   };
   const wake = () => { if (!running) requestAnimationFrame(n => { last = n; if (!running) loop(n); }); };
   // 안내는 손이 비치는 화면 안에 띄운다. step: 지금 단계, 문제가 생기면 bad
-  const show = (step, text, state = '', passed = step) => { cam.hidden = false; cam.dataset.state = state; steps.forEach((li, i) => { li.classList.toggle('done', i < passed); li.toggleAttribute('aria-current', i === step); }); again.hidden = play.hidden = state !== 'bad'; if (state === 'bad') button.textContent = '내 손으로 해 보기'; say.textContent = text; };
+  const show = (step, text, state = '', passed = step) => { cam.hidden = false; cam.dataset.state = state; steps.forEach((li, i) => { li.classList.toggle('done', i < passed); i === step ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); }); again.hidden = play.hidden = state !== 'bad'; if (state === 'bad') button.textContent = '내 손으로 해 보기'; say.textContent = text; };
   const off = () => { turn++; busy = false; if (scene.live) scene.stop(); cam.hidden = true; tag.textContent = sample; button.textContent = '내 손으로 해 보기'; wake(); };
   const on = async () => {
     const mine = ++turn; let allowed = false; busy = true; button.textContent = '카메라 끄기';
@@ -223,7 +227,7 @@ near($('.lab'), '900px', async () => {
   const name = b => { tag('before', `고치기 전, ${b.dataset.from}`); tag('after', `고친 뒤, ${b.dataset.to}`); };
   let run = 0;
   // 휴대폰에서는 그림의 양옆이 잘리므로, 그림에서 같은 곳을 가리키게 자리를 옮긴다
-  const seat = home => Math.min(.88, Math.max(.12, .5 + (home - .5) * Math.max(1, 16 / 9 / (stage.clientWidth / stage.clientHeight))));
+  const seat = home => Math.min(.88, Math.max(.12, .5 + (home - .5) * Math.max(1, 16 / 9 / (after.clientWidth / after.clientHeight))));
   const sweep = home => {
     home = seat(home);
     const mine = ++run, from = performance.now(); d.home = home; d.touched = false;

@@ -33,6 +33,8 @@ export async function hand(stage, d, tell) {
   const wall = () => { const l = g.createLinearGradient(0, 0, W, H); l.addColorStop(0, '#cdbdc9'); l.addColorStop(1, '#86759c'); g.fillStyle = l; g.fillRect(0, 0, W, H); };
   const night = () => {
     const l = g.createLinearGradient(0, 0, 0, H); l.addColorStop(0, '#1b0d45'); l.addColorStop(1, '#3a1a72'); g.fillStyle = l; g.fillRect(0, 0, W, H);
+    // 큰 화면에서는 오른쪽 끝이 글 배경으로 이어진다
+    if (innerWidth >= 900) { const f = g.createLinearGradient(W * .74, 0, W, 0); f.addColorStop(0, 'rgba(29,13,68,0)'); f.addColorStop(1, '#1d0d44'); g.fillStyle = f; g.fillRect(W * .74, 0, W * .26 + 1, H); }
   };
   // 게임의 노트: 색 테두리 안에 낼 손 모양이 들어 있다
   const note = (k, x, y, r) => {
@@ -64,13 +66,15 @@ export async function hand(stage, d, tell) {
     const shot = () => { const [bx, by, bw, bh] = POSE[now].box; g.drawImage(photo[now], cx + (SEAT[now][0] + bx) * u, H - SEAT[now][1] * u + by * u, bw * u, bh * u); };
     half(0, x, () => { wall(); pose(); g.shadowColor = 'rgba(40,20,60,.4)'; g.shadowBlur = 30 * dpr; g.shadowOffsetX = 14 * dpr; shot(); });
     half(x, W - x, () => {
-      night(); g.fillStyle = 'rgba(9,3,30,.42)'; g.fillRect(cx - r * 1.35, 0, r * 2.7, H); g.fillStyle = 'rgba(190,170,255,.28)'; g.fillRect(cx - r * 1.35, 0, 1.5, H); g.fillRect(cx + r * 1.35, 0, 1.5, H);
+      night();
       g.save(); pose(); g.globalAlpha = .62; shot(); g.globalAlpha = 1;
       bones(Array.from({ length: 21 }, (_, i) => [cx + mix(SEAT[from][0] + A.p[i * 2], SEAT[to][0] + B.p[i * 2]) * u, H - mix(SEAT[from][1] - A.p[i * 2 + 1], SEAT[to][1] - B.p[i * 2 + 1]) * u]), color, u, at - MORPH * .6); g.restore();
-      g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = r * .1; circle(cx, cy, r); g.stroke();
-      for (const i of [1, 0]) { const left = HIT - at + i * BEAT; if (left > 0 && left < FALL) note(ORDER[(n + i) % 3], cx, cy - left / FALL * (cy + r * 1.4), r); }
+      const px = Math.min(u * .19, W * .09); shout('PERFECT', W - px * 3.1, H * .25, px, at - HIT);
     });
-    pop(cx, cy, r, COLOR[to], at - HIT); shout('PERFECT', cx, cy - r * 1.7, u * .2, at - HIT);
+    // 노트는 두 쪽에 걸쳐 온전하게 보인다
+    g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = r * .08; circle(cx, cy, r); g.stroke();
+    for (const i of [1, 0]) { const left = HIT - at + i * BEAT; if (left > 0 && left < FALL) note(ORDER[(n + i) % 3], cx, cy - left / FALL * (cy + r * 1.4), r); }
+    pop(cx, cy, r, COLOR[to], at - HIT);
     tell({ sign: now, name: NAME[now], ratios: A.r.map((v, i) => mix(v, B.r[i])) });
   };
 
