@@ -126,9 +126,13 @@ const open = g => {
   if (!g.classList.contains('on')) g.since = Date.now();
   games.forEach(o => { o.classList.toggle('on', o === g); $('.game-open', o)?.setAttribute('aria-expanded', o === g); playing($('video', o)); });
 };
+// 메뉴나 작은 그림을 눌러 화면이 옮겨지면, 마우스를 움직이기 전까지는 그 아래에 온 게임을 펼치지 않는다
+let jumped = false;
+addEventListener('click', e => { if (e.target.closest?.('a[href^="#"]')) jumped = true; }, true);
+addEventListener('pointermove', e => { if (e.movementX || e.movementY) jumped = false; }, { capture: true, passive: true });
 games.forEach(g => {
   let wait;
-  g.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !g.classList.contains('on')) wait = setTimeout(open, 160, g); });
+  g.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !jumped && !g.classList.contains('on')) wait = setTimeout(open, 160, g); });
   g.addEventListener('pointerleave', () => clearTimeout(wait));
   g.addEventListener('click', () => { if (!g.classList.contains('on')) open(g); });
   // 펼친 게임의 영상을 누르면 바로 플레이한다
@@ -325,18 +329,19 @@ if (!still.matches && !small.matches) {
     const link = event.target.closest('a[data-play]');
     if (!link || !(inPage.matches || 'film' in link.dataset) || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault(); from = link;
-    const name = link.dataset.name || $('h3', link.closest('.game')).textContent, film = 'film' in link.dataset, frame = document.createElement(film ? 'video' : 'iframe');
-    if (film) Object.assign(frame, { controls: true, autoplay: true, playsInline: true, poster: `img/${link.pathname.split('/').pop().replace('.mp4', '.webp')}` }); else frame.allow = 'autoplay; fullscreen; camera; gamepad';
-    frame.title = name; frame.src = link.href;
+    const name = link.dataset.name || $('h3', link.closest('.game')).textContent, film = 'film' in link.dataset, yt = link.dataset.yt, frame = document.createElement(film && !yt ? 'video' : 'iframe');
+    if (yt) Object.assign(frame, { allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', referrerPolicy: 'strict-origin-when-cross-origin' });
+    else if (film) Object.assign(frame, { controls: true, autoplay: true, playsInline: true, poster: `img/${link.pathname.split('/').pop().replace('.mp4', '.webp')}` }); else frame.allow = 'autoplay; fullscreen; camera; gamepad';
+    frame.title = name; frame.src = yt ? `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1&hl=ko` : link.href;
     full.hidden = film || !document.fullscreenEnabled;
     // 바로 키보드로 조작할 수 있게 한다
     frame.addEventListener('load', () => frame.contentWindow?.focus());
-    $('#player-title').textContent = film ? `${name} ${link.closest('.seen') ? '영상' : '예고편'}` : name; $('.player-bar span').hidden = film;
+    $('#player-title').textContent = film ? `${name} ${yt ? '영상' : '예고편'}` : name; $('.player-bar span').hidden = film && !yt;
     $('[data-open]').href = link.href;
     stage.replaceChildren(frame);
     document.documentElement.style.overflow = 'hidden';
     document.body.classList.add('in-game');
-    dialog.showModal(); if (film) frame.focus(); $$('[data-tune][aria-pressed=true]').forEach(b => b.click());
+    dialog.showModal(); if (film && !yt) frame.focus(); $$('[data-tune][aria-pressed=true]').forEach(b => b.click());
   });
   full.addEventListener('click', () => { const f = $('iframe', stage); f?.requestFullscreen().then(() => f.contentWindow?.focus()).catch(() => {}); });
   $('[data-open]').addEventListener('click', () => dialog.close());
