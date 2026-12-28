@@ -267,10 +267,10 @@ near($('.lab'), '900px', async () => {
 near($('.seasons'), '500px', () => {
   const root = $('.seasons'), tabs = $$('[data-tune]'), says = $$('.prompts p'), box = $('.bars'), sound = new Audio();
   const bars = [...tabs[0].dataset.bars].map((_, i) => { const b = document.createElement('i'); b.style.setProperty('--i', i); return b; });
-  let now = 0, picked = false, visible = false;
+  let now = 0, scenery = 0, picked = false, visible = false;
   box.append(...bars);
   const show = i => {
-    now = i; root.dataset.season = i;
+    now = scenery = i; root.dataset.season = i;
     says.forEach((p, n) => p.classList.toggle('on', n === i));
     bars.forEach((b, n) => { b.style.setProperty('--h', (+tabs[i].dataset.bars[n] + 1) / 10); b.classList.remove('past'); });
   };
@@ -289,7 +289,7 @@ near($('.seasons'), '500px', () => {
   }));
   sound.addEventListener('ended', () => { mark(false); bars.forEach(b => b.classList.remove('past')); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (!visible) stop(); }).observe(root);
-  setInterval(() => { if (visible && moving && !picked && !document.hidden) show((now + 1) % 4); }, 4500);
+  setInterval(() => { if (visible && moving && !picked && !document.hidden) root.dataset.season = scenery = (scenery + 1) % 4; }, 4500);
   show(0);
 });
 

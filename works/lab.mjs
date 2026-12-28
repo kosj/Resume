@@ -63,7 +63,7 @@ export async function lab(canvas, { small = false } = {}) {
       const g = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ map: field, roughness: 1, color: '#e8f2c8' }));
       g.rotation.x = -Math.PI / 2; g.position.y = -.012; g.receiveShadow = true; scene.add(g);
     }
-    const way = arrow(); way.position.set(.1, .012, .98); scene.add(way);
+    const way = arrow(); way.position.set(0, .012, .98); way.scale.setScalar(.8); scene.add(way);
     return { scene, raw, lane, field, way, sets: {} };
   });
 
@@ -77,7 +77,7 @@ export async function lab(canvas, { small = false } = {}) {
     start(); fall.add(g.root);
     const w = await Actor.make('wolf', { scale: 1.75, turn: half });
     w.play('run', { speed: v.raw ? 1.64 : .5 }); wolf.add(w.root);
-    v.sets = { run: { o: run, a: f, pace: 1.4, slow: 1, look: .8, dist: 4.5, wide: .8 }, fall: { o: fall, a: g, pace: 0, slow: 1, look: .52, dist: 4.3, wide: .95, start }, wolf: { o: wolf, a: w, pace: 3.9 * 1.75 / 1.7, slow: .4, look: .42, dist: 3.7, wide: 1.02, side: .55, ahead: .12, up: .16, tracks: tracks(w, wolf) } };
+    v.sets = { run: { o: run, a: f, pace: 1.4, slow: 1, look: .8, dist: 4.5, wide: .8 }, fall: { o: fall, a: g, pace: 0, slow: 1, look: .52, dist: 4.3, wide: .95, start }, wolf: { o: wolf, a: w, pace: 3.9 * 1.75 / 1.7, slow: .4, look: .42, dist: 3.7, wide: 1.25, side: .55, ahead: .12, up: .16, tracks: tracks(w, wolf) } };
     for (const s of Object.values(v.sets)) { s.o.visible = false; v.scene.add(s.o); }
   }
   await Promise.all(views.map(build));

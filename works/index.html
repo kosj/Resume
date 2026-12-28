@@ -39,9 +39,10 @@
     </header>
     <div class="hero-copy">
       <h1 id="title">AI로 게임 일곱 편을 만들고 <br>어긋난 곳은 <br class="m">숫자로 찾아 고쳤습니다</h1>
-      <p>2004년부터 게임을 만들어 온 고성종입니다. 제노니아 시리즈 클라이언트 리드와 NC <span class="nw">클라이언트·서버</span> <span class="nw">리드(TD)를</span> 거쳤습니다. 일곱 편 모두 혼자 만들었습니다. 무엇을 만들고 어디까지 다듬을지는 제가 정했고, 코드와 그림, 3D 모델, 소리는 AI에 맡겼습니다.</p>
+      <p>2004년부터 게임을 만들어 온 고성종입니다. 제노니아 시리즈 클라이언트 리드와 NC <span class="nw">클라이언트·서버</span> <span class="nw">리드(TD)를</span> 거쳤습니다. 기획과 판단은 제가 혼자 했고, 코드와 그림, 3D 모델, 소리는 AI에 맡겼습니다.</p>
+      <ul class="proof" aria-label="재고 고친 결과"><li><a href="#fixes"><b><s>45</s>10<small>도</small></b><span>병사의 몸 방향 오차</span></a></li><li><a href="#fixes"><b><s>47</s>14<small>cm</small></b><span>늑대 발이 끌린 거리</span></a></li><li><a href="#hand"><b><s>43</s>79<small>%</small></b><span>뿌연 빛에서 손 인식</span></a></li></ul>
       <p class="actions"><a class="btn gold" href="#games">게임 고르기</a><a class="btn line" href="#hand">웹캠 모션 캡처 해 보기</a></p>
-      <ul class="five" aria-label="게임 바로 고르기"><li><a href="#games" data-pick="6"><video muted loop playsinline preload="none" poster="img/thumb-hand.webp" width="320" height="200" aria-hidden="true"><source src="video/thumb-hand.mp4" type="video/mp4"></video><span>가위바위비트!</span></a></li><li><a href="#games" data-pick="0"><img src="img/thumb-rune-bastion.webp" width="240" height="150" alt=""><span>룬 바스티온</span></a></li><li><a href="#games" data-pick="1"><img src="img/thumb-hoam.webp" width="240" height="150" alt=""><span>호암성의 밤</span></a></li><li><a href="#games" data-pick="2"><img src="img/thumb-fps1.webp" width="240" height="150" alt=""><span>FPS1</span></a></li><li><a href="#games" data-pick="3"><img src="img/thumb-zombie-buster.webp" width="240" height="150" alt=""><span>Zombie Buster</span></a></li><li><a href="#games" data-pick="4"><img src="img/thumb-cozy-acres.webp" width="240" height="150" alt=""><span>Cozy Acres</span></a></li><li><a href="#games" data-pick="5"><img src="img/thumb-mumyeonggeom.webp" width="240" height="150" alt=""><span>무명검</span></a></li></ul>
+      <ul class="five" aria-label="게임 바로 고르기"><li><a href="#games" data-pick="0"><video muted loop playsinline preload="none" poster="img/thumb-hand.webp" width="320" height="200" aria-hidden="true"><source src="video/thumb-hand.mp4" type="video/mp4"></video><span>가위바위비트!</span></a></li><li><a href="#games" data-pick="1"><img src="img/thumb-rune-bastion.webp" width="240" height="150" alt=""><span>룬 바스티온</span></a></li><li><a href="#games" data-pick="2"><img src="img/thumb-hoam.webp" width="240" height="150" alt=""><span>호암성의 밤</span></a></li><li><a href="#games" data-pick="3"><img src="img/thumb-fps1.webp" width="240" height="150" alt=""><span>FPS1</span></a></li><li><a href="#games" data-pick="4"><img src="img/thumb-zombie-buster.webp" width="240" height="150" alt=""><span>Zombie Buster</span></a></li><li><a href="#games" data-pick="5"><img src="img/thumb-cozy-acres.webp" width="240" height="150" alt=""><span>Cozy Acres</span></a></li><li><a href="#games" data-pick="6"><img src="img/thumb-mumyeonggeom.webp" width="240" height="150" alt=""><span>무명검</span></a></li></ul>
     </div>
     <div class="wipe">
             <span class="wipe-line" aria-hidden="true"></span>
@@ -61,7 +62,19 @@
         <ul class="tally"><li><b>6</b>개월<small>2026년 6~12월</small></li><li><b>7</b>편<small>여섯 편은 웹에서 플레이</small></li><li><b>1,112</b>번<small>여섯 편에 쌓인 커밋</small></li></ul>
       </div>
       <div class="reel" id="reel">
-        <article class="game on" style="--c:#173f16">
+        <article class="game on" style="--c:#2c1259">
+          <img class="strip" src="img/strip-gawibawi.webp" width="420" height="1280" alt="" loading="lazy">
+          <div class="film"><video muted loop playsinline preload="none" data-poster="img/gawibawi-beat.webp" width="1120" height="630" aria-hidden="true"><source src="video/gawibawi-beat.webm" type="video/webm"><source src="video/gawibawi-beat.mp4" type="video/mp4"></video></div>
+          <div class="game-text">
+            <div class="game-name"><p class="genre">모션 캡처 리듬 게임</p><h3>가위바위비트!</h3></div>
+            <div class="more">
+              <p>웹캠이 손의 관절을 읽습니다. 가위, 바위, 보를 박자에 맞춰 내면 노트가 터집니다.</p>
+              <dl><dt>기술</dt><dd>MediaPipe 손 인식, 영상은 기기 밖으로 보내지 않음</dd><dt>조작</dt><dd>웹캠, 키보드, 터치</dd><dt>제작</dt><dd>19일(2026년 12월), 커밋 24번</dd><dt>용량</dt><dd>카메라로 할 때 약 15MB</dd></dl>
+            </div>
+            <p class="actions"><a class="btn gold" data-play href="https://kosj.github.io/gawibawi-beat/?lang=ko">플레이</a><a class="btn line" href="https://github.com/kosj/gawibawi-beat">소스 코드</a></p>
+          </div>
+        </article>
+        <article class="game" style="--c:#173f16">
           <img class="strip" src="img/strip-rune.webp" width="420" height="1280" alt="" loading="lazy">
           <div class="film"><video muted loop playsinline preload="none" data-poster="img/rune-bastion.webp" width="1120" height="630" aria-hidden="true"><source src="video/rune-bastion.webm" type="video/webm"><source src="video/rune-bastion.mp4" type="video/mp4"></video></div>
           <div class="game-text">
@@ -133,20 +146,8 @@
             <p class="actions"><a class="btn gold" data-play href="https://kosj.github.io/mumyeonggeom/">플레이</a><a class="btn line" href="https://github.com/kosj/mumyeonggeom">소스 코드</a></p>
           </div>
         </article>
-        <article class="game" style="--c:#2c1259">
-          <img class="strip" src="img/strip-gawibawi.webp" width="420" height="1280" alt="" loading="lazy">
-          <div class="film"><video muted loop playsinline preload="none" data-poster="img/gawibawi-beat.webp" width="1120" height="630" aria-hidden="true"><source src="video/gawibawi-beat.webm" type="video/webm"><source src="video/gawibawi-beat.mp4" type="video/mp4"></video></div>
-          <div class="game-text">
-            <div class="game-name"><p class="genre">모션 캡처 리듬 게임</p><h3>가위바위비트!</h3></div>
-            <div class="more">
-              <p>웹캠이 손의 관절을 읽습니다. 가위, 바위, 보를 박자에 맞춰 내면 노트가 터집니다.</p>
-              <dl><dt>기술</dt><dd>MediaPipe 손 인식, 영상은 기기 밖으로 보내지 않음</dd><dt>조작</dt><dd>웹캠, 키보드, 터치</dd><dt>제작</dt><dd>19일(2026년 12월), 커밋 24번</dd><dt>용량</dt><dd>카메라로 할 때 약 15MB</dd></dl>
-            </div>
-            <p class="actions"><a class="btn gold" data-play href="https://kosj.github.io/gawibawi-beat/?lang=ko">플레이</a><a class="btn line" href="https://github.com/kosj/gawibawi-beat">소스 코드</a></p>
-          </div>
-        </article>
       </div>
-      <div class="dots" role="group" aria-label="게임 넘기기"><button type="button" aria-label="룬 바스티온"></button><button type="button" aria-label="무명검: 호암성의 밤"></button><button type="button" aria-label="FPS1"></button><button type="button" aria-label="Zombie Buster"></button><button type="button" aria-label="Cozy Acres"></button><button type="button" aria-label="무명검"></button><button type="button" aria-label="가위바위비트!"></button></div>
+      <div class="dots" role="group" aria-label="게임 넘기기"><button type="button" aria-label="가위바위비트!"></button><button type="button" aria-label="룬 바스티온"></button><button type="button" aria-label="무명검: 호암성의 밤"></button><button type="button" aria-label="FPS1"></button><button type="button" aria-label="Zombie Buster"></button><button type="button" aria-label="Cozy Acres"></button><button type="button" aria-label="무명검"></button></div>
       <div class="games-foot"><p>영상은 모두 게임을 실행해 찍었고, Cozy Acres의 가을과 겨울 장면만 카메라를 따로 움직였습니다. 호암성의 밤과 FPS1은 봇이 조작했습니다. 호암성의 밤과 Zombie Buster의 소스 코드는 공개하지 않았습니다.</p><button class="motion word" type="button"></button></div>
     </section>
 
@@ -239,7 +240,7 @@
         </div>
         <ol class="lab-steps">
           <li data-case="run" data-before="몸이 옆을 봅니다" data-after="가는 쪽을 봅니다">
-            <p class="gauge"><s>45</s>10<small>도</small></p>
+            <p class="gauge"><s>90</s><s>45</s>10<small>도</small></p>
             <h3>앞으로 가는데 옆을 본다</h3>
             <p>AI가 만든 달리기는 몸이 진행 방향에서 90도 돌아가 있습니다. 모델을 통째로 돌려 맞췄더니 출발하고 멈출 때마다 몸이 휙 돌아, 병사는 평균 45도 어긋났습니다.</p>
             <p class="fix"><strong>해결</strong> Claude Code로 달리는 방향과 몸 방향의 차이를 재는 검사를 만들고, 동작 데이터 안의 골반을 90도 돌려 저장했습니다. 병사의 평균 차이가 10도로 줄었습니다.</p>
@@ -253,10 +254,10 @@
             <p class="src"><a href="https://github.com/kosj/rune-bastion-defence/commit/a381035">12월 10일 커밋 기록</a></p>
           </li>
           <li data-case="wolf" data-before="발이 47cm 끌립니다" data-after="14cm로 줄었습니다">
-            <p class="gauge"><s>3.7</s>1.2<small>배</small></p>
+            <p class="gauge"><s>47</s>14<small>cm</small></p>
             <h3>늑대의 발이 땅에서 미끄러진다</h3>
-            <p>늑대는 초당 3.9m를 가는데, 발은 그보다 3.7배 빠르게 땅을 긁었습니다. 걸음 폭이 큰 동작을 빠르게 돌린 탓입니다.</p>
-            <p class="fix"><strong>해결</strong> 이동 속도에 맞춰 재생 속도를 1.64배에서 0.5배로 낮춰, 3.7배이던 차이가 1.2배가 됐습니다. 노란 띠는 왼쪽 앞발이 땅에 닿은 채 끌린 자리이고, 길이는 이 화면의 모델로 쟀습니다. 화면은 0.4배속입니다.</p>
+            <p>걸음 폭이 큰 동작을 너무 빠르게 돌려, 발이 늑대가 가는 속도보다 3.7배 빠르게 땅을 긁었습니다.</p>
+            <p class="fix"><strong>해결</strong> 이동 속도에 맞춰 동작을 느리게 돌렸습니다. 땅에 닿은 발이 끌리는 거리가 3분의 1 아래로 줄었습니다. 노란 띠가 왼쪽 앞발이 끌린 자리이고, 길이는 이 화면의 모델로 쟀습니다.</p>
             <p class="src"><a href="https://github.com/kosj/rune-bastion-defence/commit/4f575d7">12월 5일 커밋 기록</a></p>
           </li>
         </ol>
@@ -268,11 +269,11 @@
       <div class="redo-head">
         <div><h2 id="redo-title">처음 나온 화면을<br>이렇게 고쳤습니다</h2>
         <p>두 버전의 게임을 같은 조건에서 찍었습니다.</p></div>
-        <div class="redo-tabs" role="group" aria-label="비교할 화면"><button type="button" data-shot="zombie" data-home="0.5" data-from="9월 30일" data-to="12월 24일" data-a="회색 바닥에 차선만 있는 이전 도심 전장" data-b="부서진 상점과 경찰차, 가로등이 들어선 지금의 도심 전장" aria-pressed="true">좀비 전장</button><button type="button" data-shot="ui" data-home="0.5" data-from="11월 26일" data-to="11월 27일" data-a="납작한 석판으로 된 이전 UI" data-b="금테와 입체 버튼을 두른 새 UI" aria-pressed="false">게임 UI</button><button type="button" data-shot="falls" data-home="0.3" data-from="11월 24일" data-to="12월 27일" data-a="평평한 풀밭에 길만 있는 처음 지형" data-b="같은 자리에 절벽과 폭포, 웅덩이가 생긴 지금 지형" aria-pressed="false">통곡의 폭포</button></div>
+        <div class="redo-tabs" role="group" aria-label="비교할 화면"><button type="button" data-shot="ui" data-home="0.5" data-from="11월 26일" data-to="11월 27일" data-a="납작한 석판으로 된 이전 UI" data-b="금테와 입체 버튼을 두른 새 UI" aria-pressed="true">게임 UI</button><button type="button" data-shot="zombie" data-home="0.5" data-from="9월 30일" data-to="12월 24일" data-a="회색 바닥에 차선만 있는 이전 도심 전장" data-b="부서진 상점과 경찰차, 가로등이 들어선 지금의 도심 전장" aria-pressed="false">좀비 전장</button><button type="button" data-shot="falls" data-home="0.3" data-from="11월 24일" data-to="12월 27일" data-a="평평한 풀밭에 길만 있는 처음 지형" data-b="같은 자리에 절벽과 폭포, 웅덩이가 생긴 지금 지형" aria-pressed="false">통곡의 폭포</button></div>
       </div>
       <div class="cmp stage" data-redo>
-        <img src="img/zombie-before.webp" width="1600" height="900" loading="lazy" alt="회색 바닥에 차선만 있는 이전 도심 전장">
-        <img class="over" src="img/zombie-after.webp" width="1600" height="900" loading="lazy" alt="부서진 상점과 경찰차, 가로등이 들어선 지금의 도심 전장">
+        <img src="img/ui-before.webp" width="1600" height="900" loading="lazy" alt="납작한 석판으로 된 이전 UI">
+        <img class="over" src="img/ui-after.webp" width="1600" height="900" loading="lazy" alt="금테와 입체 버튼을 두른 새 UI">
         <div class="wipe">
             <span class="wipe-line" aria-hidden="true"></span>
             <input type="range" min="0" max="100" value="50" step="0.1" aria-label="고치기 전과 뒤의 경계 옮기기">
@@ -280,15 +281,15 @@
             <span class="wipe-tag after" aria-hidden="true">고친 뒤</span>
           </div>
       </div>
-      <div class="chain two" data-chain="zombie">
-        <div><h3>고치기 전</h3><p>회색 바닥에 차선만 있었습니다. 좀비가 작아 종류를 알아보기 어려웠습니다.</p></div>
-        
-        <div><h3>고친 뒤</h3><p>무너진 상점과 경찰차가 길을 나누고, 좀비는 옷차림과 덩치로 구분됩니다. 체력과 장비 표시는 전장을 가리지 않게 줄였습니다. 두 버전을 직접 실행해 같은 무기로, 14분 54초가 남은 순간을 찍었습니다.</p></div>
-      </div>
-      <div class="chain" data-chain="ui" hidden>
+      <div class="chain" data-chain="ui">
         <div><h3>고치기 전</h3><p>납작한 석판에 색 버튼만 얹은 UI였습니다.</p></div>
         <blockquote cite="https://github.com/kosj/rune-bastion-defence/commit/b559401"><p>앱 같고 AA 게임으로는 부족하다</p><footer>제가 AI에 준 피드백 · <a href="https://github.com/kosj/rune-bastion-defence/commit/b559401">11월 27일 커밋 기록</a></footer></blockquote>
         <div><h3>고친 뒤</h3><p>같은 장르 게임들의 공통 관례를 참고해 재질을 바꿨습니다. 금테 석판과 입체 버튼, 강철 메달을 코드로 그립니다.</p></div>
+      </div>
+      <div class="chain two" data-chain="zombie" hidden>
+        <div><h3>고치기 전</h3><p>회색 바닥에 차선만 있었습니다. 좀비가 작아 종류를 알아보기 어려웠습니다.</p></div>
+        
+        <div><h3>고친 뒤</h3><p>무너진 상점과 경찰차가 길을 나누고, 좀비는 옷차림과 덩치로 구분됩니다. 체력과 장비 표시는 전장을 가리지 않게 줄였습니다. 두 버전을 직접 실행해 같은 무기로, 14분 54초가 남은 순간을 찍었습니다.</p></div>
       </div>
       <div class="chain" data-chain="falls" hidden>
         <div><h3>고치기 전</h3><p>이름은 폭포인데 물이 없었습니다. 열한 지역이 평평한 들판에 색만 달랐습니다.</p></div>
@@ -329,13 +330,14 @@
           </div>
           <h3>놓친 문제는 검사에 더합니다</h3>
           <p>비주얼 노벨 무명검의 마지막 전투에서 보스가 칼도 없이 칼 휘두르는 동작을 했는데, 첫 검사는 이를 놓쳤습니다. 큰 칼을 쥐여 주고, 칼 없는 인물이 검 동작을 하면 실패하도록 한 줄을 더했습니다.</p>
-          <figure class="file"><figcaption><b>battle_qa.py</b><span>에 더한 줄</span></figcaption><pre class="diff"><code><i>+</i> for fid in q['bad']: bad.append('%s 가 검 없이 검 동작을 함(CHAR 의 sword)' % fid)</code></pre></figure>
+          <figure class="file"><figcaption><b>battle_qa.py</b><span>에 더한 조건과 실패 문구</span></figcaption><pre class="diff"><code><i>+</i> if (e[1] === 'attack' &amp;&amp; !b.fighters[e[3]].conf.sword …
+<i>+</i> for fid in q['bad']: bad.append('%s 가 검 없이 검 동작을 함(CHAR 의 sword)' % fid)</code></pre></figure>
           <p class="src"><a href="https://github.com/kosj/mumyeonggeom/blob/main/battle-src/battle_qa.py">검사기 코드</a><a href="https://github.com/kosj/mumyeonggeom/commit/278ecef">기준을 더한 커밋</a></p>
         </article>
       </div>
       <div class="gold-band"><ul class="wins" aria-label="무명검과 Cozy Acres에서 줄인 시간">
-        <li><b><s>29</s> <i>0</i>번</b><p>무명검에서 전투 도중에 하던 셰이더 컴파일. 화면을 멈칫거리게 하는 일이라 불러올 때 끝냅니다.</p></li>
-        <li><b><s>10.9</s> <i>2.2</i>초</b><p>무명검의 전투를 불러오는 시간. 데이터를 압축하고, 이야기가 나오는 동안 미리 받습니다.</p></li>
+        <li><b><s>29</s> <i>0</i>번</b><p>비주얼 노벨 무명검에서 전투 도중에 하던 셰이더 컴파일. 화면을 멈칫거리게 하는 일이라 불러올 때 끝냅니다.</p></li>
+        <li><b><s>10.9</s> <i>2.2</i>초</b><p>같은 게임의 전투를 불러오는 시간. 데이터를 압축하고, 이야기가 나오는 동안 미리 받습니다.</p></li>
         <li><b><s>40</s> <i>4</i>초</b><p>Cozy Acres의 마을을 내려받는 시간. 휴대폰에서 마을에 못 들어가던 문제도 함께 풀렸습니다.</p></li>
       </ul>
       <p class="wins-note">개발 환경에서 쟀습니다. 기록: <a href="https://github.com/kosj/mumyeonggeom#readme">무명검</a>, <a href="https://github.com/kosj/-cozy-acres/commit/872c929">Cozy Acres</a></p></div>
@@ -350,7 +352,7 @@
         <h2 id="seasons-title">농장의 계절마다 다른 곡</h2>
         <div class="season-tabs" role="group" aria-label="계절 음악 듣기"><button type="button" data-tune="spring" data-bars="006675957275777565667759536636600434252745167635653567667733555364317574857165765653757565311110" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-stop" d="M6 5h4.2v14H6zM13.8 5H18v14h-4.2z"/></svg>봄</button><button type="button" data-tune="summer" data-bars="135286223122203322032575417532745364531965274537552566437462755375543755375547562752423220422110" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-stop" d="M6 5h4.2v14H6zM13.8 5H18v14h-4.2z"/></svg>여름</button><button type="button" data-tune="fall" data-bars="033586867567665656545476868554174546466565754544475649575746856647296628586685767548276625232000" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-stop" d="M6 5h4.2v14H6zM13.8 5H18v14h-4.2z"/></svg>가을</button><button type="button" data-tune="winter" data-bars="056752423655325259663442533526646433131385421325534232275452643765434234342232554423216122010000" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-stop" d="M6 5h4.2v14H6zM13.8 5H18v14h-4.2z"/></svg>겨울</button></div>
         <div class="bars" aria-hidden="true"></div>
-        <div class="prompts"><h3>실제로 쓴 프롬프트</h3><p class="on"><b>어쿠스틱 기타와 우쿨렐레, 가벼운 플루트. 100 BPM</b><span lang="en">Cheerful cozy farming game background music for a spring morning on the farm, acoustic guitar fingerpicking, ukulele, light flute melody, soft hand percussion, 100 BPM, relaxed and warm, instrumental, seamless loop feel, no big intro or ending</span></p><p><b>마림바와 쇠줄 기타, 따뜻한 베이스. 96 BPM</b><span lang="en">Bright lazy summer afternoon background music for a cozy farming game, marimba and steel-string acoustic guitar, warm bass, light shaker, 96 BPM, sunny and easygoing, instrumental, loop-friendly with no big intro or ending</span></p><p><b>나일론 기타와 첼로, 부드러운 목관. 88 BPM</b><span lang="en">Warm golden autumn harvest background music for a cozy farming game, nylon guitar, cello, soft woodwinds, gentle brushed drums, 88 BPM, nostalgic and content, instrumental, loop-friendly with no big intro or ending</span></p><p><b>첼레스타와 펠트 피아노, 이따금 썰매 방울. 80 BPM</b><span lang="en">Gentle snowy winter background music for a cozy farming game, soft celesta and felt piano, warm string pad, sleigh-bell sparkle used sparingly, 80 BPM, calm and cozy like sitting by a fireplace, instrumental, loop-friendly with no big intro or ending</span></p></div>
+        <div class="prompts"><h3>실제로 쓴 프롬프트</h3><p class="on"><b>봄: 어쿠스틱 기타와 우쿨렐레, 가벼운 플루트. 100 BPM</b><span lang="en">Cheerful cozy farming game background music for a spring morning on the farm, acoustic guitar fingerpicking, ukulele, light flute melody, soft hand percussion, 100 BPM, relaxed and warm, instrumental, seamless loop feel, no big intro or ending</span></p><p><b>여름: 마림바와 쇠줄 기타, 따뜻한 베이스. 96 BPM</b><span lang="en">Bright lazy summer afternoon background music for a cozy farming game, marimba and steel-string acoustic guitar, warm bass, light shaker, 96 BPM, sunny and easygoing, instrumental, loop-friendly with no big intro or ending</span></p><p><b>가을: 나일론 기타와 첼로, 부드러운 목관. 88 BPM</b><span lang="en">Warm golden autumn harvest background music for a cozy farming game, nylon guitar, cello, soft woodwinds, gentle brushed drums, 88 BPM, nostalgic and content, instrumental, loop-friendly with no big intro or ending</span></p><p><b>겨울: 첼레스타와 펠트 피아노, 이따금 썰매 방울. 80 BPM</b><span lang="en">Gentle snowy winter background music for a cozy farming game, soft celesta and felt piano, warm string pad, sleigh-bell sparkle used sparingly, 80 BPM, calm and cozy like sitting by a fireplace, instrumental, loop-friendly with no big intro or ending</span></p></div>
         <p class="tunes-note">계절마다 14초씩 들려 드립니다. Cozy Acres의 배경음 여덟 곡을 이렇게 만들었고, 곡마다 두 후보를 받아 골랐습니다. <a href="https://github.com/kosj/-cozy-acres/blob/main/data/audio_manifest.csv">프롬프트 목록</a> <span>Powered by VARCO Sound</span></p>
       </div>
     </section>
