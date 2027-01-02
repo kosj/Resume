@@ -1,6 +1,4 @@
-// 가위바위비트!의 손 인식. 평소에는 게임의 인식기가 손 사진에서 찾은 관절에 노트를 맞춰 보여 주고,
-// 버튼을 누르면 게임에 들어간 코드를 그대로 불러와 방문자의 카메라로 인식한다.
-const GAME = 'https://kosj.github.io/gawibawi-beat/';
+// 가위바위비트!의 손 인식. 게임의 인식기가 손 사진에서 찾은 관절에 노트를 맞춰 보여 준다.
 export const LINKS = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12], [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [17, 18], [18, 19], [19, 20], [0, 17]];
 const COLOR = { r: '#ff5c7a', s: '#ffd23f', p: '#35e0ff' }, NAME = { r: '바위', s: '가위', p: '보' }, ORDER = ['r', 's', 'p'];
 // 손목이 원점이고 손바닥 길이가 1인 좌표. box: 사진의 자리, r: 손가락이 펴진 비율(검지부터), p: 관절 21개
@@ -11,11 +9,11 @@ const PALM = .58, SEAT = Object.fromEntries(ORDER.map(k => [k, [-POSE[k].p[18] /
 const BEAT = 1.5, MORPH = .18, HIT = .34, FALL = 1.35;
 
 export async function hand(stage, d, tell) {
-  const canvas = stage.querySelector('canvas'), video = stage.querySelector('video'), g = canvas.getContext('2d');
+  const canvas = stage.querySelector('canvas'), g = canvas.getContext('2d');
   const load = async src => { const i = new Image(); i.src = src; await i.decode(); return i; };
   const [signs, ...shots] = await Promise.all([load('img/hand-signs.webp'), ...ORDER.map(k => load(`img/hand-${k}.webp`))]), photo = Object.fromEntries(ORDER.map((k, i) => [k, shots[i]]));
   const soft = {};
-  let W = 0, H = 0, dpr = 1, t = BEAT * 1.55, tracker = null, ratios = null, burst = null, was = '';
+  let W = 0, H = 0, dpr = 1, t = BEAT * 1.55;
   const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = stage.clientWidth; H = stage.clientHeight; canvas.width = W * dpr; canvas.height = H * dpr; };
   const circle = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, 7); };
 
@@ -88,34 +86,10 @@ export async function hand(stage, d, tell) {
     tell({ sign: now, name: NAME[now], ratios: A.r.map((v, i) => mix(v, B.r[i])) });
   };
 
-  // 카메라: 왼쪽에는 거울처럼 뒤집은 화면, 오른쪽에는 그 위에 찾은 관절을 겹친다
-  const live = x => {
-    const vw = video.videoWidth || 4, vh = video.videoHeight || 3, s = Math.max(W / vw, H / vh), w = vw * s, h = vh * s, left = (W - w) / 2, top = (H - h) / 2, hands = tracker.hands;
-    g.save(); g.translate(left + w, top); g.scale(-1, 1); g.drawImage(video, 0, 0, w, h); g.restore();
-    const one = hands.find(o => o.g) || hands[0], sign = one?.g?.toLowerCase();
-    half(x, W - x, () => {
-      g.fillStyle = 'rgba(27,13,69,.5)'; g.fillRect(0, 0, W, H);
-      for (const o of hands) {
-        const P = o.pts.map(p => [left + p.x * w, top + p.y * h]), u = Math.max(60, Math.hypot(P[9][0] - P[0][0], P[9][1] - P[0][1])), k = o.g?.toLowerCase();
-        bones(P, COLOR[k] || '#fff', u);
-        if (o === one) { if (k && k !== was) burst = { t, x: (P[0][0] + P[9][0]) / 2, y: (P[0][1] + P[9][1]) / 2, u, color: COLOR[k], name: NAME[k] }; was = k || was; }
-      }
-    });
-    if (burst) { const a = t - burst.t; pop(burst.x, burst.y, burst.u * .28, burst.color, a); shout(burst.name, burst.x, burst.y - burst.u * 1.3, burst.u * .42, a); }
-    if (!one) was = '';
-    tell({ sign, name: NAME[sign] || (one ? '손 모양을 읽는 중' : '손을 보여 주세요'), ratios: one ? tracker._prevHand?.[one.lane]?.r || ratios(one.pts.map(p => ({ x: p.x * vw / vh, y: p.y }))) : null });
-  };
-  const draw = () => { g.setTransform(dpr, 0, 0, dpr, 0, 0); (tracker ? live : demo)(Math.round(d.split * W)); };
+  const draw = () => { g.setTransform(dpr, 0, 0, dpr, 0, 0); demo(Math.round(d.split * W)); };
 
   size(); draw(); new ResizeObserver(() => { size(); draw(); }).observe(stage);
   return {
-    draw, step(dt) { t += dt; draw(); }, get live() { return !!tracker; },
-    async start(say) {
-      globalThis.RPB_MEDIAPIPE = { model: `${GAME}assets/models/hand_landmarker_lite.task`, testImage: `${GAME}assets/img/selftest_hands.jpg` };
-      const code = await import(`${GAME}js/gesture.js`), made = new code.HandTracker(video); ratios = code.fingerRatios;
-      try { await made.init(say, { numHands: 2 }); } catch (e) { made.destroy(); video.srcObject = null; throw e; }
-      made.start(); tracker = made;
-    },
-    stop() { tracker?.destroy(); tracker = null; video.srcObject = null; draw(); },
+    draw, step(dt) { t += dt; draw(); }, 
   };
 }

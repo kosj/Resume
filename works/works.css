@@ -113,7 +113,7 @@ h1{font-size:clamp(32px,3.55vw,62px);line-height:1.2}h1 .m{display:none}
 .film video{width:100%;height:100%;object-fit:contain;background-size:contain}
 .game.on .film{opacity:1;cursor:pointer}.game.on .strip{opacity:0}
 .film-only:not(.on):before{content:'예고편';position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);padding:3px 9px 4px;border-radius:6px;background:var(--gold);color:#23190a;font-size:13.5px;font-weight:750;white-space:nowrap}.seen:not(.on):before{content:'영상'}
-.film-only .film:after{content:'예고편'!important}.seen .film:after{content:'영상'!important}.film:after{content:'플레이';position:absolute;right:14px;bottom:14px;transform:translateY(6px);padding:7px 16px 8px 34px;border-radius:9px;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2323190a' d='M3 1.5v13L14 8z'/%3E%3C/svg%3E") 13px 50%/14px no-repeat;color:#23190a;font:750 16px/1.5 var(--text);box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.film-only .film:after{content:'예고편'!important}.seen .film:after{content:'영상'!important}.jump .film:after{content:'모션 캡처'!important}.film:after{content:'플레이';position:absolute;right:14px;bottom:14px;transform:translateY(6px);padding:7px 16px 8px 34px;border-radius:9px;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2323190a' d='M3 1.5v13L14 8z'/%3E%3C/svg%3E") 13px 50%/14px no-repeat;color:#23190a;font:750 16px/1.5 var(--text);box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
 .game:not(.on):after{content:'';position:absolute;inset:0;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 72%,transparent) 26%,transparent 56%);pointer-events:none}
 .game-text{position:absolute;z-index:2;left:0;top:calc(var(--open)*.5625);bottom:0;width:var(--open);padding:20px clamp(20px,2vw,32px) 0;display:grid;grid-template:auto 1fr/minmax(230px,max-content) minmax(0,1fr);gap:14px clamp(24px,3vw,52px);align-items:start;animation:rise .5s both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
@@ -141,18 +141,6 @@ h1{font-size:clamp(32px,3.55vw,62px);line-height:1.2}h1 .m{display:none}
 .hand-stage .wipe-tag{bottom:auto;top:20px;font-size:17px;padding:7px 16px 8px}.hand-stage .wipe-tag.before{left:20px;right:auto;color:#3a1c7d}.hand-stage .wipe-tag.after{left:auto;right:20px;background:var(--gold);color:#23190a}
 .hand-stage .motion{position:absolute;z-index:4;right:20px;bottom:36px}
 .hand-stage:not(.live){background:#2b1360 url(img/hand-still.webp) 50% 100%/auto 100%}
-.cam{position:absolute;z-index:5;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;background:rgba(24,10,64,.96);text-align:center}
-.cam[hidden]{display:none}
-.cam ol{list-style:none;counter-reset:c;display:flex;gap:clamp(18px,3vw,44px);margin:0;padding:0;font-size:16px;font-weight:700;color:#b3a4e0}
-.cam li:before{counter-increment:c;content:counter(c);display:grid;place-items:center;width:58px;height:58px;margin:0 auto 10px;border-radius:50%;box-shadow:inset 0 0 0 4px #6b5a9c;font:400 26px/1 var(--display)}
-.cam li[aria-current]{color:#fff}.cam li[aria-current]:before{box-shadow:inset 0 0 0 4px var(--gold);color:var(--gold);animation:beat 1s infinite}
-.cam li.done:before{content:'';background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 58' fill='none' stroke='%2323190a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 30 8 8 15-18'/%3E%3C/svg%3E") center/100%;box-shadow:none}
-.cam p[role]{max-width:26em;font-size:clamp(18px,1.6vw,22px);font-weight:700;line-height:1.5}
-.cam[data-state=bad] li[aria-current]{color:#ffb3c1}.cam[data-state=bad] li[aria-current]:before{content:'!';box-shadow:inset 0 0 0 4px #ff5c7a;color:#ff5c7a;animation:none}
-.cam-do{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.cam[data-state=live]{inset:auto 0 0;flex-direction:row;justify-content:space-between;gap:16px;padding:14px 20px;background:rgba(24,10,64,.86);text-align:left}
-.cam[data-state=live] ol{display:none}.cam[data-state=live] p[role]{font-size:17px}.cam[data-state=live] .btn{min-height:46px;padding:0 18px;white-space:nowrap}
-.hand-stage:has(.cam[data-state=live]:not([hidden])) .wipe input{bottom:96px}.hand-stage:has(.cam:not([hidden])) .motion{display:none}
 @keyframes beat{50%{transform:scale(1.12)}}
 .hand-copy{align-self:center;padding:40px var(--pad) 40px clamp(28px,4vw,64px)}
 .hand-copy h2{font-size:clamp(32px,3.7vw,54px);margin-bottom:18px}
@@ -293,7 +281,6 @@ blockquote p:before,q:before{content:'“'}blockquote p:after,q:after{content:'�
 .scenes:after{content:'';position:absolute;inset:26% 0 0;background:linear-gradient(transparent,rgba(9,20,56,.8) 46%,rgba(9,20,56,.94));pointer-events:none}
 .scenes .motion{position:absolute;z-index:1;right:20px;top:20px}
 .tunes{position:relative;width:100%;padding:0 var(--pad) 26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px clamp(24px,4vw,56px);align-items:end}
-.no-cam [data-camera],.no-cam .hand-copy [data-play]{visibility:hidden}
 .prompts p b{display:block;font-size:19px;line-height:1.5}.prompts p span{display:block;font-size:15px;font-weight:500;line-height:1.55;color:#c9d6f5}
 .tunes h2{grid-column:1/-1;margin-bottom:4px}
 .season-tabs{display:grid;grid-template-columns:repeat(4,auto);gap:8px}
@@ -407,7 +394,6 @@ footer .btn.line{background:rgba(27,69,189,.72)}footer .btn.line:hover{backgroun
   .season-tabs button{padding:0 8px 0 4px;gap:4px}
   .bars{height:56px;gap:2px}
   .map{margin-top:18px}
-  .cam{gap:16px;padding:16px}.cam li:before{width:46px;height:46px;font-size:21px}.cam ol{font-size:14.5px}.cam p[role]{font-size:16.5px}.cam[data-state=live]{padding:10px 12px}.cam[data-state=live] p[role]{font-size:15px;line-height:1.4}
   .pair figcaption{left:8px;top:8px;padding:5px 10px 6px;font-size:13px}.pair b{font-size:15px}
   .map{aspect-ratio:auto;background:none;overflow:visible}
   .map-art{position:relative;aspect-ratio:1536/864}

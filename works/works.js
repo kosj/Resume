@@ -137,7 +137,7 @@ games.forEach(g => {
   g.addEventListener('pointerleave', () => clearTimeout(wait));
   g.addEventListener('click', () => { if (!g.classList.contains('on')) open(g); });
   // 펼친 게임의 영상을 누르면 바로 플레이한다
-  $('.film', g).addEventListener('click', e => { if (small.matches || g.classList.contains('on') && Date.now() - g.since > 500) { e.stopPropagation(); $('[data-play]', g).click(); } });
+  $('.film', g).addEventListener('click', e => { if (small.matches || g.classList.contains('on') && Date.now() - g.since > 500) { e.stopPropagation(); $('.actions .btn.gold', g).click(); } });
   // 접힌 게임도 키보드로 펼칠 수 있게 제목을 버튼처럼 쓴다. 휴대폰에서는 모두 펼쳐 두므로 쓰지 않는다
   if (small.matches) return;
   const h = $('h3', g), b = document.createElement('button');
@@ -154,11 +154,10 @@ const here = () => { const c = reel.scrollLeft + reel.clientWidth / 2, i = games
 dots.forEach((b, i) => b.addEventListener('click', () => reel.scrollTo({ left: spot(i) })));
 reel.addEventListener('scroll', here, { passive: true }); here();
 
-/* 모션 캡처: 손 사진과 관절을 견주고, 버튼을 누르면 방문자의 카메라로 인식한다 */
+/* 모션 캡처: 손 사진과 인식기가 찾은 관절을 견준다 */
 near($('.hand'), '700px', async () => {
-  const stage = $('.hand-stage'), sign = $('.sign'), word = $('.sign b'), rows = $$('.reading dl>div'), button = $('[data-camera]');
-  const cam = $('.cam'), say = $('[data-cam]'), steps = $$('.cam li'), again = $('[data-again]'), play = $('[data-in-game]'), tag = $('.wipe-tag.before', stage), sample = tag.textContent;
-  let scene, visible = false, running = false, last = 0, t = 0, busy = false, turn = 0;
+  const stage = $('.hand-stage'), sign = $('.sign'), word = $('.sign b'), rows = $$('.reading dl>div');
+  let scene, visible = false, running = false, last = 0, t = 0;
   const d = divider(stage, .52, '찾은 관절', () => { if (scene && !running) scene.draw(); });
   const tell = r => {
     if (word.textContent !== r.name) { word.textContent = r.name; sign.dataset.sign = r.sign || ''; }
@@ -168,37 +167,15 @@ near($('.hand'), '700px', async () => {
   const { hand } = await import('./hand.mjs');
   scene = await hand(stage, d, tell); stage.classList.add('live');
   const loop = now => {
-    running = visible && !document.hidden && !busy && (moving || scene.live);
+    running = visible && !document.hidden && moving;
     if (!running) return;
     const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; t += dt;
-    if (!d.touched && !scene.live) d.set(.52 - Math.sin(t * .7) * .12);
+    if (!d.touched) d.set(.52 - Math.sin(t * .7) * .12);
     scene.step(dt); requestAnimationFrame(loop);
   };
   const wake = () => { if (!running) requestAnimationFrame(n => { last = n; if (!running) loop(n); }); };
-  // 안내는 손이 비치는 화면 안에 띄운다. step: 지금 단계, 문제가 생기면 bad
-  const show = (step, text, state = '', passed = step) => { cam.hidden = false; cam.dataset.state = state; steps.forEach((li, i) => { li.classList.toggle('done', i < passed); i === step ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); }); again.hidden = play.hidden = state !== 'bad'; stage.parentElement.classList.toggle('no-cam', state === 'bad'); if (state === 'bad') button.textContent = '내 손으로 해 보기'; say.textContent = text; };
-  const off = () => { turn++; busy = false; if (scene.live) scene.stop(); cam.hidden = true; stage.parentElement.classList.remove('no-cam'); tag.textContent = sample; button.textContent = '내 손으로 해 보기'; wake(); };
-  const on = async () => {
-    const mine = ++turn; let allowed = false; busy = true; button.textContent = '카메라 끄기';
-    stage.scrollIntoView({ block: small.matches ? 'start' : 'nearest' });
-    show(0, '브라우저가 카메라를 써도 되는지 물으면 허용을 눌러 주세요.');
-    try {
-      await scene.start(step => { if (step !== 'camera') allowed = true; if (mine !== turn || step === 'camera') return; show(1, step === 'check' ? '손을 찾을 수 있는지 시험하고 있습니다.' : '손 인식기 약 14MB를 받고 있습니다. 처음 한 번만 받습니다.'); });
-      if (mine !== turn || !visible) { scene.stop(); if (mine === turn) off(); return; }
-      busy = false; tag.textContent = '내 카메라'; d.touched = false; d.set(small.matches ? .18 : .22);
-      show(2, '손 전체가 보이게 비추고 가위, 바위, 보를 내 보세요.', 'live'); wake();
-    } catch (e) {
-      console.warn('손 인식을 시작하지 못했습니다.', e);
-      if (mine !== turn) return;
-      const why = { NotAllowedError: '카메라가 막혀 있습니다. 주소창의 카메라 설정에서 허용한 뒤 다시 해 주세요.', NotFoundError: '연결된 카메라를 찾지 못했습니다. 게임은 키보드로도 할 수 있습니다.', NotReadableError: '다른 프로그램이 카메라를 쓰고 있습니다. 끄고 다시 해 주세요.' }[e.name];
-      show(why ? 0 : 1, why || '손 인식기를 받지 못했습니다. 게임은 키보드로도 할 수 있습니다.', 'bad', allowed ? 1 : 0); again.focus({ preventScroll: true });
-    }
-  };
-  // 화면을 벗어나면 카메라를 끈다
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); else if (scene.live) off(); }).observe(stage);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }).observe(stage);
   onMotion.push(wake); document.addEventListener('visibilitychange', wake);
-  button.addEventListener('click', () => cam.hidden || cam.dataset.state === 'bad' ? on() : off());
-  again.addEventListener('click', on); $('[data-close-cam]').addEventListener('click', () => { off(); button.focus({ preventScroll: true }); });
 });
 
 /* 고치기 전과 후: 읽고 있는 사례의 장면을 보여 준다 */
