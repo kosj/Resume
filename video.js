@@ -14,6 +14,8 @@
   let hoverPreview = false;
   let mutedBeforePreview = false;
   let previewAttempt = 0;
+  let inView = false;
+  let taken = false;
 
   const stopPreview = () => {
     if (!hoverPreview) return;
@@ -23,16 +25,15 @@
     player.muted = mutedBeforePreview;
   };
   const takePlaybackControl = () => {
+    taken = true;
     if (!hoverPreview) return;
     hoverPreview = false;
     previewAttempt++;
     player.muted = mutedBeforePreview;
   };
 
-  player.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'mouse' || !matchMedia('(hover: hover) and (pointer: fine)').matches ||
-        matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        !player.paused || pendingTime !== null) return;
+  const startPreview = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !player.paused || pendingTime !== null) return;
     mutedBeforePreview = player.muted;
     hoverPreview = true;
     player.muted = true;
@@ -40,13 +41,28 @@
     player.play().catch(() => {
       if (attempt === previewAttempt) stopPreview();
     });
+  };
+  player.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse' && matchMedia('(hover: hover) and (pointer: fine)').matches &&
+        !(taken && 'autoplay' in player.dataset)) startPreview();
   });
+  // data-autoplay 영상은 화면에 보이면 소리 없이 재생하고, 벗어나면 멈춘다.
+  // 방문자가 직접 조작했거나 다른 영상을 보고 있으면 끼어들지 않는다.
+  const autoplay = () => {
+    if (inView && !taken && !document.hidden && !navigator.connection?.saveData && players.every(other => other.paused)) startPreview();
+  };
+  if ('autoplay' in player.dataset) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView) autoplay(); else stopPreview();
+    }, { threshold: .5 }).observe(player);
+  }
   player.addEventListener('stop-preview', stopPreview);
   player.addEventListener('ended', stopPreview);
   player.addEventListener('pointerdown', takePlaybackControl);
   player.addEventListener('keydown', takePlaybackControl);
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopPreview();
+    if (document.hidden) stopPreview(); else autoplay();
   });
 
   const playChapter = () => {
@@ -105,4 +121,25 @@
     });
   });
   });
+})();
+
+// 게임 카드의 짧은 영상: 화면에 보이는 동안만 재생한다
+(() => {
+  const reels = [...document.querySelectorAll('video.reel')], toggle = document.querySelector('.reel-toggle');
+  if (!reels.length || !toggle) return;
+  const seen = new Set();
+  // 움직임 줄이기나 데이터 절약을 켠 방문자에게는 누르기 전까지 그림만 보여 준다
+  let on = !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
+  const sync = () => {
+    toggle.textContent = on ? '영상 멈추기' : '영상 재생하기';
+    reels.forEach(reel => { if (on && seen.has(reel) && !document.hidden) reel.play().catch(() => {}); else reel.pause(); });
+  };
+  const watch = new IntersectionObserver(entries => {
+    entries.forEach(entry => seen[entry.isIntersecting ? 'add' : 'delete'](entry.target)); sync();
+  }, { threshold: .35 });
+  reels.forEach(reel => watch.observe(reel));
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => { on = !on; sync(); });
+  document.addEventListener('visibilitychange', sync);
+  sync();
 })();
