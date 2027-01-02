@@ -230,7 +230,7 @@ h1{font-size:clamp(32px,3.55vw,62px);line-height:1.2}h1 .m{display:none}
 .cmp .over{clip-path:inset(0 0 0 var(--s))}
 .cmp .wipe-line{top:var(--bar)}.cmp .wipe input{bottom:calc(50% - 57px)}
 .cmp .wipe-tag{bottom:auto;top:0;height:var(--bar);display:flex;align-items:center;font-size:17px;padding:0;border-radius:0;background:none}.cmp .wipe-tag.before{left:20px;right:auto;color:#fff}.cmp .wipe-tag.after{left:auto;right:20px;background:none;color:var(--gold)}
-.redo-tabs{display:grid;grid-template-columns:repeat(6,auto);gap:4px;padding:5px;border-radius:14px;background:var(--mist)}
+.redo-tabs{display:grid;grid-template-columns:repeat(5,auto);gap:4px;padding:5px;border-radius:14px;background:var(--mist)}
 .redo-tabs button{min-height:58px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ink);font-weight:750;font-size:18px;transition:background .15s}
 .redo-tabs button:hover{background:#cfe0fd}
 .redo-tabs button[aria-pressed=true]{background:var(--gold);color:#23190a}
@@ -399,7 +399,7 @@ footer .btn.line{background:rgba(27,69,189,.72)}footer .btn.line:hover{backgroun
   .lab-stage .motion,.probe-film .motion{right:12px;bottom:12px}
   .fields-head,.redo-head,.probe-head{grid-template-columns:1fr}
   .cmp.stage{--bar:44px;width:100%;border-radius:0}.cmp .wipe-tag{font-size:15px}
-  .redo-tabs{grid-template-columns:repeat(3,1fr)}.redo-tabs button{min-height:48px;padding:0 4px;font-size:15px;line-height:1.3}
+  .redo-tabs{grid-template-columns:repeat(5,auto)}.redo-tabs button{min-height:56px;padding:0 4px;font-size:15px;line-height:1.3}
   .chain{grid-template-columns:1fr;gap:26px}
   .chain.two{grid-template-columns:1fr}.chain blockquote{padding:0 0 0 20px;border-left:6px solid var(--gold)}.chain blockquote:before,.chain blockquote:after{display:none}
   .probe-film .motion{bottom:12px}
@@ -458,3 +458,9 @@ footer .btn.line{background:rgba(27,69,189,.72)}footer .btn.line:hover{backgroun
 @media(max-width:899px){.mage-head,.mage-steps{grid-template-columns:minmax(0,1fr)}.mage-foot{flex-wrap:wrap}}
 @media(min-width:900px) and (max-width:1200px){.redo-tabs{grid-template-columns:repeat(3,auto)}.redo-tabs button{min-height:46px}}
 @media(min-width:900px) and (max-width:1200px){.game:not(.on) .genre{display:none}.five li:not(:first-child) span{font-size:11px;padding-inline:4px;letter-spacing:-.07em}}
+
+/* 수은 결투를 고친 과정 */
+.duel{background:#10141d}.duel .mage-film:after{background:#10141d}.duel .wide{grid-column:1/-1}
+.duel-films{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-radius:14px;overflow:hidden}.duel-films>div{position:relative}.duel-films video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.duel .wide-text>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,3.4vw,56px);align-items:start}.wide-text h3{grid-column:1/-1}.wide-text p{font-size:17px;line-height:1.7}.wide-text table{margin-top:-8px;grid-row:2/4;grid-column:2}
+@media(max-width:899px){.duel-films,.duel .wide-text>div{grid-template-columns:minmax(0,1fr)}.wide-text table{grid-row:auto;grid-column:auto;margin-top:16px}}

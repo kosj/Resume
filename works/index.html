@@ -105,7 +105,7 @@
             <div class="game-name"><p class="genre">웹 3D 보스전</p><h3>수은 결투</h3></div>
             <div class="more">
               <p>무너진 성당에서 수은으로 만든 검을 날리며 거대한 기사와 싸웁니다. 네 방향 회피와 연속 공격, 여섯 단계로 이어지는 필살기가 있습니다.</p>
-              <dl><dt>기술</dt><dd>three.js, GLSL, C·WebAssembly 물리</dd><dt>공개</dt><dd>5초 영상만 공개</dd></dl>
+              <dl><dt>기술</dt><dd>three.js, GLSL, C·WebAssembly 물리</dd><dt>조작</dt><dd>키보드와 마우스, 터치</dd><dt>공개</dt><dd>제작 중, 19초 영상만 공개</dd></dl>
             </div>
             <p class="actions"><a class="btn gold" data-play href="video/mercury-duel-film.mp4" data-film>영상 보기</a></p>
           </div>
@@ -343,7 +343,7 @@
       <div class="redo-head">
         <div><h2 id="redo-title">처음 나온 화면을<br>이렇게 고쳤습니다</h2>
         <p>두 버전의 게임을 같은 조건에서 찍었습니다.</p></div>
-        <div class="redo-tabs" role="group" aria-label="비교할 화면"><button type="button" data-shot="boss" data-home="0.5" data-from="12월 29일 무렵" data-to="1월 1일" data-a="몸이 가늘고 금빛 뿌리가 매끈한 이전 보스와 벽 몇 개만 남은 성당" data-b="몸집이 커지고 천과 나무뿌리가 생긴 지금 보스와 아치가 둘러싼 고딕 성당" aria-pressed="true">보스</button><button type="button" data-shot="blades" data-home="0.5" data-from="이전 판" data-to="1월 1일" data-a="회색 나뭇잎처럼 보이던 이전 칼날" data-b="손잡이와 날이 또렷한 검으로 바뀐 지금 칼날" aria-pressed="false">수은 칼날</button><button type="button" data-shot="ui" data-home="0.5" data-from="11월 26일" data-to="11월 27일" data-a="납작한 석판으로 된 이전 UI" data-b="금테와 입체 버튼을 두른 새 UI" aria-pressed="false">게임 UI</button><button type="button" data-shot="village" data-home="0.5" data-from="12월 25일" data-to="12월 28일" data-a="지붕이 평평한 판이고 벽이 밋밋한 이전 마을" data-b="기와를 한 장씩 겹치고 돌 밑단과 가게를 더한 지금 마을" aria-pressed="false">고대 마을</button><button type="button" data-shot="zombie" data-home="0.5" data-from="9월 30일" data-to="12월 24일" data-a="회색 바닥에 차선만 있는 이전 도심 전장" data-b="부서진 상점과 경찰차, 가로등이 들어선 지금의 도심 전장" aria-pressed="false">좀비 전장</button><button type="button" data-shot="falls" data-home="0.3" data-from="11월 24일" data-to="12월 27일" data-a="평평한 풀밭에 길만 있는 처음 지형" data-b="같은 자리에 절벽과 폭포, 웅덩이가 생긴 지금 지형" aria-pressed="false">통곡의 폭포</button></div>
+        <div class="redo-tabs" role="group" aria-label="비교할 화면"><button type="button" data-shot="boss" data-home="0.5" data-from="12월 29일 무렵" data-to="1월 1일" data-a="몸이 가늘고 금빛 뿌리가 매끈한 이전 보스와 벽 몇 개만 남은 성당" data-b="몸집이 커지고 천과 나무뿌리가 생긴 지금 보스와 아치가 둘러싼 고딕 성당" aria-pressed="true">보스</button><button type="button" data-shot="ui" data-home="0.5" data-from="11월 26일" data-to="11월 27일" data-a="납작한 석판으로 된 이전 UI" data-b="금테와 입체 버튼을 두른 새 UI" aria-pressed="false">게임 UI</button><button type="button" data-shot="village" data-home="0.5" data-from="12월 25일" data-to="12월 28일" data-a="지붕이 평평한 판이고 벽이 밋밋한 이전 마을" data-b="기와를 한 장씩 겹치고 돌 밑단과 가게를 더한 지금 마을" aria-pressed="false">고대 마을</button><button type="button" data-shot="zombie" data-home="0.5" data-from="9월 30일" data-to="12월 24일" data-a="회색 바닥에 차선만 있는 이전 도심 전장" data-b="부서진 상점과 경찰차, 가로등이 들어선 지금의 도심 전장" aria-pressed="false">좀비 전장</button><button type="button" data-shot="falls" data-home="0.3" data-from="11월 24일" data-to="12월 27일" data-a="평평한 풀밭에 길만 있는 처음 지형" data-b="같은 자리에 절벽과 폭포, 웅덩이가 생긴 지금 지형" aria-pressed="false">통곡의 폭포</button></div>
       </div>
       <div class="cmp stage" data-redo>
         <img src="img/boss-before.webp" width="1600" height="900" loading="lazy" alt="몸이 가늘고 금빛 뿌리가 매끈한 이전 보스와 벽 몇 개만 남은 성당">
@@ -359,11 +359,6 @@
         <div><h3>고치기 전</h3><p>트리베리아의 보스입니다. 몸이 가늘어 시안과 다른 캐릭터로 보였는데, AI 검토자는 모두 9.0점을 줬습니다. 시안과 비교하지 않고 매긴 점수였습니다.</p></div>
         <blockquote><p>메시가 전체적으로 시안과 다르게 부피감이 없고 이펙트 연출이 약한 거 같아</p><footer>제가 AI에 준 피드백</footer></blockquote>
         <div><h3>고친 뒤</h3><p>시안 옆에 놓고 채점하게 바꾸자 형태와 재질이 7.6점으로 내려갔습니다. 그 기준으로 Blender에서 몸과 천, 뿌리, 성당을 다시 만들었고, 지금도 고치고 있습니다.</p></div>
-      </div>
-      <div class="chain" data-chain="blades" hidden>
-        <div><h3>고치기 전</h3><p>수은 결투의 스킬입니다. 주인공 둘레에 떠 있는 칼날이 회색 나뭇잎처럼 보였습니다.</p></div>
-        <blockquote><p>이펙트로 나오는 검 품질이 너무 떨어져 완성도 올려줘</p><footer>제가 AI에 준 피드백</footer></blockquote>
-        <div><h3>고친 뒤</h3><p>주인공이 쥔 검과 같은 모델과 재질로 바꿨습니다. 동작도 뼈의 위치를 재며 고쳐서, 회전 베기에서 한 발이 미끄러지는 거리가 168~192cm에서 약 6cm로 줄었습니다.</p></div>
       </div>
       <div class="chain" data-chain="ui" hidden>
         <div><h3>고치기 전</h3><p>납작한 석판에 색 버튼만 얹은 UI였습니다.</p></div>
@@ -385,6 +380,37 @@
         <blockquote cite="https://github.com/kosj/rune-bastion-defence/blob/main/docs/QUALITY.md"><p>이름에 나오는 것(호수·폭포·협곡·용암·항구)이 맵에 있는지, 그림만 보고 지역을 구분할 수 있는지</p><footer>점검 기준 · <a href="https://github.com/kosj/rune-bastion-defence/blob/main/docs/QUALITY.md">완성도 점검표</a></footer></blockquote>
         <div><h3>고친 뒤</h3><p>“더 멋지게” 대신 맞고 틀림을 판정할 수 있는 기준을 적었습니다. AI가 절벽과 폭포, 웅덩이를 새로 새겼습니다.</p></div>
       </div>
+    </section>
+
+    <section id="duel" class="mage duel" aria-labelledby="duel-title">
+      <div class="mage-head">
+        <div><h2 id="duel-title">밋밋한 필살기를<br>여섯 단계로 키웠습니다</h2><p>수은 결투의 전투입니다. 같은 카메라로 같은 순간에 버튼을 눌러, 예전 판과 지금 판을 나란히 찍었습니다.</p></div>
+        <blockquote><p>이펙트로 나오는 검 품질이 너무 떨어져 완성도 올려줘</p><footer>제가 AI에 준 피드백</footer></blockquote>
+      </div>
+      <div class="mage-steps">
+        <article class="wide">
+          <div class="duel-films"><div><video muted loop playsinline preload="none" data-poster="img/duel-ultimate-before.webp" width="960" height="540" aria-label="고치기 전 필살기. 큰 초승달 칼날로 한 번 베고 끝난다"><source src="video/duel-ultimate-before.webm" type="video/webm"><source src="video/duel-ultimate-before.mp4" type="video/mp4"></video><p class="tag-before">고치기 전</p></div><div><video muted loop playsinline preload="none" data-poster="img/duel-ultimate-after.webp" width="960" height="540" aria-label="고친 필살기. 성당이 어두워지고 일식이 뜬 뒤 세 번 꿰뚫고 폭발한다"><source src="video/duel-ultimate-after.webm" type="video/webm"><source src="video/duel-ultimate-after.mp4" type="video/mp4"></video><p class="tag-after">고친 뒤</p></div></div>
+          <div class="wide-text"><div><h3>필살기 월식</h3>
+          <p>한 번 베면 끝나서 일반 기술과 다르게 느껴지지 않았습니다. 성당이 어두워지고 일식이 뜬 뒤, 세 번 꿰뚫고 내리꽂아 한꺼번에 터지도록 다시 만들었습니다.</p>
+          <table><thead><tr><th scope="col">무엇을</th><th scope="col">전</th><th scope="col">후</th></tr></thead><tbody><tr><th scope="row">때리는 횟수</th><td>1번</td><td>5번</td></tr><tr><th scope="row">피해량</th><td>118</td><td>138</td></tr></tbody></table>
+          <p class="mage-tech"><b>쓴 기술</b> three.js, GLSL 셰이더</p></div></div>
+        </article>
+        <article>
+          <div class="mage-film"><video muted loop playsinline preload="none" data-poster="img/duel-motion.webp" width="960" height="540" aria-label="왼쪽은 고치기 전, 오른쪽은 고친 뒤의 회전 공격과 왼쪽 회피"><source src="video/duel-motion.webm" type="video/webm"><source src="video/duel-motion.mp4" type="video/mp4"></video><p class="tag-before">고치기 전</p><p class="tag-after">고친 뒤</p></div>
+          <h3>동작</h3>
+          <p>발이 바닥에서 미끄러지고, 회피할 때 두 발이 바깥으로 벌어졌습니다. 게임을 60분의 1초씩 넘기며 뼈의 위치와 각도를 재서 고쳤고, 혼자 싸우는 자동 전투로 끝까지 확인했습니다.</p>
+          <table><thead><tr><th scope="col">무엇을</th><th scope="col">전</th><th scope="col">후</th></tr></thead><tbody><tr><th scope="row">회전 공격에서 한 발이 미끄러진 거리*</th><td>168~192cm</td><td>약 6cm</td></tr><tr><th scope="row">회피할 때 두 발 사이 각도</th><td>77도</td><td>14~21도</td></tr><tr><th scope="row">4초 연타 중 멈춘 장면</th><td>46개</td><td>6개</td></tr></tbody></table>
+          <p class="mage-tech"><b>쓴 기술</b> two-bone IK, Blender, 자동 전투 시험</p>
+        </article>
+        <article>
+          <div class="mage-pair"><figure><img src="img/duel-blades-before.webp" width="720" height="810" loading="lazy" alt="주인공 둘레에 회색 나뭇잎 같은 조각이 떠 있는 이전 모습"><figcaption class="tag-before">고치기 전</figcaption></figure><figure><img src="img/duel-blades-after.webp" width="720" height="810" loading="lazy" alt="주인공 둘레에 손잡이와 날이 또렷한 검이 떠 있는 지금 모습"><figcaption class="tag-after">고친 뒤</figcaption></figure></div>
+          <h3>은익 칼날</h3>
+          <p>주인공 둘레에 떠오르는 칼날이 회색 나뭇잎처럼 보였습니다. 주인공이 쥔 검과 같은 모델과 재질로 바꾸고, 한 자루씩 날아가 보스에게 꽂히게 했습니다.</p>
+          <table><thead><tr><th scope="col">무엇을</th><th scope="col">전</th><th scope="col">후</th></tr></thead><tbody><tr><th scope="row">칼날의 모습</th><td>회색 조각</td><td>주인공의 검과 같은 모델</td></tr><tr><th scope="row">피해량</th><td>약 62</td><td>70</td></tr></tbody></table>
+          <p class="mage-tech"><b>쓴 기술</b> three.js InstancedMesh, VARCO 3D, Blender</p>
+        </article>
+      </div>
+      <div class="mage-foot"><p>* 영상의 예전 판보다 앞선, 가장 처음 동작에서 잰 값입니다.<br>영상은 코드가 버튼을 누르고 한 장씩 그려 이어 붙인 것이라, 실제 실행 속도와 다릅니다. 필살기는 비교하기 쉽게 카메라를 고정해 찍었고, 게임에서는 카메라가 따라 움직입니다.</p><button class="motion word" type="button">영상 멈추기</button></div>
     </section>
 
     <section id="rules" class="probe" aria-labelledby="rules-title">
