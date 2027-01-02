@@ -53,7 +53,7 @@
     <button class="motion" type="button"></button>
   </section>
 
-  <nav class="bar" aria-label="구역 바로가기"><a class="name" href="#title">고성종</a><ul><li><a href="#games">게임</a></li><li><a href="#hand">모션 캡처</a></li><li><a href="#fields">맡긴 일</a></li><li><a href="#fixes">고친 동작</a></li><li><a href="#redo">달라진 화면</a></li><li><a href="#rules">규칙과 검사</a></li><li><a href="#seasons">음악</a></li><li><a href="#route">배포</a></li></ul><a class="mail" href="#contact">연락처</a><a href="../">이력서</a></nav>
+  <nav class="bar" aria-label="구역 바로가기"><a class="name" href="#title">고성종</a><ul><li><a href="#games">게임</a></li><li><a href="#mage">마법사</a></li><li><a href="#hand">모션 캡처</a></li><li><a href="#fields">맡긴 일</a></li><li><a href="#fixes">고친 동작</a></li><li><a href="#redo">달라진 화면</a></li><li><a href="#rules">규칙과 검사</a></li><li><a href="#seasons">음악</a></li><li><a href="#route">배포</a></li></ul><a class="mail" href="#contact">연락처</a><a href="../">이력서</a></nav>
 
   <main>
     <section id="games" class="games" style="--n:8" aria-labelledby="games-title">
@@ -175,6 +175,44 @@
       <div class="games-foot"><p>영상은 모두 게임을 실행해 찍었고, Cozy Acres의 가을과 겨울 장면만 카메라를 따로 움직였습니다. 호암성의 밤과 IRONYARD는 봇이, 헬리오스폴은 자동 전투와 미리 정해 둔 입력이 조작했습니다. 헬리오스폴의 화룡과 다른 몬스터, 마을, 숲, 바위, 하늘은 외부 에셋에서 출발해 고친 것입니다. 트리베리아의 영상은 봇과 재생 코드로 움직인 장면을 한 장씩 그려 이어 붙인 것이라, 실제 실행 속도와 다릅니다. 헬리오스폴과 트리베리아, 호암성의 밤, Zombie Buster의 소스 코드는 공개하지 않았습니다.</p><button class="motion word" type="button"></button></div>
     </section>
 
+    <section id="mage" class="mage" aria-labelledby="mage-title">
+      <div class="mage-head">
+        <div><h2 id="mage-title">그림 한 장을 보고<br>마법사를 맞춰 갔습니다</h2><p>헬리오스폴의 마법사입니다. 고른 그림과 게임 화면의 차이를 재면서, 얼굴과 옷, 모션, 스킬을 차례로 고쳤습니다.</p></div>
+        <blockquote><p>이 정도 해봤으면 어디가 문제고 어떻게 고쳐야 한다라는 방법이 확립되어야 하는 거 아냐?</p><footer>제가 AI에 준 피드백</footer></blockquote>
+      </div>
+      <div class="mage-steps">
+        <article>
+          <div class="mage-pair"><figure><img src="img/mage-face-before.webp" width="720" height="769" loading="lazy" alt="뺨이 각지고 그늘이 진한 첫 얼굴"><figcaption class="tag-before">1월 1일 새벽</figcaption></figure><figure><img src="img/mage-face-after.webp" width="720" height="769" loading="lazy" alt="기준 그림에 맞춰 눈매와 턱, 앞머리를 고친 지금 얼굴"><figcaption class="tag-after">1월 2일</figcaption></figure></div>
+          <h3>얼굴</h3>
+          <p>기준점 94개를 맞춰도 닮지 않아 40판 넘게 다시 만들었습니다. 짐작으로 바꾸기를 멈추고, 그림과 게임 화면을 같은 크기로 겹쳐 차이를 잰 뒤 얼굴 면과 조명, 앞머리를 고쳤습니다.</p>
+          <table><thead><tr><th scope="col">무엇을</th><th scope="col">전</th><th scope="col">후</th></tr></thead><tbody><tr><th scope="row">그림과 닮은 점수*</th><td>56, 62점</td><td>66, 70점</td></tr><tr><th scope="row">턱의 명암 차이(그림 1.58)</th><td>2.2</td><td>1.45</td></tr></tbody></table>
+          <p class="mage-tech"><b>쓴 기술</b> MetaHuman, VARCO 3D, Blender, Python</p>
+        </article>
+        <article>
+          <div class="mage-pair"><figure><img src="img/mage-body-before.webp" width="720" height="972" loading="lazy" alt="금발에 남색 망토와 가죽 바지를 입은 이전 마법사"><figcaption class="tag-before">12월</figcaption></figure><figure><img src="img/mage-body-after.webp" width="720" height="972" loading="lazy" alt="흰 드레스에 금 장식과 월계관을 한 지금 마법사"><figcaption class="tag-after">1월 2일</figcaption></figure></div>
+          <h3>몸과 옷</h3>
+          <p>몸의 윤곽을 그림에 겹쳐 비율을 맞추고 옷을 모두 새로 만들었습니다. 치마와 소매는 걸음에 따라 천처럼 움직이고, 주름은 천 시뮬레이션으로 만들었습니다.</p>
+          <table><thead><tr><th scope="col">무엇을</th><th scope="col">전</th><th scope="col">후</th></tr></thead><tbody><tr><th scope="row">세 방향의 윤곽이 그림과 겹친 비율**</th><td>82, 73, 83%</td><td>87, 75, 85%</td></tr><tr><th scope="row">가까이서 본 머리카락 떨림</th><td>6.3%</td><td>1.0%</td></tr></tbody></table>
+          <p class="mage-tech"><b>쓴 기술</b> Blender 천 시뮬레이션, Unreal Chaos Cloth</p>
+        </article>
+        <article>
+          <div class="mage-film"><video muted loop playsinline preload="none" data-poster="img/mage-motion.webp" width="960" height="540" aria-label="마을에서 걷고 달리다가 날개를 펴고 나는 지금 마법사"><source src="video/mage-motion.webm" type="video/webm"><source src="video/mage-motion.mp4" type="video/mp4"></video><p class="tag-after">지금 모습</p></div>
+          <h3>모션</h3>
+          <p>주문을 쓰는 동작은 공개 모션 캡처에서 권투와 지휘, 주문 외우는 연기를 골라 시작했습니다. 날아오를 때 무릎이 땅에 닿도록 주저앉던 자세와, 지팡이에서 떠 있던 손도 고쳤습니다.</p>
+          <table><thead><tr><th scope="col">무엇을</th><th scope="col">전</th><th scope="col">후</th></tr></thead><tbody><tr><th scope="row">날아오를 때 몸을 숙인 각도</th><td>34도</td><td>22도</td></tr><tr><th scope="row">지팡이 손잡이 굵기</th><td>2.8cm</td><td>2.3cm</td></tr></tbody></table>
+          <p class="mage-tech"><b>쓴 기술</b> CMU 모션 캡처, Game Animation Sample, C++</p>
+        </article>
+        <article>
+          <div class="mage-film"><video muted loop playsinline preload="none" data-poster="img/mage-skill.webp" width="960" height="540" aria-label="이전 마법사가 얼음과 번개, 불로 미노타우로스와 싸우는 장면"><source src="video/mage-skill.webm" type="video/webm"><source src="video/mage-skill.mp4" type="video/mp4"></video><p class="tag-before">고치기 전, 12월 21~22일</p></div>
+          <h3>스킬</h3>
+          <p>번개가 적의 손이나 뿔에서 터져 허공을 때리는 것처럼 보였고, 모든 스킬의 흔들림이 똑같았습니다. 지금은 가슴에 맞고, 스킬의 무게에 따라 화면과 적이 다르게 흔들립니다.</p>
+          <table><thead><tr><th scope="col">무엇을</th><th scope="col">전</th><th scope="col">후</th></tr></thead><tbody><tr><th scope="row">번개가 터지는 곳</th><td>가까운 손, 뿔</td><td>가슴</td></tr><tr><th scope="row">서리가 깔린 바닥</th><td>떠 있는 판 90여 장</td><td>땅에 입힌 무늬 한 장</td></tr></tbody></table>
+          <p class="mage-tech"><b>쓴 기술</b> Unreal 재질, HLSL 셰이더, C++</p>
+        </article>
+      </div>
+      <div class="mage-foot"><p>* 만든 과정을 모르는 AI 평가자가 직전 얼굴과 새 얼굴을 100점 만점으로 두 번 비교한 점수입니다. 목표는 83점이고 아직 고치는 중입니다.<br>** 금발 모습이 아니라, 새로 만들기 시작한 첫 판과 비교한 값입니다.</p><button class="motion word" type="button">영상 멈추기</button></div>
+    </section>
+
     <section id="hand" class="hand" aria-labelledby="hand-title">
       <div class="hand-stage">
         <canvas role="img" aria-label="박자에 맞춰 바위, 가위, 보를 내는 손. 경계선 오른쪽에는 인식기가 찾은 관절 21개가 손 위에 겹치고, 게임의 노트가 손에 닿아 터집니다."></canvas>
@@ -293,7 +331,7 @@
       <div class="redo-head">
         <div><h2 id="redo-title">처음 나온 화면을<br>이렇게 고쳤습니다</h2>
         <p>두 버전의 게임을 같은 조건에서 찍었습니다.</p></div>
-        <div class="redo-tabs" role="group" aria-label="비교할 화면"><button type="button" data-shot="boss" data-home="0.5" data-from="12월 29일 무렵" data-to="1월 1일" data-a="몸이 가늘고 금빛 뿌리가 매끈한 이전 보스와 벽 몇 개만 남은 성당" data-b="몸집이 커지고 천과 나무뿌리가 생긴 지금 보스와 아치가 둘러싼 고딕 성당" aria-pressed="true">보스</button><button type="button" data-shot="mage" data-home="0.5" data-from="12월" data-to="1월 2일" data-a="금발에 남색 망토와 가죽 바지를 입은 이전 마도사" data-b="흰 드레스에 금 장식과 월계관을 한 지금 마도사" aria-pressed="false">마도사</button><button type="button" data-shot="ui" data-home="0.5" data-from="11월 26일" data-to="11월 27일" data-a="납작한 석판으로 된 이전 UI" data-b="금테와 입체 버튼을 두른 새 UI" aria-pressed="false">게임 UI</button><button type="button" data-shot="village" data-home="0.5" data-from="12월 25일" data-to="12월 28일" data-a="지붕이 평평한 판이고 벽이 밋밋한 이전 마을" data-b="기와를 한 장씩 겹치고 돌 밑단과 가게를 더한 지금 마을" aria-pressed="false">고대 마을</button><button type="button" data-shot="zombie" data-home="0.5" data-from="9월 30일" data-to="12월 24일" data-a="회색 바닥에 차선만 있는 이전 도심 전장" data-b="부서진 상점과 경찰차, 가로등이 들어선 지금의 도심 전장" aria-pressed="false">좀비 전장</button><button type="button" data-shot="falls" data-home="0.3" data-from="11월 24일" data-to="12월 27일" data-a="평평한 풀밭에 길만 있는 처음 지형" data-b="같은 자리에 절벽과 폭포, 웅덩이가 생긴 지금 지형" aria-pressed="false">통곡의 폭포</button></div>
+        <div class="redo-tabs" role="group" aria-label="비교할 화면"><button type="button" data-shot="boss" data-home="0.5" data-from="12월 29일 무렵" data-to="1월 1일" data-a="몸이 가늘고 금빛 뿌리가 매끈한 이전 보스와 벽 몇 개만 남은 성당" data-b="몸집이 커지고 천과 나무뿌리가 생긴 지금 보스와 아치가 둘러싼 고딕 성당" aria-pressed="true">보스</button><button type="button" data-shot="ui" data-home="0.5" data-from="11월 26일" data-to="11월 27일" data-a="납작한 석판으로 된 이전 UI" data-b="금테와 입체 버튼을 두른 새 UI" aria-pressed="false">게임 UI</button><button type="button" data-shot="village" data-home="0.5" data-from="12월 25일" data-to="12월 28일" data-a="지붕이 평평한 판이고 벽이 밋밋한 이전 마을" data-b="기와를 한 장씩 겹치고 돌 밑단과 가게를 더한 지금 마을" aria-pressed="false">고대 마을</button><button type="button" data-shot="zombie" data-home="0.5" data-from="9월 30일" data-to="12월 24일" data-a="회색 바닥에 차선만 있는 이전 도심 전장" data-b="부서진 상점과 경찰차, 가로등이 들어선 지금의 도심 전장" aria-pressed="false">좀비 전장</button><button type="button" data-shot="falls" data-home="0.3" data-from="11월 24일" data-to="12월 27일" data-a="평평한 풀밭에 길만 있는 처음 지형" data-b="같은 자리에 절벽과 폭포, 웅덩이가 생긴 지금 지형" aria-pressed="false">통곡의 폭포</button></div>
       </div>
       <div class="cmp stage" data-redo>
         <img src="img/boss-before.webp" width="1600" height="900" loading="lazy" alt="몸이 가늘고 금빛 뿌리가 매끈한 이전 보스와 벽 몇 개만 남은 성당">
@@ -309,11 +347,6 @@
         <div><h3>고치기 전</h3><p>트리베리아의 보스입니다. 몸이 가늘어 시안과 다른 캐릭터로 보였는데, AI 검토자는 모두 9.0점을 줬습니다. 시안과 비교하지 않고 매긴 점수였습니다.</p></div>
         <blockquote><p>메시가 전체적으로 시안과 다르게 부피감이 없고 이펙트 연출이 약한 거 같아</p><footer>제가 AI에 준 피드백</footer></blockquote>
         <div><h3>고친 뒤</h3><p>시안 옆에 놓고 채점하게 바꾸자 형태와 재질이 7.6점으로 내려갔습니다. 그 기준으로 Blender에서 몸과 천, 뿌리, 성당을 다시 만들었고, 지금도 고치고 있습니다.</p></div>
-      </div>
-      <div class="chain" data-chain="mage" hidden>
-        <div><h3>고치기 전</h3><p>헬리오스폴의 마도사입니다. 금발에 가죽 바지 차림이라, 제가 고른 기준 그림과 전혀 다른 인물이었습니다. 새로 만든 얼굴도 40판 넘게 닮지 않았습니다.</p></div>
-        <blockquote><p>이 정도 해봤으면 어디가 문제고 어떻게 고쳐야 한다라는 방법이 확립되어야 하는 거 아냐?</p><footer>제가 AI에 준 피드백</footer></blockquote>
-        <div><h3>고친 뒤</h3><p>값을 바꿔 보기를 멈추고, 그림과 화면을 겹쳐 차이를 잰 뒤 고쳤습니다. 턱의 명암 차이는 2.2에서 1.45로 줄어 그림(1.58)에 가까워졌습니다. AI 평가자의 닮은 점수는 100점에 56, 62점에서 66, 70점으로 올랐고, 목표인 83점까지 고치는 중입니다.</p></div>
       </div>
       <div class="chain" data-chain="ui" hidden>
         <div><h3>고치기 전</h3><p>납작한 석판에 색 버튼만 얹은 UI였습니다.</p></div>

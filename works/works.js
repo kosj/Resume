@@ -118,6 +118,7 @@ new IntersectionObserver(([e]) => document.body.classList.toggle('past', !e.isIn
 /* 게임 그림은 목록에 다가갈 때 받는다 */
 near($('.reel'), '300px', () => $$('.film video').forEach(v => { v.poster = v.dataset.poster; v.style.backgroundImage = `url(${v.dataset.poster})`; }));
 near($('.probe'), '900px', () => { const v = $('.probe-film video'); v.poster = v.dataset.poster; });
+near($('.mage'), '900px', () => $$('.mage video').forEach(v => { v.poster = v.dataset.poster; }));
 near($('.fields'), '600px', () => $('.fields').classList.add('near'));
 
 /* 게임 고르기: 가리키거나 누른 게임이 펼쳐진다 */
