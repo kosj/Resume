@@ -1,5 +1,6 @@
 """Build the standalone resume and two-page PDF from index.html's print content."""
 from pathlib import Path
+import os
 import re
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
@@ -12,7 +13,7 @@ server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.se
 threading.Thread(target=server.serve_forever,daemon=True).start()
 try:
  with sync_playwright() as p:
-  browser=p.chromium.launch(executable_path='/usr/bin/chromium')
+  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'))
   page=browser.new_page();page.goto(f'http://127.0.0.1:{server.server_port}/resume.html');page.evaluate('document.fonts.ready')
   page.pdf(path=str(ROOT/'assets/ko-seongjong-resume.pdf'),format='A4',print_background=True,prefer_css_page_size=True)
   browser.close()

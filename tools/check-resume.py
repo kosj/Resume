@@ -2,6 +2,7 @@
 from playwright.sync_api import sync_playwright
 import json
 from pathlib import Path
+import os
 import threading, functools, http.server
 from serve import RangeHandler
 root=Path(__file__).resolve().parents[1]
@@ -9,7 +10,7 @@ server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(RangeHa
 threading.Thread(target=server.serve_forever,daemon=True).start()
 BASE=f'http://127.0.0.1:{server.server_port}/' 
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/usr/bin/chromium');page=b.new_page(viewport={'width':1440,'height':1000});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+ b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'));page=b.new_page(viewport={'width':1440,'height':1000});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.route('**/analytics/tracker.mjs',lambda r:r.fulfill(content_type='text/javascript',body=''))
  page.goto(BASE);page.evaluate('document.fonts.ready');assert page.locator('video').count()==6
  assert page.locator('.project').count()==6

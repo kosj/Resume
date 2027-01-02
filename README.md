@@ -15,7 +15,7 @@ Unreal Engine·Unity 게임 개발 경력과 주요 프로젝트를 정리한 Gi
 - `fps-demo/`: FPS 기술 시연과 설명·용어집
 - `dedicated-demo/`: 언리얼 서버 권한·이동 예측과 보정·RPC·HP 복제·재접속 설명 영상과 용어집
 - `zenonia-demo/`: A* 자동 길찾기·서버/클라이언트 락스텝 시연과 설명·용어집
-- `works/`: AI로 만든 개인 게임 다섯 편과 제작 과정을 보여주는 페이지. 게임 파일은 복사하지 않고 각 게임 저장소의 GitHub Pages 주소를 엽니다
+- `works/`: AI로 만든 개인 게임 아홉 편과 제작 과정을 보여주는 페이지. 게임 파일은 복사하지 않고 각 게임 저장소의 GitHub Pages 주소를 엽니다
   - `hero.mjs`, `lab.mjs`, `kit.mjs`: 룬 바스티온의 모델과 동작을 three.js로 그리는 첫 화면과 고치기 전후 비교. 3D가 뜨기 전이나 WebGL이 없을 때, 데이터 절약 모드에서는 `img/`의 그림으로 대신합니다
   - `models/`: 룬 바스티온 저장소의 GLB를 `tools/works-models.mjs`로 줄인 파일
   - `video/`, `probe.json`: 실제 게임을 녹화한 영상과, 무명검 전투에서 1/24초마다 읽은 목·발·거리 값
@@ -24,7 +24,8 @@ Unreal Engine·Unity 게임 개발 경력과 주요 프로젝트를 정리한 Gi
   - `hand.mjs`: 손 인식 체험. 버튼을 누르면 `gawibawi-beat`의 `js/gesture.js`를 그대로 불러와 방문자의 카메라로 인식합니다(그 파일의 `HandTracker`, `fingerRatios`를 바꾸면 이 페이지도 확인). `img/hand-r|s|p.webp`는 MediaPipe 시험 사진(Apache 2.0)에서 손만 오린 그림이고, 관절 좌표는 게임의 인식 모델로 뽑았습니다. `video/gawibawi-beat`도 이 사진을 카메라 입력으로 넣고 게임을 실행해 찍었습니다
   - `fonts/`: 페이지에 쓰인 글자만 담은 글꼴. 글을 고친 뒤 `tools/works-fonts.py`를 다시 돌립니다
 
-상단 경력 요약과 대표 기술 사례 3개를 먼저 보여주고, 전체 프로젝트 담당 업무는 접어서 제공합니다.
+AI로 혼자 만든 게임 아홉 편과 만드는 방법을 먼저 보여주고, 회사 경력과 기술 사례, 전체 프로젝트 담당 업무(접어 둠)를 그다음에 둡니다.
+제출용 PDF도 1쪽은 AI로 만든 게임, 2쪽은 회사 경력입니다. 게임 그림은 `works/img/`의 파일을 함께 씁니다.
 직접 링크로 이동하면 해당 프로젝트 상세를 펼칩니다. The Last 실제 플레이는 대표 사례에 배치하고,
 별도 기술 시연에는 출처 구분을 표시했습니다. 공통 전투 구조와 위젯 재사용 방향은 도식으로 설명합니다.
 확인되지 않은 팀 규모·개선율은 추가하지 않습니다.
@@ -35,7 +36,7 @@ Unreal Engine·Unity 게임 개발 경력과 주요 프로젝트를 정리한 Gi
 
 상단 PDF 링크에서 제출용 이력서를 바로 내려받을 수 있습니다. 웹페이지의 브라우저 인쇄도 동일한 2쪽 요약을 사용합니다.
 인쇄용 내용의 원본은 `index.html`의 `.print-resume`이며, 내용을 수정한 뒤 아래 명령으로 별도 페이지·PDF를 갱신합니다.
-Python Playwright와 Chromium이 필요하며 개발 환경의 `/usr/bin/chromium`을 사용합니다.
+Python Playwright와 Chromium이 필요합니다. 기본 경로는 `/usr/bin/chromium`이고, 다른 곳에 있으면 환경 변수 `CHROMIUM`으로 지정합니다.
 
 ```bash
 python3 tools/build-resume.py
